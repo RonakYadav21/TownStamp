@@ -1,0 +1,149 @@
+openapi: 3.0.1
+info:
+  description: API for managing dynamic city-based schemas
+  title: City Schema API
+  version: 1.0.0
+servers:
+- url: /
+paths:
+  /city/create:
+    post:
+      description: Creates a new schema for the given city name.
+      operationId: createCitySchema
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/createCitySchema_request'
+        required: true
+      responses:
+        "200":
+          description: Schema created successfully
+        "400":
+          description: Invalid input
+        "500":
+          description: Server error
+      summary: Create new city schema
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /city/list:
+    get:
+      description: Lists all schemas starting with `schema_`
+      operationId: listSchemas
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  type: string
+                type: array
+          description: List of schemas
+      summary: List existing schemas
+      x-accepts:
+      - application/json
+  /user/create:
+    post:
+      description: Creates a new user for the specified tenant.
+      operationId: createUser
+      parameters:
+      - description: Tenant identifier for multi-tenancy.
+        explode: false
+        in: header
+        name: X-Tenant-ID
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/createUser_request'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+          description: User created successfully
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Invalid input
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: Server error
+      summary: Create new user
+      tags:
+      - User
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+      x-tags:
+      - tag: User
+components:
+  parameters:
+    X-Tenant-ID:
+      description: Tenant identifier for multi-tenancy.
+      explode: false
+      in: header
+      name: X-Tenant-ID
+      required: true
+      schema:
+        type: string
+      style: simple
+  schemas:
+    UnifiedApiResponse:
+      example:
+        data:
+          sampleField: sample data value
+          description: This is an example of the data section.
+        meta:
+          error: example of Error message for API
+          httpResponse: BAD_REQUEST
+          responseCode: 400
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+        data:
+          example:
+            sampleField: sample data value
+            description: This is an example of the data section.
+          type: object
+      type: object
+    ErrorResponse:
+      example:
+        error: example of Error message for API
+        httpResponse: BAD_REQUEST
+        responseCode: 400
+      properties:
+        error:
+          example: example of Error message for API
+          type: string
+        responseCode:
+          example: 400
+          type: integer
+        httpResponse:
+          example: BAD_REQUEST
+          type: string
+      type: object
+    createCitySchema_request:
+      properties:
+        cityName:
+          example: indore
+          type: string
+      type: object
+    createUser_request:
+      properties:
+        name:
+          example: John Doe
+          type: string
+      type: object

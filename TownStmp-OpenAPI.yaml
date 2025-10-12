@@ -1,0 +1,60 @@
+openapi: 3.1.0
+info:
+  title: Armory Inventory Management APIs
+  description: APIs for managing AIM (Armory Inventory Management)
+  version: 1.0.0
+paths:
+  /status:
+    get:
+      summary: Check service status
+      description: Simple health-check endpoint
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "Running"
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    X-Tenant-ID:
+      name: X-Tenant-ID
+      in: header
+      description: Tenant identifier for multi-tenancy.
+      required: true
+      schema:
+        type: string
+
+  schemas:
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+        data:
+          type: object
+          example:
+            sampleField: "sample data value"
+            description: "This is an example of the data section."
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "example of Error message for API"
+        responseCode:
+          type: integer
+          example: "exampleCode"
+        httpResponse:
+          type: object
+          example: "exampleCode"

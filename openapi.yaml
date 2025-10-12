@@ -1,0 +1,104 @@
+openapi: 3.0.3
+info:
+  title: Service_Request APIs (Test)
+  version: 1.0.0
+servers:
+- url: /
+paths:
+  /service-requests:
+    get:
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/ServiceRequestDTO'
+                type: array
+          description: Success
+      summary: Get all service requests
+      x-accepts:
+      - application/json
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ServiceRequestCreateDTO'
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceRequestDTO'
+          description: Created
+      summary: Create a new service request
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /service-requests/{id}:
+    get:
+      parameters:
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceRequestDTO'
+          description: Success
+      summary: Get service request by ID
+      x-accepts:
+      - application/json
+components:
+  schemas:
+    ServiceRequestDTO:
+      example:
+        description: description
+        completionDate: 2000-01-23T04:56:07.000+00:00
+        id: 0
+        startDate: 2000-01-23T04:56:07.000+00:00
+        status: status
+      properties:
+        id:
+          type: integer
+        description:
+          type: string
+        status:
+          type: string
+        startDate:
+          format: date-time
+          type: string
+        completionDate:
+          format: date-time
+          type: string
+      type: object
+    ServiceRequestCreateDTO:
+      example:
+        description: description
+        completionDate: 2000-01-23T04:56:07.000+00:00
+        startDate: 2000-01-23T04:56:07.000+00:00
+        status: status
+      properties:
+        description:
+          type: string
+        status:
+          type: string
+        startDate:
+          format: date-time
+          type: string
+        completionDate:
+          format: date-time
+          type: string
+      required:
+      - completionDate
+      - description
+      - startDate
+      type: object

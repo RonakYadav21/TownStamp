@@ -25,9 +25,9 @@ fi
 
 
 # Database credentials
-DB_USER=admin
+DB_USER=postgres
 DB_NAME=aim
-DB_PASSWORD=Pratikgupta
+DB_PASSWORD=post#4343
 DB_HOST=townstamp-db.c3muaeemy5r3.eu-north-1.rds.amazonaws.com
 DB_PORT=5432
 

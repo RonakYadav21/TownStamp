@@ -11,31 +11,30 @@ import java.sql.SQLException;
 
 @Slf4j
 @Component
-public class SchemaMultiTenantConnectionProvider implements MultiTenantConnectionProvider<String>{
+public class SchemaMultiTenantConnectionProvider implements MultiTenantConnectionProvider<String> {
 
+    private final DataSource dataSource;
 
-    private  final DataSource dataSource;
-
-    public SchemaMultiTenantConnectionProvider(DataSource dataSource){
-        this.dataSource =dataSource;
+    public SchemaMultiTenantConnectionProvider(DataSource dataSource) {
+        this.dataSource = dataSource;
     }
 
     @Override
     public Connection getConnection(String tenantIdentifier) throws SQLException {
-        log.info("SchemaMultiTenantConnectionProvider: Switching to tenant schema: {}", tenantIdentifier);
+        log.info("🔄 Switching to tenant schema: {}", tenantIdentifier);
+
         if (tenantIdentifier == null) {
             throw new IllegalArgumentException("Tenant identifier cannot be null");
         }
+
         Connection connection = getAnyConnection();
         try {
-//            connection.setSchema(tenantIdentifier); // Set schema for PostgreSQL
-            connection.createStatement().execute("SET search_path TO "+ tenantIdentifier);
+            connection.createStatement().execute("SET search_path TO " + tenantIdentifier);
         } catch (SQLException e) {
             throw new SQLException("Failed to set schema to: " + tenantIdentifier, e);
         }
         return connection;
     }
-
 
     @Override
     public Connection getAnyConnection() throws SQLException {
@@ -50,11 +49,7 @@ public class SchemaMultiTenantConnectionProvider implements MultiTenantConnectio
     @Override
     public void releaseAnyConnection(Connection connection) throws SQLException {
         if (connection != null && !connection.isClosed()) {
-            try {
-                connection.close();
-            } catch (SQLException e) {
-                throw new SQLException("Failed to close connection", e);
-            }
+            connection.close();
         }
     }
 
@@ -62,6 +57,7 @@ public class SchemaMultiTenantConnectionProvider implements MultiTenantConnectio
     public boolean supportsAggressiveRelease() {
         return false;
     }
+
     @Override
     public boolean isUnwrappableAs(@Nonnull Class<?> unwrapType) {
         return MultiTenantConnectionProvider.class.isAssignableFrom(unwrapType);
@@ -74,9 +70,4 @@ public class SchemaMultiTenantConnectionProvider implements MultiTenantConnectio
         }
         throw new IllegalArgumentException("Cannot unwrap to " + unwrapType);
     }
-
 }
-
-
-
-

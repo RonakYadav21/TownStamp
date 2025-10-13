@@ -19,7 +19,7 @@ import jakarta.annotation.Generated;
  * A delegate to be called by the {@link UserIdentityApiController}}.
  * Implement this interface with a {@link org.springframework.stereotype.Service} annotated class.
  */
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-13T17:11:55.053324800+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-13T20:45:18.196838200+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public interface UserIdentityApiDelegate {
 
     default Optional<NativeWebRequest> getRequest() {

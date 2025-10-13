@@ -1,0 +1,109 @@
+openapi: 3.0.1
+info:
+  title: User Photo API
+  version: 1.0.0
+  description: API for uploading and managing user photos with multi-tenancy support.
+
+paths:
+  /user-photos/upload/{userId}:
+    post:
+      summary: Upload multiple photos for a user
+      description: Uploads multiple photos for a user and stores their URLs in the database.
+      operationId: uploadUserPhotos
+      tags:
+        - User Photos
+      parameters:
+        - name: userId
+          in: path
+          description: ID of the user uploading photos
+          required: true
+          schema:
+            type: integer
+        - in: header
+          name: X-Tenant-ID
+          schema:
+            type: string
+          required: false
+          description: Optional tenant ID
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                photos:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+              required:
+                - photos
+      responses:
+        '200':
+          description: Successfully uploaded photos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              examples:
+                success:
+                  summary: Example success response
+                  value:
+                    meta:
+                      error: null
+                      responseCode: 200
+                      httpResponse: "OK"
+                    data:
+                      uploadedPhotos:
+                        - "https://res.cloudinary.com/demo/image/upload/v1696981234/photo1.jpg"
+                        - "https://res.cloudinary.com/demo/image/upload/v1696981234/photo2.jpg"
+
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: "User not found"
+                responseCode: 404
+                httpResponse: "NOT_FOUND"
+
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: "Failed to upload photos"
+                responseCode: 500
+                httpResponse: "INTERNAL_SERVER_ERROR"
+
+components:
+  schemas:
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+        data:
+          type: object
+          example:
+            uploadedPhotos:
+              - "https://res.cloudinary.com/demo/image/upload/v1696981234/photo1.jpg"
+              - "https://res.cloudinary.com/demo/image/upload/v1696981234/photo2.jpg"
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "Example of error message for API"
+        responseCode:
+          type: integer
+          example: 400
+        httpResponse:
+          type: string
+          example: "BAD_REQUEST"

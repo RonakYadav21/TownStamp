@@ -87,6 +87,12 @@
             <artifactId>liquibase-core</artifactId>
             <version>4.31.1</version>
         </dependency>
+<!--        modelMapper-->
+        <dependency>
+            <groupId>org.modelmapper</groupId>
+            <artifactId>modelmapper</artifactId>
+            <version>3.1.1</version>
+        </dependency>
     </dependencies>
 
 	<build>
@@ -162,6 +168,7 @@
                             </importMappings>
                         </configuration>
                     </execution>
+
                     <execution>
                         <id>generate-User-request--api</id>
                         <goals>
@@ -181,6 +188,37 @@
                             <ignoreFileOverride>${project.basedir}/.aim-generator-ignore</ignoreFileOverride>
                             <modelPackage>com.townstamp.entityDTO</modelPackage>
                             <apiPackage>com.townstamp.APIs.Users</apiPackage>
+
+                            <typeMappings>
+                                <typeMapping>DateTime=LocalDateTime</typeMapping>
+                                <typeMapping>Date=Date</typeMapping>
+                            </typeMappings>
+                            <importMappings>
+                                <importMapping>LocalDateTime=java.time.LocalDateTime</importMapping>
+                                <importMapping>Date=java.util.Date</importMapping>
+                            </importMappings>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>generate-User-Profile-api</id>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <configOptions>
+                                <dateLibrary>java8</dateLibrary>
+                                <delegatePattern>true</delegatePattern>
+                                <useSpringBoot3>true</useSpringBoot3>
+                                <useJakartaEe>true</useJakartaEe>
+                            </configOptions>
+                            <inputSpec>${project.basedir}/UserProfile-TownStamp-OpenAPI.yaml</inputSpec>
+                            <generatorName>spring</generatorName>
+                            <output>${project.basedir}</output>
+                            <skipOverwrite>true</skipOverwrite>
+                            <ignoreFileOverride>${project.basedir}/.aim-generator-ignore</ignoreFileOverride>
+                            <modelPackage>com.townstamp.entityDTO</modelPackage>
+                            <apiPackage>com.townstamp.APIs.UserProfile</apiPackage>
 
                             <typeMappings>
                                 <typeMapping>DateTime=LocalDateTime</typeMapping>
@@ -219,6 +257,12 @@
                         </fileset>
                         <fileset>
                             <directory>${project.basedir}/src/main/java/com/townstamp/APIs/Users</directory>
+                            <includes>
+                                <include>**/*</include>
+                            </includes>
+                        </fileset>
+                        <fileset>
+                            <directory>${project.basedir}/src/main/java/com/townstamp/APIs/UserProfile</directory>
                             <includes>
                                 <include>**/*</include>
                             </includes>

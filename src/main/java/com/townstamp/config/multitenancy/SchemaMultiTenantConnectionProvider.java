@@ -19,7 +19,6 @@ public class SchemaMultiTenantConnectionProvider implements MultiTenantConnectio
         this.dataSource = dataSource;
     }
 
-    @Override
     public Connection getConnection(String tenantIdentifier) throws SQLException {
         log.info("🔄 Switching to tenant schema: {}", tenantIdentifier);
 

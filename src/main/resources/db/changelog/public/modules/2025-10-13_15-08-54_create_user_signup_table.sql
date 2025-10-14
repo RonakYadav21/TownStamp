@@ -8,3 +8,6 @@ CREATE TABLE signup (
     city VARCHAR(100) NOT NULL,
     verified BOOLEAN DEFAULT FALSE
 );
+
+--changeset Ronak:2025-10-13_15-08-54-v1
+ALTER TABLE signup DROP COLUMN city;

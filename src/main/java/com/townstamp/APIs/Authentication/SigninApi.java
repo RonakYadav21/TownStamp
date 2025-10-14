@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.Map;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-13T20:45:16.519997200+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-14T14:28:46.172051200+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Validated
 @Tag(name = "signin", description = "the signin API")
 public interface SigninApi {
@@ -39,17 +39,17 @@ public interface SigninApi {
 
     /**
      * POST /signin : Signin user or admin
-     * Authenticate user/admin using mobile number and generate JWT.
+     * Authenticate a user/admin using mobile number and generate JWT. - If &#x60;X-Tenant-ID&#x60; is present → tenant user login. - If header is omitted → admin login. 
      *
-     * @param mobileNumber Mobile number to login (required)
-     * @param xTenantID Optional tenant ID for users. Omit for admins. (optional)
+     * @param mobileNumber Mobile number for login. (required)
+     * @param xTenantID Tenant ID for users. Omit for admins. (optional)
      * @return Login successful (status code 200)
      *         or User not found or not verified (status code 400)
      */
     @Operation(
         operationId = "signin",
         summary = "Signin user or admin",
-        description = "Authenticate user/admin using mobile number and generate JWT.",
+        description = "Authenticate a user/admin using mobile number and generate JWT. - If `X-Tenant-ID` is present → tenant user login. - If header is omitted → admin login. ",
         responses = {
             @ApiResponse(responseCode = "200", description = "Login successful", content = {
                 @Content(mediaType = "application/json", schema = @Schema(implementation = UnifiedApiResponse.class))
@@ -66,8 +66,8 @@ public interface SigninApi {
     )
     
     default ResponseEntity<UnifiedApiResponse> signin(
-        @NotNull @Parameter(name = "mobileNumber", description = "Mobile number to login", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "mobileNumber", required = true) String mobileNumber,
-        @Parameter(name = "X-Tenant-ID", description = "Optional tenant ID for users. Omit for admins.", in = ParameterIn.HEADER) @RequestHeader(value = "X-Tenant-ID", required = false) String xTenantID
+        @NotNull @Parameter(name = "mobileNumber", description = "Mobile number for login.", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "mobileNumber", required = true) String mobileNumber,
+        @Parameter(name = "X-Tenant-ID", description = "Tenant ID for users. Omit for admins.", in = ParameterIn.HEADER) @RequestHeader(value = "X-Tenant-ID", required = false) String xTenantID
     ) {
         return getDelegate().signin(mobileNumber, xTenantID);
     }

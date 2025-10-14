@@ -1,0 +1,197 @@
+openapi: 3.0.1
+info:
+  title: Auth API
+  version: 1.0.0
+  description: API for user and admin authentication with multi-tenancy support using UnifiedApiResponse.
+
+servers:
+  - url: /auth
+    description: Local server
+
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: Invalid OTP. Try again!
+        httpResponse:
+          type: string
+          example: BAD_REQUEST
+        responseCode:
+          type: integer
+          example: 400
+
+    SigninData:
+      type: object
+      properties:
+        userId:
+          type: integer
+          example: 1
+        token:
+          type: string
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+        data:
+          oneOf:
+            - $ref: '#/components/schemas/SigninData'
+            - type: object
+              description: Other data responses (e.g., OTP messages)
+          nullable: true
+
+    OTPData:
+      type: object
+      properties:
+        message:
+          type: string
+          example: OTP sent successfully to 9876543210
+
+paths:
+  /signup:
+    post:
+      summary: Send OTP for signup
+      description: Generate OTP for user or admin signup. Users include X-Tenant-ID header; admins omit it.
+      operationId: signup
+      parameters:
+        - in: header
+          name: X-Tenant-ID
+          schema:
+            type: string
+          required: false
+          description: Optional tenant ID. Required for users, omitted for admins.
+        - in: query
+          name: mobileNumber
+          schema:
+            type: string
+          required: true
+          description: Mobile number to signup
+      responses:
+        '200':
+          description: OTP sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: SUCCESS
+                  httpResponse: OK
+                  responseCode: 200
+                data:
+                  message: OTP sent successfully to 9876543210
+        '400':
+          description: Mobile number already registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: Mobile number already registered!
+                  httpResponse: BAD_REQUEST
+                  responseCode: 400
+                data: null
+
+  /verify-otp:
+    post:
+      summary: Verify OTP and create user/admin
+      description: Verify OTP sent to mobile number. If successful, create user/admin and return JWT.
+      operationId: verifyOtp
+      parameters:
+        - in: header
+          name: X-Tenant-ID
+          schema:
+            type: string
+          required: false
+          description: Optional tenant ID
+        - in: query
+          name: mobileNumber
+          schema:
+            type: string
+          required: true
+          description: Mobile number for OTP verification
+        - in: query
+          name: enteredOtp
+          schema:
+            type: string
+          required: true
+          description: OTP entered by user
+      responses:
+        '200':
+          description: OTP verified successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: SUCCESS
+                  httpResponse: OK
+                  responseCode: 200
+                data:
+                  userId: 1
+                  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        '400':
+          description: Invalid OTP
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: Invalid OTP. Try again!
+                  httpResponse: BAD_REQUEST
+                  responseCode: 400
+                data: null
+
+  /signin:
+    post:
+      summary: Signin user or admin
+      description: Authenticate user/admin using mobile number and generate JWT.
+      operationId: signin
+      parameters:
+        - in: header
+          name: X-Tenant-ID
+          schema:
+            type: string
+          required: false
+          description: Optional tenant ID for users. Omit for admins.
+        - in: query
+          name: mobileNumber
+          schema:
+            type: string
+          required: true
+          description: Mobile number to login
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: SUCCESS
+                  httpResponse: OK
+                  responseCode: 200
+                data:
+                  userId: 1
+                  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        '400':
+          description: User not found or not verified
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: User not found!
+                  httpResponse: BAD_REQUEST
+                  responseCode: 400
+                data: null

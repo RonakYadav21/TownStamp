@@ -15,6 +15,10 @@ public class UserProfile {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private signup user;
+
     @Column(name = "full_name", nullable = false)
     private String fullName;
 

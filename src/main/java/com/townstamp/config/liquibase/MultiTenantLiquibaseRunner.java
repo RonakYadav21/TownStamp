@@ -1,6 +1,4 @@
 package com.townstamp.config.liquibase;
-
-
 import liquibase.Contexts;
 import liquibase.LabelExpression;
 import liquibase.Liquibase;

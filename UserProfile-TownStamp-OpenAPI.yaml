@@ -1,21 +1,30 @@
-openapi: 3.0.1
+openapi: 3.0.3
 info:
   title: User Profile API
+  description: APIs for managing user profiles in TownStamp
   version: 1.0.0
-  description: API for managing user profiles with multi-tenancy
-
 servers:
   - url: http://localhost:8080/api
     description: Local server
+tags:
+  - name: UserProfile
+    description: Operations related to user profile management
 
 paths:
   /userprofile/create:
     post:
       summary: Create new user profile
+      description: Create a new user profile. The userId must exist in the signup table.
       tags:
-        - User Profiles
+        - UserProfile
       parameters:
         - $ref: '#/components/parameters/X-Tenant-ID'
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
       requestBody:
         required: true
         content:
@@ -30,20 +39,20 @@ paths:
               schema:
                 $ref: '#/components/schemas/UnifiedApiResponse'
         '400':
-          description: Invalid input
+          description: UserId not found in signup table or invalid input
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
-  /userprofile/{id}:
+  /userprofile/{userId}:
     get:
-      summary: Get user profile by ID
+      summary: Get user profile by User ID
       tags:
-        - User Profiles
+        - UserProfile
       parameters:
         - $ref: '#/components/parameters/X-Tenant-ID'
-        - name: id
+        - name: userId
           in: path
           required: true
           schema:
@@ -64,12 +73,13 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
 
     put:
-      summary: Update user profile
+      summary: Update user profile by User ID
+      description: Update an existing user profile. Returns 404 if profile not found.
       tags:
-        - User Profiles
+        - UserProfile
       parameters:
         - $ref: '#/components/parameters/X-Tenant-ID'
-        - name: id
+        - name: userId
           in: path
           required: true
           schema:
@@ -96,12 +106,13 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
 
     delete:
-      summary: Delete user profile
+      summary: Delete user profile by User ID
+      description: Delete an existing user profile. Returns 404 if profile not found.
       tags:
-        - User Profiles
+        - UserProfile
       parameters:
         - $ref: '#/components/parameters/X-Tenant-ID'
-        - name: id
+        - name: userId
           in: path
           required: true
           schema:
@@ -122,7 +133,7 @@ components:
     X-Tenant-ID:
       name: X-Tenant-ID
       in: header
-      description: Tenant ID for multi-tenancy
+      description: Tenant identifier for multi-tenancy
       required: true
       schema:
         type: string
@@ -130,11 +141,21 @@ components:
   schemas:
     UserProfileDto:
       type: object
+      required:
+        - fullName
+        - gender
+        - about
+        - dob
       properties:
+        userId:
+          type: integer
+          format: int64
+          description: ID of the linked signup user
+          example: 1
         fullName:
           type: string
           maxLength: 100
-          example: "John Doe"
+          example: "Piyush Mahajan"
         gender:
           type: string
           maxLength: 10
@@ -146,15 +167,19 @@ components:
         dob:
           type: string
           format: date
-          example: "1990-05-15"
+          example: "2004-04-10"
         createdAt:
           type: string
           format: date-time
-          example: "2025-10-12T12:00:00"
+          nullable: true
+          readOnly: true
+          example: "2025-10-14T12:00:00"
         updatedAt:
           type: string
           format: date-time
           nullable: true
+          readOnly: true
+          example: null
 
     UnifiedApiResponse:
       type: object
@@ -162,19 +187,14 @@ components:
         meta:
           $ref: '#/components/schemas/ErrorResponse'
         data:
-          type: object
-          example:
-            fullName: "John Doe"
-            gender: "Male"
-            about: "I love coding and traveling."
-            dob: "1990-05-15"
+          $ref: '#/components/schemas/UserProfileDto'
 
     ErrorResponse:
       type: object
       properties:
         error:
           type: string
-          example: "example of Error message for API"
+          example: "Example of error message for API"
         responseCode:
           type: integer
           format: int64

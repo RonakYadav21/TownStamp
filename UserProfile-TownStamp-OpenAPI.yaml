@@ -1,0 +1,184 @@
+openapi: 3.0.1
+info:
+  title: User Profile API
+  version: 1.0.0
+  description: API for managing user profiles with multi-tenancy
+
+servers:
+  - url: http://localhost:8080/api
+    description: Local server
+
+paths:
+  /userprofile/create:
+    post:
+      summary: Create new user profile
+      tags:
+        - User Profiles
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfileDto'
+      responses:
+        '200':
+          description: User profile created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /userprofile/{id}:
+    get:
+      summary: Get user profile by ID
+      tags:
+        - User Profiles
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: User profile retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: User profile not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    put:
+      summary: Update user profile
+      tags:
+        - User Profiles
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfileDto'
+      responses:
+        '200':
+          description: User profile updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: User profile not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    delete:
+      summary: Delete user profile
+      tags:
+        - User Profiles
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: User profile deleted successfully
+        '404':
+          description: User profile not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  parameters:
+    X-Tenant-ID:
+      name: X-Tenant-ID
+      in: header
+      description: Tenant ID for multi-tenancy
+      required: true
+      schema:
+        type: string
+
+  schemas:
+    UserProfileDto:
+      type: object
+      properties:
+        fullName:
+          type: string
+          maxLength: 100
+          example: "John Doe"
+        gender:
+          type: string
+          maxLength: 10
+          example: "Male"
+        about:
+          type: string
+          maxLength: 500
+          example: "I love coding and traveling."
+        dob:
+          type: string
+          format: date
+          example: "1990-05-15"
+        createdAt:
+          type: string
+          format: date-time
+          example: "2025-10-12T12:00:00"
+        updatedAt:
+          type: string
+          format: date-time
+          nullable: true
+
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+        data:
+          type: object
+          example:
+            fullName: "John Doe"
+            gender: "Male"
+            about: "I love coding and traveling."
+            dob: "1990-05-15"
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "example of Error message for API"
+        responseCode:
+          type: integer
+          format: int64
+          example: 400
+        httpResponse:
+          type: string
+          example: "BAD_REQUEST"

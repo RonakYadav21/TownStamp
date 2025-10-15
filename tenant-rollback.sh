@@ -1,5 +1,13 @@
 #!/bin/bash
 
+# Load environment variables from .env file
+if [ -f .env ]; then
+  export $(grep -v '^#' .env | xargs)
+else
+  echo "❌ .env file not found!"
+  exit 1
+fi
+
 # Help function
 show_help() {
   echo "Usage: $0 <rollback-count>"
@@ -17,19 +25,18 @@ if [[ "$1" == "--help" || "$1" == "-h" ]]; then
   show_help
 fi
 
+# Set rollback count
 if [ -z "$1" ]; then
   ROLL_BACK_COUNT=1
 else
   ROLL_BACK_COUNT=$1
 fi
 
-
-# Database credentials
-DB_USER=postgres
-DB_NAME=aim
-DB_PASSWORD=NewStrongPassword123
-DB_HOST=townstamp-db.c3muaeemy5r3.eu-north-1.rds.amazonaws.com
-DB_PORT=5432
+# Validate required vars
+if [ -z "$DB_USER" ] || [ -z "$DB_NAME" ] || [ -z "$DB_HOST" ]; then
+  echo "❌ Missing required environment variables (DB_USER, DB_NAME, DB_HOST)"
+  exit 1
+fi
 
 # Get schema names
 schemas=$(psql -U "$DB_USER" -h "$DB_HOST" -p "$DB_PORT" -d "$DB_NAME" -t -c "SELECT 'schema_' || organization_id FROM public.organization;" | xargs)

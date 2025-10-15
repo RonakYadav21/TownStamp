@@ -10,4 +10,3 @@ CREATE TABLE signup (
 
 --changeset Ronak:2025-10-13_14-25-18-v1
 ALTER TABLE signup DROP COLUMN city;
-

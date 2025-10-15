@@ -1,10 +1,7 @@
 package com.townstamp.delegate;
 import com.townstamp.APIs.Cities.CityApiDelegate;
 import com.townstamp.entityDTO.CreateCitySchemaRequest;
-import com.townstamp.entityDTO.CreateUserRequest;
-import com.townstamp.entityDTO.UnifiedApiResponse;
 import com.townstamp.service.CityService;
-import com.townstamp.service.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.request.NativeWebRequest;

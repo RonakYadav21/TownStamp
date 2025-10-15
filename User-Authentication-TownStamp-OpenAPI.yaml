@@ -2,15 +2,11 @@ openapi: 3.0.1
 info:
   title: Auth API
   version: 1.0.0
-  description: >
-    Authentication API for multi-tenant system.
-
-    - **Tenant User** signup/login happens using tenant schema based on `X-Tenant-ID` header.  
-    - **Admin** signup/login happens in `public.admin` table (no tenant header required).
+  description: API for user and admin authentication with multi-tenancy support using UnifiedApiResponse.
 
 servers:
   - url: /auth
-    description: Local Auth Service
+    description: Local server
 
 components:
   schemas:
@@ -19,20 +15,13 @@ components:
       properties:
         error:
           type: string
-          example: SUCCESS
+          example: Invalid OTP. Try again!
         httpResponse:
           type: string
-          example: OK
+          example: BAD_REQUEST
         responseCode:
           type: integer
-          example: 200
-
-    OTPData:
-      type: object
-      properties:
-        message:
-          type: string
-          example: OTP sent successfully to 9876543210
+          example: 400
 
     SigninData:
       type: object
@@ -51,18 +40,23 @@ components:
           $ref: '#/components/schemas/ErrorResponse'
         data:
           oneOf:
-            - $ref: '#/components/schemas/OTPData'
             - $ref: '#/components/schemas/SigninData'
+            - type: object
+              description: Other data responses (e.g., OTP messages)
           nullable: true
+
+    OTPData:
+      type: object
+      properties:
+        message:
+          type: string
+          example: OTP sent successfully to 9876543210
 
 paths:
   /signup:
     post:
       summary: Send OTP for signup
-      description: >
-        Generate OTP for signup.
-        - If `X-Tenant-ID` is present → signup as **User** (data stored in tenant schema).
-        - If header is omitted → signup as **Admin** (data stored in `public.admin` table).
+      description: Generate OTP for user or admin signup. Users include X-Tenant-ID header; admins omit it.
       operationId: signup
       parameters:
         - in: header
@@ -70,16 +64,16 @@ paths:
           schema:
             type: string
           required: false
-          description: Tenant ID for users. Omit for admin signup.
+          description: Optional tenant ID. Required for users, omitted for admins.
         - in: query
           name: mobileNumber
           schema:
             type: string
           required: true
-          description: Mobile number to signup.
+          description: Mobile number to signup
       responses:
         '200':
-          description: OTP sent successfully for user/admin signup
+          description: OTP sent successfully
           content:
             application/json:
               schema:
@@ -107,10 +101,7 @@ paths:
   /verify-otp:
     post:
       summary: Verify OTP and create user/admin
-      description: >
-        Verify OTP sent to mobile number.
-        - If valid and `X-Tenant-ID` is present → create user in tenant schema.
-        - If valid and header is omitted → create admin in `public.admin` table.
+      description: Verify OTP sent to mobile number. If successful, create user/admin and return JWT.
       operationId: verifyOtp
       parameters:
         - in: header
@@ -118,19 +109,19 @@ paths:
           schema:
             type: string
           required: false
-          description: Tenant ID (for users only).
+          description: Optional tenant ID
         - in: query
           name: mobileNumber
           schema:
             type: string
           required: true
-          description: Mobile number for OTP verification.
+          description: Mobile number for OTP verification
         - in: query
           name: enteredOtp
           schema:
             type: string
           required: true
-          description: OTP entered by user/admin.
+          description: OTP entered by user
       responses:
         '200':
           description: OTP verified successfully
@@ -147,7 +138,7 @@ paths:
                   userId: 1
                   token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
         '400':
-          description: Invalid or expired OTP
+          description: Invalid OTP
           content:
             application/json:
               schema:
@@ -162,10 +153,7 @@ paths:
   /signin:
     post:
       summary: Signin user or admin
-      description: >
-        Authenticate a user/admin using mobile number and generate JWT.
-        - If `X-Tenant-ID` is present → tenant user login.
-        - If header is omitted → admin login.
+      description: Authenticate user/admin using mobile number and generate JWT.
       operationId: signin
       parameters:
         - in: header
@@ -173,13 +161,13 @@ paths:
           schema:
             type: string
           required: false
-          description: Tenant ID for users. Omit for admins.
+          description: Optional tenant ID for users. Omit for admins.
         - in: query
           name: mobileNumber
           schema:
             type: string
           required: true
-          description: Mobile number for login.
+          description: Mobile number to login
       responses:
         '200':
           description: Login successful

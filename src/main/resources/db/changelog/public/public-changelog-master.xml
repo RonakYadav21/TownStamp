@@ -6,7 +6,6 @@
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
     <include file="db/changelog/public/modules/2025-10-07_14-12-25_create_city_registry_table.sql" />
-    <include file="db/changelog/public/modules/2025-10-13_15-08-54_create_user_signup_table.sql" />
-    <include file="db/changelog/public/modules/2025-10-14_12-48-43_create_otp_verification_table.sql" />
-    <include file="db/changelog/public/modules/2025-10-14_13-14-02_create_admin_table.sql" />
+        <include file="db/changelog/public/modules/2025-10-13_15-08-54_create_user_signup_table.sql" />
+    
 </databaseChangeLog>

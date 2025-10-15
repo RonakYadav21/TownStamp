@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.Map;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-13T17:11:54.415718900+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-14T14:28:46.172051200+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Validated
 @Tag(name = "signup", description = "the signup API")
 public interface SignupApi {
@@ -39,19 +39,19 @@ public interface SignupApi {
 
     /**
      * POST /signup : Send OTP for signup
-     * Generate OTP for user or admin signup. Users include X-Tenant-ID header; admins omit it.
+     * Generate OTP for signup. - If &#x60;X-Tenant-ID&#x60; is present → signup as **User** (data stored in tenant schema). - If header is omitted → signup as **Admin** (data stored in &#x60;public.admin&#x60; table). 
      *
-     * @param mobileNumber Mobile number to signup (required)
-     * @param xTenantID Optional tenant ID. Required for users, omitted for admins. (optional)
-     * @return OTP sent successfully (status code 200)
+     * @param mobileNumber Mobile number to signup. (required)
+     * @param xTenantID Tenant ID for users. Omit for admin signup. (optional)
+     * @return OTP sent successfully for user/admin signup (status code 200)
      *         or Mobile number already registered (status code 400)
      */
     @Operation(
         operationId = "signup",
         summary = "Send OTP for signup",
-        description = "Generate OTP for user or admin signup. Users include X-Tenant-ID header; admins omit it.",
+        description = "Generate OTP for signup. - If `X-Tenant-ID` is present → signup as **User** (data stored in tenant schema). - If header is omitted → signup as **Admin** (data stored in `public.admin` table). ",
         responses = {
-            @ApiResponse(responseCode = "200", description = "OTP sent successfully", content = {
+            @ApiResponse(responseCode = "200", description = "OTP sent successfully for user/admin signup", content = {
                 @Content(mediaType = "application/json", schema = @Schema(implementation = UnifiedApiResponse.class))
             }),
             @ApiResponse(responseCode = "400", description = "Mobile number already registered", content = {
@@ -66,8 +66,8 @@ public interface SignupApi {
     )
     
     default ResponseEntity<UnifiedApiResponse> signup(
-        @NotNull @Parameter(name = "mobileNumber", description = "Mobile number to signup", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "mobileNumber", required = true) String mobileNumber,
-        @Parameter(name = "X-Tenant-ID", description = "Optional tenant ID. Required for users, omitted for admins.", in = ParameterIn.HEADER) @RequestHeader(value = "X-Tenant-ID", required = false) String xTenantID
+        @NotNull @Parameter(name = "mobileNumber", description = "Mobile number to signup.", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "mobileNumber", required = true) String mobileNumber,
+        @Parameter(name = "X-Tenant-ID", description = "Tenant ID for users. Omit for admin signup.", in = ParameterIn.HEADER) @RequestHeader(value = "X-Tenant-ID", required = false) String xTenantID
     ) {
         return getDelegate().signup(mobileNumber, xTenantID);
     }

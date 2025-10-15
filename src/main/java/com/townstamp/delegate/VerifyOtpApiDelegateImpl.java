@@ -48,6 +48,7 @@ public class VerifyOtpApiDelegateImpl implements VerifyOtpApiDelegate {
         signup user = userRepository.findByMobileNumber(mobileNumber).orElseGet(() -> {
             signup newUser = new signup();
             newUser.setMobileNumber(mobileNumber);
+//            newUser.setCity(request.getCity());
             // You can set additional fields here, e.g., tenantId
             return userRepository.save(newUser);
         });

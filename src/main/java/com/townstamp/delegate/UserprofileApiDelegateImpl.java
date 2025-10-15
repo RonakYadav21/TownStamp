@@ -5,102 +5,167 @@ import com.townstamp.entityDTO.ErrorResponse;
 import com.townstamp.entityDTO.UnifiedApiResponse;
 import com.townstamp.entityDTO.UserProfileDto;
 import com.townstamp.service.UserProfileService;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.stereotype.Service;
 
-import java.util.List;
-
-@RestController
+@Service
 public class UserprofileApiDelegateImpl implements UserprofileApiDelegate {
 
-    private final UserProfileService userProfileService;
-
-    public UserprofileApiDelegateImpl(UserProfileService userProfileService) {
-        this.userProfileService = userProfileService;
-    }
+    @Autowired
+    private UserProfileService userProfileService;
 
     @Override
-    public ResponseEntity<UnifiedApiResponse> userprofileCreatePost(String xTenantID, UserProfileDto userProfileDto) {
-        UserProfileDto created = userProfileService.createUser(userProfileDto);
+    public ResponseEntity<UnifiedApiResponse> userprofileCreatePost(String xTenantID,
+                                                                    Long userId,
+                                                                    UserProfileDto userProfileDto) {
+        try {
+            UserProfileDto created = userProfileService.createUser(userId, userProfileDto);
 
-        UnifiedApiResponse response = new UnifiedApiResponse()
-                .data(created)
-                .meta(new ErrorResponse()
-                        .error("Success")
-                        .responseCode(200)
-                        .httpResponse("OK"));
+            if (created == null) {
+                ErrorResponse error = new ErrorResponse();
+                error.setError("UserId not found in signup table");
+                error.setResponseCode(HttpStatus.BAD_REQUEST.value());
+                error.setHttpResponse(HttpStatus.BAD_REQUEST.name());
 
-        return ResponseEntity.ok(response);
-    }
+                UnifiedApiResponse response = new UnifiedApiResponse();
+                response.setMeta(error);
+                response.setData(null);
 
-    @Override
-    public ResponseEntity<Void> userprofileIdDelete(String xTenantID, Long id) {
-        boolean deleted = userProfileService.deleteUser(id);
-        return deleted ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
-    }
+                return ResponseEntity.badRequest().body(response);
+            }
 
-    @Override
-    public ResponseEntity<UnifiedApiResponse> userprofileIdGet(String xTenantID, Long id) {
-        UserProfileDto dto = userProfileService.getUserById(id);
-
-        UnifiedApiResponse response = new UnifiedApiResponse();
-
-        if (dto != null) {
-            response
-                    .data(dto)
-                    .meta(new ErrorResponse()
-                            .error("Success")
-                            .responseCode(200)
-                            .httpResponse("OK"));
+            UnifiedApiResponse response = new UnifiedApiResponse();
+            response.setMeta(null);
+            response.setData(created);
             return ResponseEntity.ok(response);
-        } else {
-            response
-                    .data(null)
-                    .meta(new ErrorResponse()
-                            .error("User profile not found")
-                            .responseCode(404)
-                            .httpResponse("NOT_FOUND"));
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+
+        } catch (Exception e) {
+            ErrorResponse error = new ErrorResponse();
+            error.setError("Internal server error: " + e.getMessage());
+            error.setResponseCode(HttpStatus.INTERNAL_SERVER_ERROR.value());
+            error.setHttpResponse(HttpStatus.INTERNAL_SERVER_ERROR.name());
+
+            UnifiedApiResponse response = new UnifiedApiResponse();
+            response.setMeta(error);
+            response.setData(null);
+
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
         }
     }
 
     @Override
-    public ResponseEntity<UnifiedApiResponse> userprofileIdPut(String xTenantID, Long id, UserProfileDto userProfileDto) {
-        UserProfileDto updated = userProfileService.updateUser(id, userProfileDto);
+    public ResponseEntity<UnifiedApiResponse> userprofileUserIdGet(String xTenantID,
+                                                                   Long userId) {
+        try {
+            UserProfileDto dto = userProfileService.getUserByUserId(userId);
 
-        UnifiedApiResponse response = new UnifiedApiResponse();
+            if (dto == null) {
+                ErrorResponse error = new ErrorResponse();
+                error.setError("User profile not found");
+                error.setResponseCode(HttpStatus.NOT_FOUND.value());
+                error.setHttpResponse(HttpStatus.NOT_FOUND.name());
 
-        if (updated != null) {
-            response
-                    .data(updated)
-                    .meta(new ErrorResponse()
-                            .error("Success")
-                            .responseCode(200)
-                            .httpResponse("OK"));
+                UnifiedApiResponse response = new UnifiedApiResponse();
+                response.setMeta(error);
+                response.setData(null);
+
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+            }
+
+            UnifiedApiResponse response = new UnifiedApiResponse();
+            response.setMeta(null);
+            response.setData(dto);
             return ResponseEntity.ok(response);
-        } else {
-            response
-                    .data(null)
-                    .meta(new ErrorResponse()
-                            .error("User profile not found")
-                            .responseCode(404)
-                            .httpResponse("NOT_FOUND"));
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+
+        } catch (Exception e) {
+            ErrorResponse error = new ErrorResponse();
+            error.setError("Internal server error: " + e.getMessage());
+            error.setResponseCode(HttpStatus.INTERNAL_SERVER_ERROR.value());
+            error.setHttpResponse(HttpStatus.INTERNAL_SERVER_ERROR.name());
+
+            UnifiedApiResponse response = new UnifiedApiResponse();
+            response.setMeta(error);
+            response.setData(null);
+
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+        }
+    }
+    @Override
+    public ResponseEntity<UnifiedApiResponse> userprofileUserIdPut(String xTenantID,
+                                                                   Long userId,
+                                                                   UserProfileDto userProfileDto) {
+        try {
+            UserProfileDto updated = userProfileService.updateUser(userId, userProfileDto);
+
+            if (updated == null) {
+                ErrorResponse error = new ErrorResponse();
+                error.setError("User profile not found");
+                error.setResponseCode(HttpStatus.NOT_FOUND.value());
+                error.setHttpResponse(HttpStatus.NOT_FOUND.name());
+
+                UnifiedApiResponse response = new UnifiedApiResponse();
+                response.setMeta(error);
+                response.setData(null);
+
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+            }
+
+            UnifiedApiResponse response = new UnifiedApiResponse();
+            response.setMeta(null);
+            response.setData(updated);
+            return ResponseEntity.ok(response);
+
+        } catch (Exception e) {
+            ErrorResponse error = new ErrorResponse();
+            error.setError("Internal server error: " + e.getMessage());
+            error.setResponseCode(HttpStatus.INTERNAL_SERVER_ERROR.value());
+            error.setHttpResponse(HttpStatus.INTERNAL_SERVER_ERROR.name());
+
+            UnifiedApiResponse response = new UnifiedApiResponse();
+            response.setMeta(error);
+            response.setData(null);
+
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
         }
     }
 
-    // Optional: Get all users
-    public ResponseEntity<UnifiedApiResponse> getAllUsers(String xTenantID) {
-        List<UserProfileDto> users = userProfileService.getAllUsers();
-
-        UnifiedApiResponse response = new UnifiedApiResponse()
-                .data(users)
-                .meta(new ErrorResponse()
-                        .error("Success")
-                        .responseCode(200)
-                        .httpResponse("OK"));
-
-        return ResponseEntity.ok(response);
-    }
+//    @Override
+//    public ResponseEntity<UnifiedApiResponse> userprofileUserIdDelete(String xTenantID,
+//                                                                      Long userId) {
+//        try {
+//            boolean deleted = userProfileService.deleteUser(userId);
+//
+//            if (!deleted) {
+//                ErrorResponse error = new ErrorResponse();
+//                error.setError("User profile not found");
+//                error.setResponseCode(HttpStatus.NOT_FOUND.value());
+//                error.setHttpResponse(HttpStatus.NOT_FOUND.name());
+//
+//                UnifiedApiResponse response = new UnifiedApiResponse();
+//                response.setMeta(error);
+//                response.setData(null);
+//
+//                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+//            }
+//
+//            return ResponseEntity.noContent().build();
+//
+//        } catch (Exception e) {
+//            ErrorResponse error = new ErrorResponse();
+//            error.setError("Internal server error: " + e.getMessage());
+//            error.setResponseCode(HttpStatus.INTERNAL_SERVER_ERROR.value());
+//            error.setHttpResponse(HttpStatus.INTERNAL_SERVER_ERROR.name());
+//
+//            UnifiedApiResponse response = new UnifiedApiResponse();
+//            response.setMeta(error);
+//            response.setData(null);
+//
+//            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+//        }
+//    }
 }
+
+

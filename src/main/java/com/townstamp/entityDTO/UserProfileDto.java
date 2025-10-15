@@ -25,23 +25,59 @@ import jakarta.annotation.Generated;
  * UserProfileDto
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-13T14:39:29.599267100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-14T21:22:10.209922800+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class UserProfileDto {
 
-  private @Nullable String fullName;
+  private @Nullable Long userId;
 
-  private @Nullable String gender;
+  private String fullName;
 
-  private @Nullable String about;
+  private String gender;
+
+  private String about;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  private @Nullable LocalDate dob;
+  private LocalDate dob;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  private @Nullable LocalDateTime createdAt;
+  private JsonNullable<LocalDateTime> createdAt = JsonNullable.<LocalDateTime>undefined();
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   private JsonNullable<LocalDateTime> updatedAt = JsonNullable.<LocalDateTime>undefined();
+
+  public UserProfileDto() {
+    super();
+  }
+
+  /**
+   * Constructor with only required parameters
+   */
+  public UserProfileDto(String fullName, String gender, String about, LocalDate dob) {
+    this.fullName = fullName;
+    this.gender = gender;
+    this.about = about;
+    this.dob = dob;
+  }
+
+  public UserProfileDto userId(Long userId) {
+    this.userId = userId;
+    return this;
+  }
+
+  /**
+   * ID of the linked signup user
+   * @return userId
+   */
+  
+  @Schema(name = "userId", example = "1", description = "ID of the linked signup user", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("userId")
+  public Long getUserId() {
+    return userId;
+  }
+
+  public void setUserId(Long userId) {
+    this.userId = userId;
+  }
 
   public UserProfileDto fullName(String fullName) {
     this.fullName = fullName;
@@ -52,8 +88,8 @@ public class UserProfileDto {
    * Get fullName
    * @return fullName
    */
-  @Size(max = 100) 
-  @Schema(name = "fullName", example = "John Doe", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @NotNull @Size(max = 100) 
+  @Schema(name = "fullName", example = "Piyush Mahajan", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("fullName")
   public String getFullName() {
     return fullName;
@@ -72,8 +108,8 @@ public class UserProfileDto {
    * Get gender
    * @return gender
    */
-  @Size(max = 10) 
-  @Schema(name = "gender", example = "Male", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @NotNull @Size(max = 10) 
+  @Schema(name = "gender", example = "Male", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("gender")
   public String getGender() {
     return gender;
@@ -92,8 +128,8 @@ public class UserProfileDto {
    * Get about
    * @return about
    */
-  @Size(max = 500) 
-  @Schema(name = "about", example = "I love coding and traveling.", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @NotNull @Size(max = 500) 
+  @Schema(name = "about", example = "I love coding and traveling.", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("about")
   public String getAbout() {
     return about;
@@ -112,8 +148,8 @@ public class UserProfileDto {
    * Get dob
    * @return dob
    */
-  @Valid 
-  @Schema(name = "dob", example = "Tue May 15 05:30:00 IST 1990", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @NotNull @Valid 
+  @Schema(name = "dob", example = "Sat Apr 10 05:30:00 IST 2004", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("dob")
   public LocalDate getDob() {
     return dob;
@@ -124,7 +160,7 @@ public class UserProfileDto {
   }
 
   public UserProfileDto createdAt(LocalDateTime createdAt) {
-    this.createdAt = createdAt;
+    this.createdAt = JsonNullable.of(createdAt);
     return this;
   }
 
@@ -133,13 +169,13 @@ public class UserProfileDto {
    * @return createdAt
    */
   @Valid 
-  @Schema(name = "createdAt", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "createdAt", accessMode = Schema.AccessMode.READ_ONLY, requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("createdAt")
-  public LocalDateTime getCreatedAt() {
+  public JsonNullable<LocalDateTime> getCreatedAt() {
     return createdAt;
   }
 
-  public void setCreatedAt(LocalDateTime createdAt) {
+  public void setCreatedAt(JsonNullable<LocalDateTime> createdAt) {
     this.createdAt = createdAt;
   }
 
@@ -153,7 +189,7 @@ public class UserProfileDto {
    * @return updatedAt
    */
   @Valid 
-  @Schema(name = "updatedAt", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @Schema(name = "updatedAt", accessMode = Schema.AccessMode.READ_ONLY, requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("updatedAt")
   public JsonNullable<LocalDateTime> getUpdatedAt() {
     return updatedAt;
@@ -172,11 +208,12 @@ public class UserProfileDto {
       return false;
     }
     UserProfileDto userProfileDto = (UserProfileDto) o;
-    return Objects.equals(this.fullName, userProfileDto.fullName) &&
+    return Objects.equals(this.userId, userProfileDto.userId) &&
+        Objects.equals(this.fullName, userProfileDto.fullName) &&
         Objects.equals(this.gender, userProfileDto.gender) &&
         Objects.equals(this.about, userProfileDto.about) &&
         Objects.equals(this.dob, userProfileDto.dob) &&
-        Objects.equals(this.createdAt, userProfileDto.createdAt) &&
+        equalsNullable(this.createdAt, userProfileDto.createdAt) &&
         equalsNullable(this.updatedAt, userProfileDto.updatedAt);
   }
 
@@ -186,7 +223,7 @@ public class UserProfileDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(fullName, gender, about, dob, createdAt, hashCodeNullable(updatedAt));
+    return Objects.hash(userId, fullName, gender, about, dob, hashCodeNullable(createdAt), hashCodeNullable(updatedAt));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -200,6 +237,7 @@ public class UserProfileDto {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class UserProfileDto {\n");
+    sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    fullName: ").append(toIndentedString(fullName)).append("\n");
     sb.append("    gender: ").append(toIndentedString(gender)).append("\n");
     sb.append("    about: ").append(toIndentedString(about)).append("\n");

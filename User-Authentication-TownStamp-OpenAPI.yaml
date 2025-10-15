@@ -1,0 +1,209 @@
+openapi: 3.0.1
+info:
+  title: Auth API
+  version: 1.0.0
+  description: >
+    Authentication API for multi-tenant system.
+
+    - **Tenant User** signup/login happens using tenant schema based on `X-Tenant-ID` header.  
+    - **Admin** signup/login happens in `public.admin` table (no tenant header required).
+
+servers:
+  - url: /auth
+    description: Local Auth Service
+
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: SUCCESS
+        httpResponse:
+          type: string
+          example: OK
+        responseCode:
+          type: integer
+          example: 200
+
+    OTPData:
+      type: object
+      properties:
+        message:
+          type: string
+          example: OTP sent successfully to 9876543210
+
+    SigninData:
+      type: object
+      properties:
+        userId:
+          type: integer
+          example: 1
+        token:
+          type: string
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+        data:
+          oneOf:
+            - $ref: '#/components/schemas/OTPData'
+            - $ref: '#/components/schemas/SigninData'
+          nullable: true
+
+paths:
+  /signup:
+    post:
+      summary: Send OTP for signup
+      description: >
+        Generate OTP for signup.
+        - If `X-Tenant-ID` is present → signup as **User** (data stored in tenant schema).
+        - If header is omitted → signup as **Admin** (data stored in `public.admin` table).
+      operationId: signup
+      parameters:
+        - in: header
+          name: X-Tenant-ID
+          schema:
+            type: string
+          required: false
+          description: Tenant ID for users. Omit for admin signup.
+        - in: query
+          name: mobileNumber
+          schema:
+            type: string
+          required: true
+          description: Mobile number to signup.
+      responses:
+        '200':
+          description: OTP sent successfully for user/admin signup
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: SUCCESS
+                  httpResponse: OK
+                  responseCode: 200
+                data:
+                  message: OTP sent successfully to 9876543210
+        '400':
+          description: Mobile number already registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: Mobile number already registered!
+                  httpResponse: BAD_REQUEST
+                  responseCode: 400
+                data: null
+
+  /verify-otp:
+    post:
+      summary: Verify OTP and create user/admin
+      description: >
+        Verify OTP sent to mobile number.
+        - If valid and `X-Tenant-ID` is present → create user in tenant schema.
+        - If valid and header is omitted → create admin in `public.admin` table.
+      operationId: verifyOtp
+      parameters:
+        - in: header
+          name: X-Tenant-ID
+          schema:
+            type: string
+          required: false
+          description: Tenant ID (for users only).
+        - in: query
+          name: mobileNumber
+          schema:
+            type: string
+          required: true
+          description: Mobile number for OTP verification.
+        - in: query
+          name: enteredOtp
+          schema:
+            type: string
+          required: true
+          description: OTP entered by user/admin.
+      responses:
+        '200':
+          description: OTP verified successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: SUCCESS
+                  httpResponse: OK
+                  responseCode: 200
+                data:
+                  userId: 1
+                  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        '400':
+          description: Invalid or expired OTP
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: Invalid OTP. Try again!
+                  httpResponse: BAD_REQUEST
+                  responseCode: 400
+                data: null
+
+  /signin:
+    post:
+      summary: Signin user or admin
+      description: >
+        Authenticate a user/admin using mobile number and generate JWT.
+        - If `X-Tenant-ID` is present → tenant user login.
+        - If header is omitted → admin login.
+      operationId: signin
+      parameters:
+        - in: header
+          name: X-Tenant-ID
+          schema:
+            type: string
+          required: false
+          description: Tenant ID for users. Omit for admins.
+        - in: query
+          name: mobileNumber
+          schema:
+            type: string
+          required: true
+          description: Mobile number for login.
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: SUCCESS
+                  httpResponse: OK
+                  responseCode: 200
+                data:
+                  userId: 1
+                  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        '400':
+          description: User not found or not verified
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: User not found!
+                  httpResponse: BAD_REQUEST
+                  responseCode: 400
+                data: null

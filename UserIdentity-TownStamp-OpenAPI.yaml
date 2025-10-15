@@ -1,0 +1,119 @@
+openapi: 3.0.3
+info:
+  title: User Identity API
+  description: APIs for managing user identity documents in TownStamp
+  version: 1.0.0
+tags:
+  - name: UserIdentity
+    description: Operations related to user identity verification
+
+paths:
+  /user-identity/upload:
+    post:
+      summary: Upload user identity documents
+      operationId: uploadUserIdentity
+      tags:
+        - UserIdentity
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: integer
+                  format: int64
+                  description: ID of the user
+                aadharFile:
+                  type: string
+                  format: binary
+                  description: Aadhar document file
+                faceImageFile:
+                  type: string
+                  format: binary
+                  description: Face image file
+                voiceRecordingFile:
+                  type: string
+                  format: binary
+                  description: Voice recording file
+              required:
+                - userId
+                - aadharFile
+                - faceImageFile
+                - voiceRecordingFile
+      responses:
+        '200':
+          description: User identity uploaded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '400':
+          description: Bad request - missing or invalid data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  parameters:
+    X-Tenant-ID:
+      name: X-Tenant-ID
+      in: header
+      description: Tenant identifier for multi-tenancy.
+      required: true
+      schema:
+        type: string
+
+  schemas:
+    UserIdentity:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        userId:
+          type: integer
+          format: int64
+        aadharFileUrl:
+          type: string
+        faceImageFileUrl:
+          type: string
+        voiceRecordingFileUrl:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "Example of error message for API"
+        responseCode:
+          type: integer
+          example: 400
+        httpResponse:
+          type: string
+          example: "BAD_REQUEST"
+
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+        data:
+          $ref: '#/components/schemas/UserIdentity'

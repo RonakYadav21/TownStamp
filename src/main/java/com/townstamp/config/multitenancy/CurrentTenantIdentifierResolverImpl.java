@@ -6,19 +6,19 @@ import org.springframework.stereotype.Component;
 
 @Slf4j
 @Component
-public class CurrentTenantIdentifierResolverImpl implements CurrentTenantIdentifierResolver<String>{
+public class CurrentTenantIdentifierResolverImpl implements CurrentTenantIdentifierResolver<String> {
 
-    private static final String DEFAULT_TENANT = "public"; // Default schema
+    private static final String DEFAULT_TENANT = "public";
 
     @Override
     public String resolveCurrentTenantIdentifier() {
         String tenant = TenantContext.getTenant();
-        log.info("CurrentTenantIdentifierResolverImpl: Resolving tenant as {}", tenant);
+        log.info("🧩 CurrentTenantIdentifierResolver: active tenant = {}", tenant);
         return (tenant != null) ? tenant : DEFAULT_TENANT;
     }
+
     @Override
     public boolean validateExistingCurrentSessions() {
         return true;
     }
 }
-

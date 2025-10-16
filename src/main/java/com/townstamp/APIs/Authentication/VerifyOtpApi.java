@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.Map;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-15T15:20:24.930546900+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-16T14:19:35.762141200+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Validated
 @Tag(name = "verify-otp", description = "the verify-otp API")
 public interface VerifyOtpApi {
@@ -39,23 +39,23 @@ public interface VerifyOtpApi {
 
     /**
      * POST /verify-otp : Verify OTP and create user/admin
-     * Verify OTP sent to mobile number. - If valid and &#x60;X-Tenant-ID&#x60; is present → create user in tenant schema. - If valid and header is omitted → create admin in &#x60;public.admin&#x60; table. 
+     * Verify OTP sent to mobile number. If successful, create user/admin and return JWT.
      *
-     * @param mobileNumber Mobile number for OTP verification. (required)
-     * @param enteredOtp OTP entered by user/admin. (required)
-     * @param xTenantID Tenant ID (for users only). (optional)
+     * @param mobileNumber Mobile number for OTP verification (required)
+     * @param enteredOtp OTP entered by user (required)
+     * @param xTenantID Optional tenant ID (optional)
      * @return OTP verified successfully (status code 200)
-     *         or Invalid or expired OTP (status code 400)
+     *         or Invalid OTP (status code 400)
      */
     @Operation(
         operationId = "verifyOtp",
         summary = "Verify OTP and create user/admin",
-        description = "Verify OTP sent to mobile number. - If valid and `X-Tenant-ID` is present → create user in tenant schema. - If valid and header is omitted → create admin in `public.admin` table. ",
+        description = "Verify OTP sent to mobile number. If successful, create user/admin and return JWT.",
         responses = {
             @ApiResponse(responseCode = "200", description = "OTP verified successfully", content = {
                 @Content(mediaType = "application/json", schema = @Schema(implementation = UnifiedApiResponse.class))
             }),
-            @ApiResponse(responseCode = "400", description = "Invalid or expired OTP", content = {
+            @ApiResponse(responseCode = "400", description = "Invalid OTP", content = {
                 @Content(mediaType = "application/json", schema = @Schema(implementation = UnifiedApiResponse.class))
             })
         }
@@ -67,9 +67,9 @@ public interface VerifyOtpApi {
     )
     
     default ResponseEntity<UnifiedApiResponse> verifyOtp(
-        @NotNull @Parameter(name = "mobileNumber", description = "Mobile number for OTP verification.", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "mobileNumber", required = true) String mobileNumber,
-        @NotNull @Parameter(name = "enteredOtp", description = "OTP entered by user/admin.", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "enteredOtp", required = true) String enteredOtp,
-        @Parameter(name = "X-Tenant-ID", description = "Tenant ID (for users only).", in = ParameterIn.HEADER) @RequestHeader(value = "X-Tenant-ID", required = false) String xTenantID
+        @NotNull @Parameter(name = "mobileNumber", description = "Mobile number for OTP verification", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "mobileNumber", required = true) String mobileNumber,
+        @NotNull @Parameter(name = "enteredOtp", description = "OTP entered by user", required = true, in = ParameterIn.QUERY) @Valid @RequestParam(value = "enteredOtp", required = true) String enteredOtp,
+        @Parameter(name = "X-Tenant-ID", description = "Optional tenant ID", in = ParameterIn.HEADER) @RequestHeader(value = "X-Tenant-ID", required = false) String xTenantID
     ) {
         return getDelegate().verifyOtp(mobileNumber, enteredOtp, xTenantID);
     }

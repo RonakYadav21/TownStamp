@@ -146,6 +146,7 @@ components:
         - gender
         - about
         - dob
+        - religion
       properties:
         userId:
           type: integer
@@ -156,18 +157,70 @@ components:
           type: string
           maxLength: 100
           example: "Piyush Mahajan"
-        gender:
-          type: string
-          maxLength: 10
-          example: "Male"
-        about:
-          type: string
-          maxLength: 500
-          example: "I love coding and traveling."
         dob:
           type: string
           format: date
           example: "2004-04-10"
+        gender:
+          type: string
+          maxLength: 10
+          example: "Male"
+        occupation:
+          type: string
+          enum:
+            - STUDENT
+            - ENGINEER
+            - DOCTOR
+            - TEACHER
+            - BUSINESS
+            - GOVERNMENT_EMPLOYEE
+            - FARMER
+            - HOUSEWIFE
+            - UNEMPLOYED
+            - OTHER
+          example: "ENGINEER"
+
+        religion:
+          type: string
+          enum:
+            - HINDU
+            - MUSLIM
+            - CHRISTIAN
+            - SIKH
+            - BUDDHIST
+            - JAIN
+            - PARSI
+            - JEWISH
+            - OTHER
+          example: "HINDU"
+
+        relationshipStatus:
+          type: string
+          enum:
+            - SINGLE
+            - IN_RELATIONSHIP
+            - MARRIED
+            - ENGAGED
+            - DIVORCED
+            - WIDOWED
+            - SEPARATED
+            - OTHER
+          example: "SINGLE"
+
+        height:
+          type: number
+          format: double
+          example: 175.5
+
+        weight:
+          type: number
+          format: double
+          example: 70.2
+
+        about:
+          type: string
+          maxLength: 500
+          example: "I love coding and traveling."
         createdAt:
           type: string
           format: date-time

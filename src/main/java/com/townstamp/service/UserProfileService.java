@@ -3,6 +3,9 @@ package com.townstamp.service;
 import com.townstamp.entity.UserProfile;
 import com.townstamp.entity.signup;
 import com.townstamp.entityDTO.UserProfileDto;
+import com.townstamp.enums.Occupation;
+import com.townstamp.enums.RelationshipStatus;
+import com.townstamp.enums.Religion;
 import com.townstamp.repository.UserProfileRepository;
 import com.townstamp.repository.signupRepository;
 import jakarta.transaction.Transactional;
@@ -64,7 +67,21 @@ public class UserProfileService {
                     existing.setGender(dto.getGender());
                     existing.setAbout(dto.getAbout());
                     existing.setDob(dto.getDob());
+                    if (dto.getReligion() != null) {
+                        existing.setReligion(Religion.valueOf(dto.getReligion().name()));
+                    }
+                    if (dto.getOccupation() != null) {
+                        existing.setOccupation(Occupation.valueOf(dto.getOccupation().name()));
+                    }
+                    if (dto.getRelationshipStatus() != null) {
+                        existing.setRelationshipStatus(RelationshipStatus.valueOf(dto.getRelationshipStatus().name()));
+                    }
+
+                    existing.setHeight(dto.getHeight() != null ? dto.getHeight() : 0);
+                    existing.setWeight(dto.getWeight() != null ? dto.getWeight() : 0);
+
                     existing.setUpdatedAt(LocalDateTime.now());
+
                     UserProfile updated = userProfileRepository.save(existing);
                     return modelMapper.map(updated, UserProfileDto.class);
                 }).orElse(null);

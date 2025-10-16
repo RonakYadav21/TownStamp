@@ -5,6 +5,7 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
+
         <!-- Public schema -->
         <include file="db/changelog/tenants/modules/2025-10-13_14-25-18_create_signup_table.sql"/>
         <!-- Tenant schema -->
@@ -14,4 +15,12 @@
         <include file="db/changelog/tenants/modules/2025-10-13_14-31-04_create_user_photo_table.sql"/>
         <include file="db/changelog/tenants/modules/2025-10-13_14-32-27_create_user_identity_table.sql"/>
     <include file="db/changelog/tenants/modules/2025-10-16_13-21-22_create_user_interest_table.sql"/>
+     <include file="db/changelog/tenants/modules/2025-10-16_12-03-06_create_user_preference_table.sql"/>
 </databaseChangeLog>
+
+
+
+   
+
+
+

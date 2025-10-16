@@ -1,0 +1,197 @@
+openapi: 3.0.1
+info:
+  title: User Preferences API
+  version: 1.0.0
+  description: API to manage user preferences in a multi-tenant system.
+
+components:
+  schemas:
+    UserPreferenceDTO:
+      type: object
+      properties:
+        minAge:
+          type: integer
+          example: 25
+        maxAge:
+          type: integer
+          example: 35
+        minDistanceKm:
+          type: integer
+          example: 5
+        maxDistanceKm:
+          type: integer
+          example: 50
+        interestMatchPriority:
+          type: boolean
+          example: false
+        preferredVenues:
+          type: array
+          items:
+            type: string
+          example: ["Cafe", "Club"]
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "User not found"
+        httpResponse:
+          type: string
+          example: "NOT_FOUND"
+        responseCode:
+          type: integer
+          example: 404
+
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+          nullable: true
+        data:
+          oneOf:
+            - $ref: '#/components/schemas/UserPreferenceDTO'
+            - type: string
+          nullable: true
+
+paths:
+  /preferences/{userId}:
+    post:
+      summary: Create or update user preferences
+      description: Create or update preferences for a tenant user. `userId` must exist in signup table. Tenant ID must be passed in header.
+      operationId: saveUserPreferences
+      parameters:
+        - name: X-Tenant-ID
+          in: header
+          description: Tenant identifier for multi-tenancy
+          required: true
+          schema:
+            type: string
+        - name: userId
+          in: path
+          description: User ID from signup table (foreign key)
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserPreferenceDTO'
+            example:
+              minAge: 25
+              maxAge: 35
+              minDistanceKm: 5
+              maxDistanceKm: 50
+              interestMatchPriority: false
+              preferredVenues: ["Cafe", "Club"]
+      responses:
+        '200':
+          description: Preferences saved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta: null
+                data:
+                  minAge: 25
+                  maxAge: 35
+                  minDistanceKm: 5
+                  maxDistanceKm: 50
+                  interestMatchPriority: false
+                  preferredVenues: ["Cafe", "Club"]
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: "Missing tenant ID"
+                  httpResponse: "BAD_REQUEST"
+                  responseCode: 400
+                data: null
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: "User not found"
+                  httpResponse: "NOT_FOUND"
+                  responseCode: 404
+                data: null
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: "Internal server error"
+                  httpResponse: "INTERNAL_SERVER_ERROR"
+                  responseCode: 500
+                data: null
+
+    get:
+      summary: Get user preferences
+      description: Retrieve preferences for a tenant user. Requires `X-Tenant-ID` header and `userId` path parameter. Returns 404 if user or preference not found.
+      operationId: getUserPreferences
+      parameters:
+        - name: X-Tenant-ID
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Preferences retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta: null
+                data:
+                  minAge: 25
+                  maxAge: 35
+                  minDistanceKm: 5
+                  maxDistanceKm: 50
+                  interestMatchPriority: false
+                  preferredVenues: ["Cafe", "Club"]
+        '404':
+          description: User or preferences not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: "User not found"
+                  httpResponse: "NOT_FOUND"
+                  responseCode: 404
+                data: null
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: "Internal server error"
+                  httpResponse: "INTERNAL_SERVER_ERROR"
+                  responseCode: 500
+                data: null

@@ -18,7 +18,7 @@ import jakarta.annotation.Generated;
  * A delegate to be called by the {@link SigninApiController}}.
  * Implement this interface with a {@link org.springframework.stereotype.Service} annotated class.
  */
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-15T15:20:24.930546900+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-16T13:45:47.347134100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public interface SigninApiDelegate {
 
     default Optional<NativeWebRequest> getRequest() {

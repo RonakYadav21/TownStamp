@@ -18,7 +18,7 @@ import jakarta.annotation.Generated;
  * A delegate to be called by the {@link VerifyOtpApiController}}.
  * Implement this interface with a {@link org.springframework.stereotype.Service} annotated class.
  */
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-16T13:45:47.347134100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-16T14:22:40.979594400+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public interface VerifyOtpApiDelegate {
 
     default Optional<NativeWebRequest> getRequest() {
@@ -27,13 +27,13 @@ public interface VerifyOtpApiDelegate {
 
     /**
      * POST /verify-otp : Verify OTP and create user/admin
-     * Verify OTP sent to mobile number. - If valid and &#x60;X-Tenant-ID&#x60; is present → create user in tenant schema. - If valid and header is omitted → create admin in &#x60;public.admin&#x60; table. 
+     * Verify OTP sent to mobile number. If successful, create user/admin and return JWT.
      *
-     * @param mobileNumber Mobile number for OTP verification. (required)
-     * @param enteredOtp OTP entered by user/admin. (required)
-     * @param xTenantID Tenant ID (for users only). (optional)
+     * @param mobileNumber Mobile number for OTP verification (required)
+     * @param enteredOtp OTP entered by user (required)
+     * @param xTenantID Optional tenant ID (optional)
      * @return OTP verified successfully (status code 200)
-     *         or Invalid or expired OTP (status code 400)
+     *         or Invalid OTP (status code 400)
      * @see VerifyOtpApi#verifyOtp
      */
     default ResponseEntity<UnifiedApiResponse> verifyOtp(String mobileNumber,
@@ -42,12 +42,12 @@ public interface VerifyOtpApiDelegate {
         getRequest().ifPresent(request -> {
             for (MediaType mediaType: MediaType.parseMediaTypes(request.getHeader("Accept"))) {
                 if (mediaType.isCompatibleWith(MediaType.valueOf("application/json"))) {
-                    String exampleString = "{ \"data\" : { \"message\" : \"OTP sent successfully to 9876543210\" }, \"meta\" : { \"error\" : \"SUCCESS\", \"httpResponse\" : \"OK\", \"responseCode\" : 200 } }";
+                    String exampleString = "{ \"data\" : { \"userId\" : 1, \"token\" : \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\" }, \"meta\" : { \"error\" : \"Invalid OTP. Try again!\", \"httpResponse\" : \"BAD_REQUEST\", \"responseCode\" : 400 } }";
                     ApiUtil.setExampleResponse(request, "application/json", exampleString);
                     break;
                 }
                 if (mediaType.isCompatibleWith(MediaType.valueOf("application/json"))) {
-                    String exampleString = "{ \"data\" : { \"message\" : \"OTP sent successfully to 9876543210\" }, \"meta\" : { \"error\" : \"SUCCESS\", \"httpResponse\" : \"OK\", \"responseCode\" : 200 } }";
+                    String exampleString = "{ \"data\" : { \"userId\" : 1, \"token\" : \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\" }, \"meta\" : { \"error\" : \"Invalid OTP. Try again!\", \"httpResponse\" : \"BAD_REQUEST\", \"responseCode\" : 400 } }";
                     ApiUtil.setExampleResponse(request, "application/json", exampleString);
                     break;
                 }

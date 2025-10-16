@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-16T13:45:50.179177900+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-16T14:22:43.289305300+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Controller
 @RequestMapping("${openapi.citySchema.base-path:}")
 public class UserApiController implements UserApi {

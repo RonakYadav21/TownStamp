@@ -18,7 +18,7 @@ import jakarta.annotation.Generated;
  * A delegate to be called by the {@link SignupApiController}}.
  * Implement this interface with a {@link org.springframework.stereotype.Service} annotated class.
  */
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-16T13:45:47.347134100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-16T14:22:40.979594400+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public interface SignupApiDelegate {
 
     default Optional<NativeWebRequest> getRequest() {
@@ -27,11 +27,11 @@ public interface SignupApiDelegate {
 
     /**
      * POST /signup : Send OTP for signup
-     * Generate OTP for signup. - If &#x60;X-Tenant-ID&#x60; is present → signup as **User** (data stored in tenant schema). - If header is omitted → signup as **Admin** (data stored in &#x60;public.admin&#x60; table). 
+     * Generate OTP for user or admin signup. Users include X-Tenant-ID header; admins omit it.
      *
-     * @param mobileNumber Mobile number to signup. (required)
-     * @param xTenantID Tenant ID for users. Omit for admin signup. (optional)
-     * @return OTP sent successfully for user/admin signup (status code 200)
+     * @param mobileNumber Mobile number to signup (required)
+     * @param xTenantID Optional tenant ID. Required for users, omitted for admins. (optional)
+     * @return OTP sent successfully (status code 200)
      *         or Mobile number already registered (status code 400)
      * @see SignupApi#signup
      */
@@ -40,12 +40,12 @@ public interface SignupApiDelegate {
         getRequest().ifPresent(request -> {
             for (MediaType mediaType: MediaType.parseMediaTypes(request.getHeader("Accept"))) {
                 if (mediaType.isCompatibleWith(MediaType.valueOf("application/json"))) {
-                    String exampleString = "{ \"data\" : { \"message\" : \"OTP sent successfully to 9876543210\" }, \"meta\" : { \"error\" : \"SUCCESS\", \"httpResponse\" : \"OK\", \"responseCode\" : 200 } }";
+                    String exampleString = "{ \"data\" : { \"userId\" : 1, \"token\" : \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\" }, \"meta\" : { \"error\" : \"Invalid OTP. Try again!\", \"httpResponse\" : \"BAD_REQUEST\", \"responseCode\" : 400 } }";
                     ApiUtil.setExampleResponse(request, "application/json", exampleString);
                     break;
                 }
                 if (mediaType.isCompatibleWith(MediaType.valueOf("application/json"))) {
-                    String exampleString = "{ \"data\" : { \"message\" : \"OTP sent successfully to 9876543210\" }, \"meta\" : { \"error\" : \"SUCCESS\", \"httpResponse\" : \"OK\", \"responseCode\" : 200 } }";
+                    String exampleString = "{ \"data\" : { \"userId\" : 1, \"token\" : \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\" }, \"meta\" : { \"error\" : \"Invalid OTP. Try again!\", \"httpResponse\" : \"BAD_REQUEST\", \"responseCode\" : 400 } }";
                     ApiUtil.setExampleResponse(request, "application/json", exampleString);
                     break;
                 }

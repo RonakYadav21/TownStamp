@@ -19,7 +19,7 @@ import jakarta.annotation.Generated;
  * A delegate to be called by the {@link PreferencesApiController}}.
  * Implement this interface with a {@link org.springframework.stereotype.Service} annotated class.
  */
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-16T13:45:49.777955500+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-16T14:22:42.929404900+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public interface PreferencesApiDelegate {
 
     default Optional<NativeWebRequest> getRequest() {

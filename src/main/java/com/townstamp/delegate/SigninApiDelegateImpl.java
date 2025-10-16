@@ -8,6 +8,7 @@ import com.townstamp.entityDTO.ErrorResponse;
 import com.townstamp.security.JwtUtil;
 import com.townstamp.repository.signupRepository;
 
+import com.townstamp.service.OtpService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -18,11 +19,11 @@ import java.util.Optional;
 public class SigninApiDelegateImpl implements SigninApiDelegate {
 
     private final signupRepository userRepository;
-    private final JwtUtil jwtUtil;
+    private final OtpService otpService;
 
-    public SigninApiDelegateImpl(signupRepository userRepository, JwtUtil jwtUtil) {
+    public SigninApiDelegateImpl(signupRepository userRepository,OtpService otpService) {
         this.userRepository = userRepository;
-        this.jwtUtil = jwtUtil;
+        this.otpService = otpService;
     }
 
     @Override
@@ -44,16 +45,13 @@ public class SigninApiDelegateImpl implements SigninApiDelegate {
 
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
         }
-
+        String otpToken = otpService.generateOtp(mobileNumber);
         signup user = userOpt.get();
-
-        // Generate JWT token
-        String token = jwtUtil.generateToken(user.getMobileNumber());
-
-        // Create SigninData DTO
+        // Wrap OTP in SigninData DTO
         SigninData signinData = new SigninData()
-                .userId(user.getId().intValue())
-                .token(token);
+                .userId(null)   // no user yet for signin OTP
+                .token(otpToken); // send OTP as token (you can also add a separate field)
+
 
         // Wrap in UnifiedApiResponse
         ErrorResponse successMeta = new ErrorResponse();

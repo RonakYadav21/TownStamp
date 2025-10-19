@@ -1,6 +1,5 @@
 package com.townstamp.entity;
 
-import com.townstamp.enums.SubscriptionPlan;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -24,9 +23,10 @@ public class Subscription {
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private Signup user;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "plan_name")
-    private SubscriptionPlan planName;
+    @ManyToOne
+    @JoinColumn(name = "plan_id", nullable = false)
+    private SubscriptionPlan plan;
+
     private BigDecimal price;
     private Integer durationInDays;
     private Integer maxRightSwipes;

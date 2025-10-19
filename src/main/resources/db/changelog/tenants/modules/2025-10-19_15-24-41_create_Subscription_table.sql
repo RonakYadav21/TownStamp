@@ -15,3 +15,11 @@ CREATE TABLE subscription (
                               created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                               CONSTRAINT fk_subscription_user FOREIGN KEY (user_id) REFERENCES signup(id)
 );
+
+-- changeset Rounak:2025-10-19_15-24-41-v1
+ALTER TABLE subscription
+    ADD COLUMN plan_id BIGINT;
+
+ALTER TABLE subscription
+    ADD CONSTRAINT fk_subscription_plan
+        FOREIGN KEY (plan_id) REFERENCES subscription_plan(id);

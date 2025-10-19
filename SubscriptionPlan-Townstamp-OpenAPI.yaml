@@ -1,0 +1,161 @@
+openapi: 3.0.1
+info:
+  title: SubscriptionPlan API
+  version: 1.0.0
+  description: CRUD API for managing subscription plans
+
+paths:
+  /SubscriptionPlan:
+    get:
+      summary: Get all subscription plans
+      operationId: getAllPlans
+      responses:
+        '200':
+          description: List of subscription plans
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+    post:
+      summary: Create a new subscription plan
+      operationId: createPlan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriptionPlanDTO'
+      responses:
+        '200':
+          description: Plan created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+  /SubscriptionPlan/{id}:
+    get:
+      summary: Get a subscription plan by ID
+      operationId: getPlanById
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: ID of the subscription plan
+      responses:
+        '200':
+          description: Subscription plan found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: Plan not found
+
+    put:
+      summary: Update a subscription plan
+      operationId: updatePlan
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriptionPlanDTO'
+      responses:
+        '200':
+          description: Plan updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: Plan not found
+
+    delete:
+      summary: Delete a subscription plan
+      operationId: deletePlan
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '204':
+          description: Plan deleted successfully
+        '404':
+          description: Plan not found
+
+components:
+  schemas:
+    SubscriptionPlanDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        planName:
+          type: string
+          example: Premium
+        price:
+          type: number
+          format: float
+          example: 500
+        durationInDays:
+          type: integer
+          example: 30
+        maxRightSwipes:
+          type: integer
+          example: 40
+        maxLeftSwipes:
+          type: integer
+          example: 10
+        maxTableCreation:
+          type: integer
+          example: 6
+        canLeftSwipe:
+          type: boolean
+          example: true
+        canSeeWhoFollowed:
+          type: boolean
+          example: true
+        featureUnlocks:
+          type: string
+          example: "Extended visibility, premium badge, boost profile"
+        isActive:
+          type: boolean
+          example: true
+
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          type: object
+          properties:
+            error:
+              type: string
+              example: SUCCESS
+            httpResponse:
+              type: string
+              example: OK
+            responseCode:
+              type: integer
+              example: 200
+        data:
+          oneOf:
+            - $ref: '#/components/schemas/SubscriptionPlanDTO'
+            - type: array
+              items:
+                $ref: '#/components/schemas/SubscriptionPlanDTO'
+            - type: object
+          nullable: true

@@ -1,7 +1,7 @@
 package com.townstamp.service;
 
 import com.townstamp.entity.Interest;
-import com.townstamp.entity.signup;
+import com.townstamp.entity.Signup;
 import com.townstamp.entityDTO.InterestDTO;
 import com.townstamp.repository.InterestRepository;
 import com.townstamp.repository.signupRepository;
@@ -28,7 +28,7 @@ public class InterestService {
     // CREATE Interest
     public InterestDTO createInterest(Long userId, InterestDTO dto) {
 
-        signup user = signupRepository.findById(userId)
+        Signup user = signupRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
         Interest interest = modelMapper.map(dto, Interest.class);
         interest.setUser(user);

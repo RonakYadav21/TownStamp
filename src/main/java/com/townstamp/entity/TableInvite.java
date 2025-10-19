@@ -1,5 +1,6 @@
 package com.townstamp.entity;
 
+import com.townstamp.enums.InviteStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -30,7 +31,8 @@ public class TableInvite {
     @JoinColumn(name = "invited_user", nullable = false)
     private Signup invitedUser;
 
-    private String status = "PENDING";
+    @Enumerated(EnumType.STRING)
+    private InviteStatus status = InviteStatus.PENDING;
 
     @Column(name = "sent_at")
     private LocalDateTime sentAt = LocalDateTime.now();

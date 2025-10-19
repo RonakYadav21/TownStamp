@@ -1,5 +1,6 @@
 package com.townstamp.entity;
 
+import com.townstamp.enums.ActionType;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -26,7 +27,8 @@ public class TableActivity {
     @JoinColumn(name = "user_id", nullable = false)
     private Signup user;
 
-    private String actionType;
+    @Enumerated(EnumType.STRING)
+    private ActionType actionType;
     private String message;
 
     @Column(name = "timestamp")

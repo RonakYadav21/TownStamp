@@ -1,5 +1,6 @@
 package com.townstamp.entity;
 
+import com.townstamp.enums.ReportStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -25,7 +26,8 @@ public class Report {
     private String targetType;
     private Long targetId;
     private String reason;
-    private String status = "OPEN";
+    @Enumerated(EnumType.STRING)
+    private ReportStatus status = ReportStatus.OPEN;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();

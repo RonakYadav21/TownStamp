@@ -11,7 +11,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.cloudinary.Cloudinary;
 import com.cloudinary.utils.ObjectUtils;
 import com.townstamp.entity.UserPhoto;
-import com.townstamp.entity.signup;
+import com.townstamp.entity.Signup;
 import com.townstamp.repository.UserPhotoRepository;
 import com.townstamp.repository.signupRepository;
 
@@ -27,7 +27,7 @@ public class UserPhotoService {
     private signupRepository usersRepository;
 
     public List<String> uploadAndSaveUserPhotos(Integer userId, List<MultipartFile> photos) throws java.io.IOException {
-        signup user = usersRepository.findById(Long.valueOf(userId))
+        Signup user = usersRepository.findById(Long.valueOf(userId))
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         List<String> uploadedUrls = new ArrayList<>();

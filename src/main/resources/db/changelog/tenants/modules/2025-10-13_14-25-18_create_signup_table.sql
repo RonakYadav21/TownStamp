@@ -10,3 +10,10 @@ CREATE TABLE signup (
 
 --changeset Ronak:2025-10-13_14-25-18-v1
 ALTER TABLE signup DROP COLUMN city;
+
+--changeset Ronak:2025-10-13_14-25-18-v2
+ALTER TABLE signup
+ADD COLUMN swipe_count INT DEFAULT 0,
+ADD COLUMN table_created_count INT DEFAULT 0,
+ADD COLUMN last_swipe_reset TIMESTAMP,
+ADD COLUMN last_active TIMESTAMP;

@@ -5,10 +5,10 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.townstamp.entity.UserIdentity;
-import com.townstamp.entity.signup;
+import com.townstamp.entity.Signup;
 
-public interface signupRepository extends JpaRepository<signup, Long> {
+public interface signupRepository extends JpaRepository<Signup, Long> {
 
-    Optional<signup> findByMobileNumber(String mobileNumber);
+    Optional<Signup> findByMobileNumber(String mobileNumber);
  
 }

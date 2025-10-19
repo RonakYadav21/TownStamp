@@ -3,7 +3,7 @@ package com.townstamp.delegate;
 import com.townstamp.APIs.Authentication.SignupApiDelegate;
 import com.townstamp.entityDTO.UnifiedApiResponse;
 import com.townstamp.entityDTO.ErrorResponse;
-import com.townstamp.entity.signup;
+import com.townstamp.entity.Signup;
 import com.townstamp.entityDTO.SigninData;
 import com.townstamp.repository.signupRepository;
 import com.townstamp.service.OtpService;
@@ -29,7 +29,7 @@ public class SignupApiDelegateImpl implements SignupApiDelegate {
     public ResponseEntity<UnifiedApiResponse> signup(String mobileNumber, String xTenantID) {
 
         // Check if user already exists
-        Optional<signup> userOpt = userRepository.findByMobileNumber(mobileNumber);
+        Optional<Signup> userOpt = userRepository.findByMobileNumber(mobileNumber);
         if (userOpt.isPresent()) {
             UnifiedApiResponse response = new UnifiedApiResponse();
             ErrorResponse meta = new ErrorResponse();

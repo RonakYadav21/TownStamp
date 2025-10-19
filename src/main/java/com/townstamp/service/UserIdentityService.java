@@ -1,7 +1,7 @@
 package com.townstamp.service;
 
 import com.townstamp.entity.UserIdentity;
-import com.townstamp.entity.signup;
+import com.townstamp.entity.Signup;
 import com.townstamp.entityDTO.ErrorResponse;
 import com.townstamp.entityDTO.UnifiedApiResponse;
 import com.townstamp.repository.UserIdentityRepository;
@@ -42,7 +42,7 @@ public class UserIdentityService {
         }
 
         // ✅ Validate user
-        signup user = signuprepo.findById(userId)
+        Signup user = signuprepo.findById(userId)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
         // ✅ Upload files to Cloudinary

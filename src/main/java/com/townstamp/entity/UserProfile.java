@@ -17,7 +17,7 @@ public class UserProfile {
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
-    private signup user;
+    private Signup user;
 
     @Column(name = "full_name", nullable = false)
     private String fullName;

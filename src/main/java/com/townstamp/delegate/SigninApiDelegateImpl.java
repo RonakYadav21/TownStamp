@@ -1,7 +1,7 @@
 package com.townstamp.delegate;
 
 import com.townstamp.APIs.Authentication.SigninApiDelegate;
-import com.townstamp.entity.signup;
+import com.townstamp.entity.Signup;
 import com.townstamp.entityDTO.SigninData;
 import com.townstamp.entityDTO.UnifiedApiResponse;
 import com.townstamp.entityDTO.ErrorResponse;
@@ -29,7 +29,7 @@ public class SigninApiDelegateImpl implements SigninApiDelegate {
     @Override
     public ResponseEntity<UnifiedApiResponse> signin(String mobileNumber, String xTenantID) {
 
-        Optional<signup> userOpt = userRepository.findByMobileNumber(mobileNumber);
+        Optional<Signup> userOpt = userRepository.findByMobileNumber(mobileNumber);
 
         UnifiedApiResponse response = new UnifiedApiResponse();
 
@@ -46,7 +46,7 @@ public class SigninApiDelegateImpl implements SigninApiDelegate {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
         }
         String otpToken = otpService.generateOtp(mobileNumber);
-        signup user = userOpt.get();
+        Signup user = userOpt.get();
         // Wrap OTP in SigninData DTO
         SigninData signinData = new SigninData()
                 .userId(null)   // no user yet for signin OTP

@@ -14,7 +14,7 @@ public class UserIdentity {
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
-    private signup user;
+    private Signup user;
 
     @Column(name = "aadhar_url")
     private String aadharUrl;

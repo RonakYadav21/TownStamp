@@ -23,5 +23,5 @@ public class UserPhoto {
     // Many photos can belong to one user
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
-    private signup user;
+    private Signup user;
 }

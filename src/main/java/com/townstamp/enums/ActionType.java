@@ -1,0 +1,15 @@
+package com.townstamp.enums;
+
+public enum ActionType {
+    CREATED_TABLE,
+    JOINED_TABLE,
+    LEFT_TABLE,
+    SENT_INVITE,
+    ACCEPTED_INVITE,
+    REJECTED_INVITE,
+    REMOVED_MEMBER,
+    UPDATED_DESCRIPTION,
+    TABLE_CLOSED,
+    REPORT_SUBMITTED
+}
+

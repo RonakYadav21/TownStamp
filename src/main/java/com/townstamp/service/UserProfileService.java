@@ -1,7 +1,7 @@
 package com.townstamp.service;
 
 import com.townstamp.entity.UserProfile;
-import com.townstamp.entity.signup;
+import com.townstamp.entity.Signup;
 import com.townstamp.entityDTO.UserProfileDto;
 import com.townstamp.enums.Occupation;
 import com.townstamp.enums.RelationshipStatus;
@@ -33,13 +33,13 @@ public class UserProfileService {
     }
 
     /** Check if user exists in signup table */
-    public Optional<signup> getSignupById(Long userId) {
+    public Optional<Signup> getSignupById(Long userId) {
         return signupRepository.findById(userId);
     }
 
     /** Create a new UserProfile */
     public UserProfileDto createUser(Long userId, UserProfileDto dto) {
-        Optional<signup> signupOpt = getSignupById(userId);
+        Optional<Signup> signupOpt = getSignupById(userId);
         if (signupOpt.isEmpty()) {
             return null; // UserId not found
         }

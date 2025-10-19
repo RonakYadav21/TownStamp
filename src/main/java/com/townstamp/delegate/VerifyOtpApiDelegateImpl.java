@@ -1,10 +1,10 @@
 package com.townstamp.delegate;
 
 import com.townstamp.APIs.Authentication.VerifyOtpApiDelegate;
+import com.townstamp.entity.Signup;
 import com.townstamp.entityDTO.UnifiedApiResponse;
 import com.townstamp.entityDTO.ErrorResponse;
 import com.townstamp.entityDTO.SigninData;
-import com.townstamp.entity.signup;
 import com.townstamp.repository.signupRepository;
 import com.townstamp.security.JwtUtil;
 import com.townstamp.service.OtpService;
@@ -45,8 +45,8 @@ public class VerifyOtpApiDelegateImpl implements VerifyOtpApiDelegate {
         }
 
         // Check if user already exists, else create
-        signup user = userRepository.findByMobileNumber(mobileNumber).orElseGet(() -> {
-            signup newUser = new signup();
+        Signup user = userRepository.findByMobileNumber(mobileNumber).orElseGet(() -> {
+            Signup newUser = new Signup();
             newUser.setMobileNumber(mobileNumber);
             // You can set additional fields here, e.g., tenantId
             return userRepository.save(newUser);

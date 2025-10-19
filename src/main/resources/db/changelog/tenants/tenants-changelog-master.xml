@@ -14,6 +14,12 @@
         <include file="db/changelog/tenants/modules/2025-10-13_14-28-37_create_opt_verification_table.sql"/>
         <include file="db/changelog/tenants/modules/2025-10-13_14-31-04_create_user_photo_table.sql"/>
         <include file="db/changelog/tenants/modules/2025-10-13_14-32-27_create_user_identity_table.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-19_15-24-41_create_Subscription_table.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-19_15-26-56_create_Table_table.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-19_15-27-27_create_TableMember_table.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-19_15-28-08_create_TableInvite_table.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-19_15-28-34_create_TableActivity_table.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-19_15-29-04_create_Report_table.sql"/>
     <include file="db/changelog/tenants/modules/2025-10-16_13-21-22_create_user_interest_table.sql"/>
      <include file="db/changelog/tenants/modules/2025-10-16_12-03-06_create_user_preference_table.sql"/>
 </databaseChangeLog>

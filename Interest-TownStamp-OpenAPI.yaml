@@ -1,0 +1,184 @@
+openapi: 3.0.3
+info:
+  title: TownStamp API
+  version: 1.0.0
+
+paths:
+  /interests:
+    post:
+      summary: Create a new Interest
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InterestDTO'
+            example:
+              adventureTravels: ["HIKING", "STARGAZING"]
+              lifestylePersonalities: ["READING_JOURNALING", "PHOTOGRAPHY"]
+              sportsFitness: ["YOGA", "RUNNING"]
+      responses:
+        '201':
+          description: Interest created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+  /interests/{id}:
+    get:
+      summary: Get Interest by ID
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Interest found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: Interest not found
+
+    put:
+      summary: Update Interest by ID
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InterestDTO'
+      responses:
+        '200':
+          description: Interest updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: Interest not found
+
+    delete:
+      summary: Delete Interest by ID
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: Interest deleted successfully
+        '404':
+          description: Interest not found
+
+components:
+  parameters:
+    X-Tenant-ID:
+      name: X-Tenant-ID
+      in: header
+      required: true
+      schema:
+        type: string
+      description: Tenant identifier for multi-tenancy
+
+  schemas:
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+        data:
+          $ref: '#/components/schemas/InterestDTO'
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "Example of error message for API"
+        responseCode:
+          type: integer
+          format: int64
+          example: 400
+        httpResponse:
+          type: string
+          example: "BAD_REQUEST"
+
+    InterestDTO:
+      type: object
+      properties:
+        adventureTravels:
+          type: array
+          items:
+            type: string
+            enum:
+              - HIKING
+              - ROAD_TRIPS
+              - BEACH_DAYS
+              - CAMPING
+              - EXPLORING_NEW_CAFES
+              - STARGAZING
+              - OTHER
+          example: ["HIKING", "STARGAZING"]
+        lifestylePersonalities:
+          type: array
+          items:
+            type: string
+            enum:
+              - READING_JOURNALING
+              - COFFEE_DATES
+              - LATE_NIGHT_TALKS
+              - SELF_CARE_SKINCARE
+              - CREATIVE_FUN
+              - FASHION_STYLING
+              - PHOTOGRAPHY
+              - MUSIC_PLAYLISTS
+              - DANCING
+              - WRITING
+              - DIY_CRAFTS
+              - SINGING
+              - ACTING_THEATRE
+              - OTHER
+          example: ["READING_JOURNALING", "PHOTOGRAPHY"]
+        sportsFitness:
+          type: array
+          items:
+            type: string
+            enum:
+              - YOGA
+              - RUNNING
+              - GYM_WORKOUTS
+              - SWIMMING
+              - BADMINTON
+              - CYCLING
+              - OTHER
+          example: ["YOGA", "RUNNING"]
+      required:
+        - adventureTravels
+        - lifestylePersonalities
+        - sportsFitness

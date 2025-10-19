@@ -1,5 +1,8 @@
 package com.townstamp.entity;
 
+import com.townstamp.enums.Occupation;
+import com.townstamp.enums.RelationshipStatus;
+import com.townstamp.enums.Religion;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -26,10 +29,25 @@ public class UserProfile {
     private LocalDate dob;
 
     @Column(nullable = false)
-    private String about;
+    private String gender;
+
+    @Enumerated(EnumType.STRING)
+    private Occupation occupation;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Religion religion;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "relationship_status")
+    private RelationshipStatus relationshipStatus;
+
+    private double height;
+
+    private double weight ;
 
     @Column(nullable = false)
-    private String gender;
+    private String about;
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;

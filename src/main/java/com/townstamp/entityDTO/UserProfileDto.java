@@ -4,6 +4,7 @@ import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonValue;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Arrays;
@@ -25,19 +26,176 @@ import jakarta.annotation.Generated;
  * UserProfileDto
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-14T21:22:10.209922800+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-16T11:30:13.517119100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class UserProfileDto {
 
   private @Nullable Long userId;
 
   private String fullName;
 
-  private String gender;
-
-  private String about;
-
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   private LocalDate dob;
+
+  private String gender;
+
+  /**
+   * Gets or Sets occupation
+   */
+  public enum OccupationEnum {
+    STUDENT("STUDENT"),
+    
+    ENGINEER("ENGINEER"),
+    
+    DOCTOR("DOCTOR"),
+    
+    TEACHER("TEACHER"),
+    
+    BUSINESS("BUSINESS"),
+    
+    GOVERNMENT_EMPLOYEE("GOVERNMENT_EMPLOYEE"),
+    
+    FARMER("FARMER"),
+    
+    HOUSEWIFE("HOUSEWIFE"),
+    
+    UNEMPLOYED("UNEMPLOYED"),
+    
+    OTHER("OTHER");
+
+    private String value;
+
+    OccupationEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static OccupationEnum fromValue(String value) {
+      for (OccupationEnum b : OccupationEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  private @Nullable OccupationEnum occupation;
+
+  /**
+   * Gets or Sets religion
+   */
+  public enum ReligionEnum {
+    HINDU("HINDU"),
+    
+    MUSLIM("MUSLIM"),
+    
+    CHRISTIAN("CHRISTIAN"),
+    
+    SIKH("SIKH"),
+    
+    BUDDHIST("BUDDHIST"),
+    
+    JAIN("JAIN"),
+    
+    PARSI("PARSI"),
+    
+    JEWISH("JEWISH"),
+    
+    OTHER("OTHER");
+
+    private String value;
+
+    ReligionEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static ReligionEnum fromValue(String value) {
+      for (ReligionEnum b : ReligionEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  private ReligionEnum religion;
+
+  /**
+   * Gets or Sets relationshipStatus
+   */
+  public enum RelationshipStatusEnum {
+    SINGLE("SINGLE"),
+    
+    IN_RELATIONSHIP("IN_RELATIONSHIP"),
+    
+    MARRIED("MARRIED"),
+    
+    ENGAGED("ENGAGED"),
+    
+    DIVORCED("DIVORCED"),
+    
+    WIDOWED("WIDOWED"),
+    
+    SEPARATED("SEPARATED"),
+    
+    OTHER("OTHER");
+
+    private String value;
+
+    RelationshipStatusEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static RelationshipStatusEnum fromValue(String value) {
+      for (RelationshipStatusEnum b : RelationshipStatusEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  private @Nullable RelationshipStatusEnum relationshipStatus;
+
+  private @Nullable Double height;
+
+  private @Nullable Double weight;
+
+  private String about;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   private JsonNullable<LocalDateTime> createdAt = JsonNullable.<LocalDateTime>undefined();
@@ -52,11 +210,12 @@ public class UserProfileDto {
   /**
    * Constructor with only required parameters
    */
-  public UserProfileDto(String fullName, String gender, String about, LocalDate dob) {
+  public UserProfileDto(String fullName, LocalDate dob, String gender, ReligionEnum religion, String about) {
     this.fullName = fullName;
-    this.gender = gender;
-    this.about = about;
     this.dob = dob;
+    this.gender = gender;
+    this.religion = religion;
+    this.about = about;
   }
 
   public UserProfileDto userId(Long userId) {
@@ -99,6 +258,26 @@ public class UserProfileDto {
     this.fullName = fullName;
   }
 
+  public UserProfileDto dob(LocalDate dob) {
+    this.dob = dob;
+    return this;
+  }
+
+  /**
+   * Get dob
+   * @return dob
+   */
+  @NotNull @Valid 
+  @Schema(name = "dob", example = "Sat Apr 10 05:30:00 IST 2004", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("dob")
+  public LocalDate getDob() {
+    return dob;
+  }
+
+  public void setDob(LocalDate dob) {
+    this.dob = dob;
+  }
+
   public UserProfileDto gender(String gender) {
     this.gender = gender;
     return this;
@@ -119,6 +298,106 @@ public class UserProfileDto {
     this.gender = gender;
   }
 
+  public UserProfileDto occupation(OccupationEnum occupation) {
+    this.occupation = occupation;
+    return this;
+  }
+
+  /**
+   * Get occupation
+   * @return occupation
+   */
+  
+  @Schema(name = "occupation", example = "ENGINEER", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("occupation")
+  public OccupationEnum getOccupation() {
+    return occupation;
+  }
+
+  public void setOccupation(OccupationEnum occupation) {
+    this.occupation = occupation;
+  }
+
+  public UserProfileDto religion(ReligionEnum religion) {
+    this.religion = religion;
+    return this;
+  }
+
+  /**
+   * Get religion
+   * @return religion
+   */
+  @NotNull 
+  @Schema(name = "religion", example = "HINDU", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("religion")
+  public ReligionEnum getReligion() {
+    return religion;
+  }
+
+  public void setReligion(ReligionEnum religion) {
+    this.religion = religion;
+  }
+
+  public UserProfileDto relationshipStatus(RelationshipStatusEnum relationshipStatus) {
+    this.relationshipStatus = relationshipStatus;
+    return this;
+  }
+
+  /**
+   * Get relationshipStatus
+   * @return relationshipStatus
+   */
+  
+  @Schema(name = "relationshipStatus", example = "SINGLE", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("relationshipStatus")
+  public RelationshipStatusEnum getRelationshipStatus() {
+    return relationshipStatus;
+  }
+
+  public void setRelationshipStatus(RelationshipStatusEnum relationshipStatus) {
+    this.relationshipStatus = relationshipStatus;
+  }
+
+  public UserProfileDto height(Double height) {
+    this.height = height;
+    return this;
+  }
+
+  /**
+   * Get height
+   * @return height
+   */
+  
+  @Schema(name = "height", example = "175.5", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("height")
+  public Double getHeight() {
+    return height;
+  }
+
+  public void setHeight(Double height) {
+    this.height = height;
+  }
+
+  public UserProfileDto weight(Double weight) {
+    this.weight = weight;
+    return this;
+  }
+
+  /**
+   * Get weight
+   * @return weight
+   */
+  
+  @Schema(name = "weight", example = "70.2", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("weight")
+  public Double getWeight() {
+    return weight;
+  }
+
+  public void setWeight(Double weight) {
+    this.weight = weight;
+  }
+
   public UserProfileDto about(String about) {
     this.about = about;
     return this;
@@ -137,26 +416,6 @@ public class UserProfileDto {
 
   public void setAbout(String about) {
     this.about = about;
-  }
-
-  public UserProfileDto dob(LocalDate dob) {
-    this.dob = dob;
-    return this;
-  }
-
-  /**
-   * Get dob
-   * @return dob
-   */
-  @NotNull @Valid 
-  @Schema(name = "dob", example = "Sat Apr 10 05:30:00 IST 2004", requiredMode = Schema.RequiredMode.REQUIRED)
-  @JsonProperty("dob")
-  public LocalDate getDob() {
-    return dob;
-  }
-
-  public void setDob(LocalDate dob) {
-    this.dob = dob;
   }
 
   public UserProfileDto createdAt(LocalDateTime createdAt) {
@@ -210,9 +469,14 @@ public class UserProfileDto {
     UserProfileDto userProfileDto = (UserProfileDto) o;
     return Objects.equals(this.userId, userProfileDto.userId) &&
         Objects.equals(this.fullName, userProfileDto.fullName) &&
-        Objects.equals(this.gender, userProfileDto.gender) &&
-        Objects.equals(this.about, userProfileDto.about) &&
         Objects.equals(this.dob, userProfileDto.dob) &&
+        Objects.equals(this.gender, userProfileDto.gender) &&
+        Objects.equals(this.occupation, userProfileDto.occupation) &&
+        Objects.equals(this.religion, userProfileDto.religion) &&
+        Objects.equals(this.relationshipStatus, userProfileDto.relationshipStatus) &&
+        Objects.equals(this.height, userProfileDto.height) &&
+        Objects.equals(this.weight, userProfileDto.weight) &&
+        Objects.equals(this.about, userProfileDto.about) &&
         equalsNullable(this.createdAt, userProfileDto.createdAt) &&
         equalsNullable(this.updatedAt, userProfileDto.updatedAt);
   }
@@ -223,7 +487,7 @@ public class UserProfileDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(userId, fullName, gender, about, dob, hashCodeNullable(createdAt), hashCodeNullable(updatedAt));
+    return Objects.hash(userId, fullName, dob, gender, occupation, religion, relationshipStatus, height, weight, about, hashCodeNullable(createdAt), hashCodeNullable(updatedAt));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -239,9 +503,14 @@ public class UserProfileDto {
     sb.append("class UserProfileDto {\n");
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    fullName: ").append(toIndentedString(fullName)).append("\n");
-    sb.append("    gender: ").append(toIndentedString(gender)).append("\n");
-    sb.append("    about: ").append(toIndentedString(about)).append("\n");
     sb.append("    dob: ").append(toIndentedString(dob)).append("\n");
+    sb.append("    gender: ").append(toIndentedString(gender)).append("\n");
+    sb.append("    occupation: ").append(toIndentedString(occupation)).append("\n");
+    sb.append("    religion: ").append(toIndentedString(religion)).append("\n");
+    sb.append("    relationshipStatus: ").append(toIndentedString(relationshipStatus)).append("\n");
+    sb.append("    height: ").append(toIndentedString(height)).append("\n");
+    sb.append("    weight: ").append(toIndentedString(weight)).append("\n");
+    sb.append("    about: ").append(toIndentedString(about)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("}");

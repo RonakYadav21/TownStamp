@@ -21,7 +21,7 @@ public class Interest {
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
-    private signup user;
+    private Signup user;
 
     @ElementCollection(targetClass = Adventure_Travel.class)
     @CollectionTable(name = "user_adventure_travel", joinColumns = @JoinColumn(name = "interest_id"))

@@ -1,8 +1,8 @@
 package com.townstamp.delegate;
 
 import com.townstamp.APIs.userPreference.PreferencesApiDelegate;
+import com.townstamp.entity.Signup;
 import com.townstamp.entity.UserPreference;
-import com.townstamp.entity.signup;
 import com.townstamp.entityDTO.UnifiedApiResponse;
 import com.townstamp.entityDTO.ErrorResponse;
 import com.townstamp.entityDTO.UserPreferenceDTO;
@@ -38,7 +38,7 @@ public class PreferencesApiDelegateImpl implements PreferencesApiDelegate {
                             .data(null));
         }
 
-        Optional<signup> userOpt = signupRepository.findById(userId.longValue());
+        Optional<Signup> userOpt = signupRepository.findById(userId.longValue());
         if (userOpt.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body(new UnifiedApiResponse()
@@ -80,7 +80,7 @@ public class PreferencesApiDelegateImpl implements PreferencesApiDelegate {
                             .data(null));
         }
 
-        Optional<signup> userOpt = signupRepository.findById(userId.longValue());
+        Optional<Signup> userOpt = signupRepository.findById(userId.longValue());
         if (userOpt.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body(new UnifiedApiResponse()
@@ -91,7 +91,7 @@ public class PreferencesApiDelegateImpl implements PreferencesApiDelegate {
                             .data(null));
         }
 
-        signup user = userOpt.get();
+        Signup user = userOpt.get();
 
         // Check if preference already exists
         UserPreference pref = userPreferenceRepository.findByUserId(user.getId())

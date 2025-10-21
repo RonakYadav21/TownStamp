@@ -120,7 +120,18 @@
     <version>3.0.0</version>
 </dependency>
 
-     
+        <!-- https://mvnrepository.com/artifact/org.mapstruct/mapstruct -->
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct</artifactId>
+            <version>1.6.3</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/org.mapstruct/mapstruct-processor -->
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct-processor</artifactId>
+            <version>1.6.3</version>
+        </dependency>
         <!--        modelMapper-->
         <dependency>
             <groupId>org.modelmapper</groupId>
@@ -262,6 +273,36 @@
                         </configuration>
                     </execution>
 
+                    <execution>
+                        <id>generate-SubscriptionPlan-api</id>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <configOptions>
+                                <dateLibrary>java8</dateLibrary>
+                                <delegatePattern>true</delegatePattern>
+                                <useSpringBoot3>true</useSpringBoot3>
+                                <useJakartaEe>true</useJakartaEe>
+                            </configOptions>
+                            <inputSpec>${project.basedir}/SubscriptionPlan-TownStamp-OpenAPI.yaml</inputSpec>
+                            <generatorName>spring</generatorName>
+                            <output>${project.basedir}</output>
+                            <skipOverwrite>true</skipOverwrite>
+                            <ignoreFileOverride>${project.basedir}/.aim-generator-ignore</ignoreFileOverride>
+                            <modelPackage>com.townstamp.entityDTO</modelPackage>
+                            <apiPackage>com.townstamp.APIs.SubscriptionPlan</apiPackage>
+
+                            <typeMappings>
+                                <typeMapping>DateTime=LocalDateTime</typeMapping>
+                                <typeMapping>Date=Date</typeMapping>
+                            </typeMappings>
+                            <importMappings>
+                                <importMapping>LocalDateTime=java.time.LocalDateTime</importMapping>
+                                <importMapping>Date=java.util.Date</importMapping>
+                            </importMappings>
+                        </configuration>
+                    </execution>
 
                     <execution>
                         <id>generate-User-Identity--api</id>
@@ -525,7 +566,13 @@
                                 <include>**/*</include>
                             </includes>
                         </fileset>
-                        
+
+                        <fileset>
+                            <directory>${project.basedir}/src/main/java/com/townstamp/APIs/SubscriptionPlan</directory>
+                            <includes>
+                                <include>**/*</include>
+                            </includes>
+                        </fileset>
 
                     </filesets>
                 </configuration>

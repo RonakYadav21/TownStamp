@@ -23,7 +23,7 @@ public class UserPreference {
 
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
-    private signup user;
+    private Signup user;
     @Column(name = "interest_match_priority")
     private Boolean interestMatchPriority = false;
 

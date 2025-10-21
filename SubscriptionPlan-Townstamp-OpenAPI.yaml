@@ -9,6 +9,8 @@ paths:
     get:
       summary: Get all subscription plans
       operationId: getAllPlans
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
       responses:
         '200':
           description: List of subscription plans
@@ -20,6 +22,8 @@ paths:
     post:
       summary: Create a new subscription plan
       operationId: createPlan
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
       requestBody:
         required: true
         content:
@@ -39,6 +43,7 @@ paths:
       summary: Get a subscription plan by ID
       operationId: getPlanById
       parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
         - in: path
           name: id
           schema:
@@ -59,6 +64,7 @@ paths:
       summary: Update a subscription plan
       operationId: updatePlan
       parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
         - in: path
           name: id
           schema:
@@ -84,6 +90,7 @@ paths:
       summary: Delete a subscription plan
       operationId: deletePlan
       parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
         - in: path
           name: id
           schema:
@@ -96,6 +103,14 @@ paths:
           description: Plan not found
 
 components:
+  parameters:
+    X-Tenant-ID:
+      name: X-Tenant-ID
+      in: header
+      description: Tenant identifier for multi-tenancy.
+      required: true
+      schema:
+        type: string
   schemas:
     SubscriptionPlanDTO:
       type: object

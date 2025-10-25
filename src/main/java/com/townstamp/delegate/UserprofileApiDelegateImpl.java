@@ -36,7 +36,10 @@ public class UserprofileApiDelegateImpl implements UserprofileApiDelegate {
 
                 return ResponseEntity.badRequest().body(response);
             }
-
+            ErrorResponse successMeta = new ErrorResponse(); // reuse ErrorResponse for meta info
+            successMeta.setError(null); // no error
+            successMeta.setResponseCode(HttpStatus.CREATED.value()); // 201
+            successMeta.setHttpResponse(HttpStatus.CREATED.name());
             UnifiedApiResponse response = new UnifiedApiResponse();
             response.setMeta(null);
             response.setData(created);

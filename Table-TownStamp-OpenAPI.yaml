@@ -1,0 +1,210 @@
+openapi: 3.0.1
+info:
+  title: Table Management API
+  version: 1.0.0
+  description: CRUD API for managing tables, invites, and activities in TownStamp
+security:
+  - BearerAuth: []
+paths:
+  /tables:
+    get:
+      summary: Get all tables
+      operationId: getAllTables
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: List of tables
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+    post:
+      summary: Create a new table
+      operationId: createTable
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+      security:
+        - BearerAuth: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableCreationDTO'
+      responses:
+        '200':
+          description: Table created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+  /tables/{id}:
+    get:
+      summary: Get a table by ID
+      operationId: getTableById
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: ID of the table
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Table found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: Table not found
+
+    put:
+      summary: Update a table
+      operationId: updateTable
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableCreationDTO'
+      responses:
+        '200':
+          description: Table updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: Table not found
+
+    delete:
+      summary: Delete a table
+      operationId: deleteTable
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      security:
+        - BearerAuth: []
+      responses:
+        '204':
+          description: Table deleted successfully
+        '404':
+          description: Table not found
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    X-Tenant-ID:
+      in: header
+      name: X-Tenant-ID
+      required: true
+      schema:
+        type: string
+      description: Tenant ID for multi-tenancy
+
+  schemas:
+    TableCreationDTO:
+      type: object
+      properties:
+        description:
+          type: string
+          example: "Dinner and social meet-up"
+        maxMembers:
+          type: integer
+          example: 6
+        theme:
+          type: string
+          example: "Romantic Evening"
+        aboutEvent:
+          type: string
+          example: "Step into an evening of romance and fun..."
+        venueName:
+          type: string
+          example: "The Olive Garden Café"
+        venueType:
+          type: string
+          example: "Cafe & Restaurant"
+        venueAddress:
+          type: string
+          example: "Roof Top, Hotel Alba Premier Opp C21 Mall, AB Rd, Indore, MP 452010"
+        city:
+          type: string
+          example: "Indore"
+        state:
+          type: string
+          example: "Madhya Pradesh"
+        latitude:
+          type: string
+          example: "22.719600"
+        longitude:
+          type: string
+          example: "75.857700"
+        eventDate:
+          type: string
+          format: date
+          example: "2025-10-07"
+        eventTime:
+          type: string
+          format: time
+          example: "20:00:00"
+        genderPreference:
+          type: string
+          example: "Female"
+        splitExpense:
+          type: boolean
+          example: true
+        tableImageUrl:
+          type: string
+          example: "https://example.com/image.jpg"
+        isPremium:
+          type: boolean
+          example: true
+
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          type: object
+          properties:
+            error:
+              type: string
+              example: SUCCESS
+            httpResponse:
+              type: string
+              example: OK
+            responseCode:
+              type: integer
+              example: 200
+        data:
+          oneOf:
+            - $ref: '#/components/schemas/TableCreationDTO'
+            - type: array
+              items:
+                $ref: '#/components/schemas/TableCreationDTO'
+            - type: object
+          nullable: true

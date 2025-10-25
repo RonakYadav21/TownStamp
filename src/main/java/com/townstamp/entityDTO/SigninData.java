@@ -5,7 +5,6 @@ import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import org.springframework.lang.Nullable;
-import com.fasterxml.jackson.annotation.JsonTypeName;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
 import jakarta.validation.Valid;
@@ -20,12 +19,14 @@ import jakarta.annotation.Generated;
  * SigninData
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-13T16:01:26.369876800+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
-public class SigninData implements UnifiedApiResponseData {
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T00:32:45.959314900+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+public class SigninData {
 
   private @Nullable Integer userId;
 
   private @Nullable String token;
+
+  private @Nullable Boolean isExistingUser;
 
   public SigninData userId(Integer userId) {
     this.userId = userId;
@@ -67,6 +68,26 @@ public class SigninData implements UnifiedApiResponseData {
     this.token = token;
   }
 
+  public SigninData isExistingUser(Boolean isExistingUser) {
+    this.isExistingUser = isExistingUser;
+    return this;
+  }
+
+  /**
+   * Indicates whether the user already exists
+   * @return isExistingUser
+   */
+  
+  @Schema(name = "isExistingUser", example = "true", description = "Indicates whether the user already exists", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("isExistingUser")
+  public Boolean getIsExistingUser() {
+    return isExistingUser;
+  }
+
+  public void setIsExistingUser(Boolean isExistingUser) {
+    this.isExistingUser = isExistingUser;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -77,12 +98,13 @@ public class SigninData implements UnifiedApiResponseData {
     }
     SigninData signinData = (SigninData) o;
     return Objects.equals(this.userId, signinData.userId) &&
-        Objects.equals(this.token, signinData.token);
+        Objects.equals(this.token, signinData.token) &&
+        Objects.equals(this.isExistingUser, signinData.isExistingUser);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(userId, token);
+    return Objects.hash(userId, token, isExistingUser);
   }
 
   @Override
@@ -91,6 +113,7 @@ public class SigninData implements UnifiedApiResponseData {
     sb.append("class SigninData {\n");
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    token: ").append(toIndentedString(token)).append("\n");
+    sb.append("    isExistingUser: ").append(toIndentedString(isExistingUser)).append("\n");
     sb.append("}");
     return sb.toString();
   }

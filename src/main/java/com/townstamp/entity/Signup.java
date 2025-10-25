@@ -64,4 +64,7 @@ public class Signup {
 
     @Column(name = "last_active")
     private LocalDateTime lastActive;
+
+    @Column(name = "role", length = 50, nullable = false)
+    private String role = "USER"; // default role
 }

@@ -4,10 +4,6 @@ import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.annotation.JsonValue;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import org.springframework.lang.Nullable;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
@@ -23,166 +19,14 @@ import jakarta.annotation.Generated;
  * InterestDTO
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-16T13:42:46.472165900+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T14:17:20.224441+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class InterestDTO {
 
-  /**
-   * Gets or Sets adventureTravels
-   */
-  public enum AdventureTravelsEnum {
-    HIKING("HIKING"),
-    
-    ROAD_TRIPS("ROAD_TRIPS"),
-    
-    BEACH_DAYS("BEACH_DAYS"),
-    
-    CAMPING("CAMPING"),
-    
-    EXPLORING_NEW_CAFES("EXPLORING_NEW_CAFES"),
-    
-    STARGAZING("STARGAZING"),
-    
-    OTHER("OTHER");
+  private String adventureTravels;
 
-    private String value;
+  private String lifestylePersonalities;
 
-    AdventureTravelsEnum(String value) {
-      this.value = value;
-    }
-
-    @JsonValue
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    @JsonCreator
-    public static AdventureTravelsEnum fromValue(String value) {
-      for (AdventureTravelsEnum b : AdventureTravelsEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-  }
-
-  @Valid
-  private List<AdventureTravelsEnum> adventureTravels = new ArrayList<>();
-
-  /**
-   * Gets or Sets lifestylePersonalities
-   */
-  public enum LifestylePersonalitiesEnum {
-    READING_JOURNALING("READING_JOURNALING"),
-    
-    COFFEE_DATES("COFFEE_DATES"),
-    
-    LATE_NIGHT_TALKS("LATE_NIGHT_TALKS"),
-    
-    SELF_CARE_SKINCARE("SELF_CARE_SKINCARE"),
-    
-    CREATIVE_FUN("CREATIVE_FUN"),
-    
-    FASHION_STYLING("FASHION_STYLING"),
-    
-    PHOTOGRAPHY("PHOTOGRAPHY"),
-    
-    MUSIC_PLAYLISTS("MUSIC_PLAYLISTS"),
-    
-    DANCING("DANCING"),
-    
-    WRITING("WRITING"),
-    
-    DIY_CRAFTS("DIY_CRAFTS"),
-    
-    SINGING("SINGING"),
-    
-    ACTING_THEATRE("ACTING_THEATRE"),
-    
-    OTHER("OTHER");
-
-    private String value;
-
-    LifestylePersonalitiesEnum(String value) {
-      this.value = value;
-    }
-
-    @JsonValue
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    @JsonCreator
-    public static LifestylePersonalitiesEnum fromValue(String value) {
-      for (LifestylePersonalitiesEnum b : LifestylePersonalitiesEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-  }
-
-  @Valid
-  private List<LifestylePersonalitiesEnum> lifestylePersonalities = new ArrayList<>();
-
-  /**
-   * Gets or Sets sportsFitness
-   */
-  public enum SportsFitnessEnum {
-    YOGA("YOGA"),
-    
-    RUNNING("RUNNING"),
-    
-    GYM_WORKOUTS("GYM_WORKOUTS"),
-    
-    SWIMMING("SWIMMING"),
-    
-    BADMINTON("BADMINTON"),
-    
-    CYCLING("CYCLING"),
-    
-    OTHER("OTHER");
-
-    private String value;
-
-    SportsFitnessEnum(String value) {
-      this.value = value;
-    }
-
-    @JsonValue
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    @JsonCreator
-    public static SportsFitnessEnum fromValue(String value) {
-      for (SportsFitnessEnum b : SportsFitnessEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-  }
-
-  @Valid
-  private List<SportsFitnessEnum> sportsFitness = new ArrayList<>();
+  private String sportsFitness;
 
   public InterestDTO() {
     super();
@@ -191,93 +35,69 @@ public class InterestDTO {
   /**
    * Constructor with only required parameters
    */
-  public InterestDTO(List<AdventureTravelsEnum> adventureTravels, List<LifestylePersonalitiesEnum> lifestylePersonalities, List<SportsFitnessEnum> sportsFitness) {
+  public InterestDTO(String adventureTravels, String lifestylePersonalities, String sportsFitness) {
     this.adventureTravels = adventureTravels;
     this.lifestylePersonalities = lifestylePersonalities;
     this.sportsFitness = sportsFitness;
   }
 
-  public InterestDTO adventureTravels(List<AdventureTravelsEnum> adventureTravels) {
+  public InterestDTO adventureTravels(String adventureTravels) {
     this.adventureTravels = adventureTravels;
     return this;
   }
 
-  public InterestDTO addAdventureTravelsItem(AdventureTravelsEnum adventureTravelsItem) {
-    if (this.adventureTravels == null) {
-      this.adventureTravels = new ArrayList<>();
-    }
-    this.adventureTravels.add(adventureTravelsItem);
-    return this;
-  }
-
   /**
-   * Get adventureTravels
+   * Comma-separated list of adventure travel interests (e.g. \"HIKING,STARGAZING\")
    * @return adventureTravels
    */
   @NotNull 
-  @Schema(name = "adventureTravels", example = "[\"HIKING\",\"STARGAZING\"]", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "adventureTravels", example = "HIKING,STARGAZING", description = "Comma-separated list of adventure travel interests (e.g. \"HIKING,STARGAZING\")", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("adventureTravels")
-  public List<AdventureTravelsEnum> getAdventureTravels() {
+  public String getAdventureTravels() {
     return adventureTravels;
   }
 
-  public void setAdventureTravels(List<AdventureTravelsEnum> adventureTravels) {
+  public void setAdventureTravels(String adventureTravels) {
     this.adventureTravels = adventureTravels;
   }
 
-  public InterestDTO lifestylePersonalities(List<LifestylePersonalitiesEnum> lifestylePersonalities) {
+  public InterestDTO lifestylePersonalities(String lifestylePersonalities) {
     this.lifestylePersonalities = lifestylePersonalities;
-    return this;
-  }
-
-  public InterestDTO addLifestylePersonalitiesItem(LifestylePersonalitiesEnum lifestylePersonalitiesItem) {
-    if (this.lifestylePersonalities == null) {
-      this.lifestylePersonalities = new ArrayList<>();
-    }
-    this.lifestylePersonalities.add(lifestylePersonalitiesItem);
     return this;
   }
 
   /**
-   * Get lifestylePersonalities
+   * Comma-separated list of lifestyle personalities (e.g. \"READING_JOURNALING,PHOTOGRAPHY\")
    * @return lifestylePersonalities
    */
   @NotNull 
-  @Schema(name = "lifestylePersonalities", example = "[\"READING_JOURNALING\",\"PHOTOGRAPHY\"]", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "lifestylePersonalities", example = "READING_JOURNALING,PHOTOGRAPHY", description = "Comma-separated list of lifestyle personalities (e.g. \"READING_JOURNALING,PHOTOGRAPHY\")", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("lifestylePersonalities")
-  public List<LifestylePersonalitiesEnum> getLifestylePersonalities() {
+  public String getLifestylePersonalities() {
     return lifestylePersonalities;
   }
 
-  public void setLifestylePersonalities(List<LifestylePersonalitiesEnum> lifestylePersonalities) {
+  public void setLifestylePersonalities(String lifestylePersonalities) {
     this.lifestylePersonalities = lifestylePersonalities;
   }
 
-  public InterestDTO sportsFitness(List<SportsFitnessEnum> sportsFitness) {
+  public InterestDTO sportsFitness(String sportsFitness) {
     this.sportsFitness = sportsFitness;
     return this;
   }
 
-  public InterestDTO addSportsFitnessItem(SportsFitnessEnum sportsFitnessItem) {
-    if (this.sportsFitness == null) {
-      this.sportsFitness = new ArrayList<>();
-    }
-    this.sportsFitness.add(sportsFitnessItem);
-    return this;
-  }
-
   /**
-   * Get sportsFitness
+   * Comma-separated list of sports & fitness interests (e.g. \"YOGA,RUNNING\")
    * @return sportsFitness
    */
   @NotNull 
-  @Schema(name = "sportsFitness", example = "[\"YOGA\",\"RUNNING\"]", requiredMode = Schema.RequiredMode.REQUIRED)
+  @Schema(name = "sportsFitness", example = "YOGA,RUNNING", description = "Comma-separated list of sports & fitness interests (e.g. \"YOGA,RUNNING\")", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("sportsFitness")
-  public List<SportsFitnessEnum> getSportsFitness() {
+  public String getSportsFitness() {
     return sportsFitness;
   }
 
-  public void setSportsFitness(List<SportsFitnessEnum> sportsFitness) {
+  public void setSportsFitness(String sportsFitness) {
     this.sportsFitness = sportsFitness;
   }
 

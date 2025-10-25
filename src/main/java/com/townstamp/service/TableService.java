@@ -110,7 +110,7 @@ public class TableService {
 //    }
 @Transactional
 public TableEntity createTable(TableCreationDTO request) {
-    Long id = 1L; // Hardcoded temporarily; ideally pass from controller
+    Long id = loggedInUserUtil.getCurrentUser().getId();; // Hardcoded temporarily; ideally pass from controller
     Signup user = signupRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("User not found"));
 

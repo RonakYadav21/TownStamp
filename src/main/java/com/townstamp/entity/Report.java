@@ -22,8 +22,9 @@ public class Report {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "reported_by_user_id", nullable = false)
     private Signup reportedByUser;
-
+    @Column(name = "target_type")
     private String targetType;
+    @Column(name = "target_Id")
     private Long targetId;
     private String reason;
     @Enumerated(EnumType.STRING)

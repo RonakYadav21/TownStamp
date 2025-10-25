@@ -1,6 +1,8 @@
 package com.townstamp.security;
 
 import com.townstamp.entity.Signup;
+import com.townstamp.enums.UserVerificationStatus;
+
 import org.hibernate.Hibernate;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -57,6 +59,14 @@ public class UserPrincipal implements UserDetails {
     public Signup getUser() {
         return user;
     }
+
+ // ✅ Check if the user is verified
+    public boolean isVerified() {
+        System.out.println("🔍 Checking user verification for: " + user.getMobileNumber());
+        System.out.println("🔍 Current verification status: " + user.getVerificationStatus());
+        return user.getVerificationStatus() == UserVerificationStatus.APPROVED;
+    }
+
 }
 
 

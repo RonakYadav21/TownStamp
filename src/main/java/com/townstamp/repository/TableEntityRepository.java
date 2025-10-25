@@ -13,5 +13,7 @@ public interface TableEntityRepository extends JpaRepository<TableEntity, Long> 
     List<TableEntity> findByCreatedBy(Signup createdBy);
 
     List<TableEntity> findByIsActiveTrue();
+
+    int countByCreatedById(Long userId);
 }
 

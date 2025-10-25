@@ -24,8 +24,9 @@ public class UserSubscriptionUsage {
     @ManyToOne
     @JoinColumn(name = "plan_id", nullable = false)
     private SubscriptionPlan plan;
-
+    @Column(name = "used_right_swipes")
     private Integer usedRightSwipes = 0;
+    @Column(name = "used_left_swipes")
     private Integer usedLeftSwipes = 0;
 
     private LocalDate date = LocalDate.now();

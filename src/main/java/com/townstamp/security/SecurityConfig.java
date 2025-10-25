@@ -1,5 +1,6 @@
 package com.townstamp.security;
 
+import com.townstamp.config.multitenancy.TenantFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -22,9 +23,9 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableMethodSecurity(prePostEnabled = true)
 public class SecurityConfig {
 
-	 private final JwtAuthenticationFilter jwtAuthFilter;
+	 private final TenantFilter jwtAuthFilter;
 
-	    public SecurityConfig(JwtAuthenticationFilter jwtAuthFilter) {
+	    public SecurityConfig(TenantFilter jwtAuthFilter) {
 	        this.jwtAuthFilter = jwtAuthFilter;
 	    }
 

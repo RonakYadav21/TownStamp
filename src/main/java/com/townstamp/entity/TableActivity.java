@@ -28,6 +28,7 @@ public class TableActivity {
     private Signup user;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "action_type")
     private ActionType actionType;
     private String message;
 

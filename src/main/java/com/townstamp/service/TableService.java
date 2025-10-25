@@ -10,6 +10,7 @@ import com.townstamp.util.LoggedInUserUtil;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -21,76 +22,168 @@ public class TableService {
     private final TableEntityRepository tableRepository;
     private final TableActivityRepository activityRepository;
     private final LoggedInUserUtil loggedInUserUtil;
+    private final UserSubscriptionRepository userSubscriptionRepository;
+    private final UserSubscriptionUsageRepository userSubscriptionUsageRepository;
 
     public TableService(signupRepository signupRepository,
                         TableEntityRepository tableRepository,
                         TableActivityRepository activityRepository,
-                        LoggedInUserUtil loggedInUserUtil) {
+                        LoggedInUserUtil loggedInUserUtil,UserSubscriptionRepository userSubscriptionRepository, UserSubscriptionUsageRepository userSubscriptionUsageRepository) {
         this.signupRepository = signupRepository;
         this.tableRepository = tableRepository;
         this.activityRepository = activityRepository;
         this.loggedInUserUtil = loggedInUserUtil;
+        this.userSubscriptionRepository=userSubscriptionRepository;
+        this.userSubscriptionUsageRepository=userSubscriptionUsageRepository;
     }
 
-    @Transactional
-    public TableEntity createTable(TableCreationDTO request) {
-        Long id = loggedInUserUtil.getCurrentUser().getId();
-        Signup user = signupRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+//    @Transactional
+//    public TableEntity createTable(TableCreationDTO request) {
+//        Long id = loggedInUserUtil.getCurrentUser().getId();
+//        Signup user = signupRepository.findById(id)
+//                .orElseThrow(() -> new RuntimeException("User not found"));
+//
+//        // 1️⃣ Fetch active subscription for this user
+//        UserSubscription activeSubscription = userSubscriptionRepository
+//                .findFirstByUserIdAndIsActiveTrueOrderByEndDateDesc(id)
+//                .orElseThrow(() -> new RuntimeException("Active subscription required to create table"));
+//
+//        // 2️⃣ Validate subscription period
+//        if (activeSubscription.getEndDate().isBefore(LocalDateTime.now())) {
+//            throw new RuntimeException("Subscription expired. Please renew your plan.");
+//        }
+//
+//        // 3️⃣ Get plan details
+//        SubscriptionPlan plan = activeSubscription.getPlan();
+//
+//        // 4️⃣ Check how many tables user has already created
+//        int createdCount = tableRepository.countByCreatedById(id);
+//        if (createdCount >= plan.getMaxTableCreation()) {
+//            throw new RuntimeException("Table creation limit reached for your subscription plan");
+//        }
+//
+//        // Create table entity
+//        TableEntity table = new TableEntity();
+//        table.setCreatedBy(user);
+//        table.setDescription(request.getDescription());
+//        table.setMaxMembers(request.getMaxMembers());
+//        table.setTheme(request.getTheme());
+//        table.setAboutEvent(request.getAboutEvent());
+//        table.setVenueName(request.getVenueName());
+//        table.setVenueType(request.getVenueType());
+//        table.setVenueAddress(request.getVenueAddress());
+//        table.setCity(request.getCity());
+//        table.setState(request.getState());
+//        assert request.getLatitude() != null;
+//        table.setLatitude(new BigDecimal(request.getLatitude()));
+//        assert request.getLongitude() != null;
+//        table.setLongitude(new BigDecimal(request.getLongitude()));
+//        table.setEventDate(request.getEventDate());
+//        // Assuming request.getEventTime() returns a String like "20:00:00"
+//        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
+//        assert request.getEventTime() != null;
+//        table.setEventTime(LocalTime.parse(request.getEventTime(), formatter));
+//        table.setGenderPreference(request.getGenderPreference());
+//        table.setSplitExpense(request.getSplitExpense() != null ? request.getSplitExpense() : false);
+//        table.setTableImageUrl(request.getTableImageUrl());
+//        table.setIsPremium(request.getIsPremium() != null ? request.getIsPremium() : false);
+//        table.setCreatedAt(LocalDateTime.now());
+//        tableRepository.save(table);
+//
+//        // Add creator as a member
+//        table.getMembers().add(user);
+//
+//        // Log table activity
+//        TableActivity activity = new TableActivity();
+//        activity.setTable(table);
+//        activity.setUser(user);
+//        activity.setActionType(ActionType.valueOf("CREATED_TABLE"));
+//        activity.setMessage("Table created by " + user.getMobileNumber());
+//        activity.setTimestamp(LocalDateTime.now());
+//        activityRepository.save(activity);
+//
+//        // Update user table creation count
+//        user.setTableCreatedCount(user.getTableCreatedCount() + 1);
+//        signupRepository.save(user);
+//
+//        return table;
+//    }
+@Transactional
+public TableEntity createTable(TableCreationDTO request) {
+    Long id = 1L; // Hardcoded temporarily; ideally pass from controller
+    Signup user = signupRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("User not found"));
 
-        // Validate subscription and table creation limit
-        Subscription subscription = user.getSubscription();
-        if(subscription == null)
-            throw new RuntimeException("Active subscription required to create table");
+    // 1️⃣ Fetch active subscription for this user
+    UserSubscription activeSubscription = userSubscriptionRepository
+            .findFirstByUserIdAndIsActiveTrueOrderByEndDateDesc(id)
+            .orElseThrow(() -> new RuntimeException("Active subscription required to create table"));
 
-        if(user.getTableCreatedCount() >= subscription.getMaxTableCreation())
-            throw new RuntimeException("Table creation limit reached for your subscription");
-
-        // Create table entity
-        TableEntity table = new TableEntity();
-        table.setCreatedBy(user);
-        table.setDescription(request.getDescription());
-        table.setMaxMembers(request.getMaxMembers());
-        table.setTheme(request.getTheme());
-        table.setAboutEvent(request.getAboutEvent());
-        table.setVenueName(request.getVenueName());
-        table.setVenueType(request.getVenueType());
-        table.setVenueAddress(request.getVenueAddress());
-        table.setCity(request.getCity());
-        table.setState(request.getState());
-        assert request.getLatitude() != null;
-        table.setLatitude(new BigDecimal(request.getLatitude()));
-        assert request.getLongitude() != null;
-        table.setLongitude(new BigDecimal(request.getLongitude()));
-        table.setEventDate(request.getEventDate());
-        // Assuming request.getEventTime() returns a String like "20:00:00"
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
-        assert request.getEventTime() != null;
-        table.setEventTime(LocalTime.parse(request.getEventTime(), formatter));
-        table.setGenderPreference(request.getGenderPreference());
-        table.setSplitExpense(request.getSplitExpense() != null ? request.getSplitExpense() : false);
-        table.setTableImageUrl(request.getTableImageUrl());
-        table.setIsPremium(request.getIsPremium() != null ? request.getIsPremium() : false);
-        table.setCreatedAt(LocalDateTime.now());
-        tableRepository.save(table);
-
-        // Add creator as a member
-        table.getMembers().add(user);
-
-        // Log table activity
-        TableActivity activity = new TableActivity();
-        activity.setTable(table);
-        activity.setUser(user);
-        activity.setActionType(ActionType.valueOf("CREATED_TABLE"));
-        activity.setMessage("Table created by " + user.getMobileNumber());
-        activity.setTimestamp(LocalDateTime.now());
-        activityRepository.save(activity);
-
-        // Update user table creation count
-        user.setTableCreatedCount(user.getTableCreatedCount() + 1);
-        signupRepository.save(user);
-
-        return table;
+    // 2️⃣ Validate subscription period
+    if (activeSubscription.getEndDate().isBefore(LocalDateTime.now())) {
+        throw new RuntimeException("Subscription expired. Please renew your plan.");
     }
+
+    // 3️⃣ Get plan details
+    SubscriptionPlan plan = activeSubscription.getPlan();
+
+    // 4️⃣ Check how many tables user has already created
+    int createdCount = tableRepository.countByCreatedById(id);
+    if (createdCount >= plan.getMaxTableCreation()) {
+        throw new RuntimeException("Table creation limit reached for your subscription plan");
+    }
+
+    // 5️⃣ Create table entity
+    TableEntity table = new TableEntity();
+    table.setCreatedBy(user);
+    table.setDescription(request.getDescription());
+    table.setMaxMembers(request.getMaxMembers());
+    table.setTheme(request.getTheme());
+    table.setAboutEvent(request.getAboutEvent());
+    table.setVenueName(request.getVenueName());
+    table.setVenueType(request.getVenueType());
+    table.setVenueAddress(request.getVenueAddress());
+    table.setCity(request.getCity());
+    table.setState(request.getState());
+    assert request.getLatitude() != null;
+    table.setLatitude(new BigDecimal(request.getLatitude()));
+    assert request.getLongitude() != null;
+    table.setLongitude(new BigDecimal(request.getLongitude()));
+    table.setEventDate(request.getEventDate());
+    assert request.getEventTime() != null;
+    table.setEventTime(LocalTime.parse(request.getEventTime(), DateTimeFormatter.ofPattern("HH:mm:ss")));
+    table.setGenderPreference(request.getGenderPreference());
+    table.setSplitExpense(request.getSplitExpense() != null ? request.getSplitExpense() : false);
+    table.setTableImageUrl(request.getTableImageUrl());
+    table.setIsPremium(request.getIsPremium() != null ? request.getIsPremium() : false);
+    table.setCreatedAt(LocalDateTime.now());
+    tableRepository.save(table);
+
+    // 6️⃣ Add creator as member
+    table.getMembers().add(user);
+
+    // 7️⃣ Log table activity
+    TableActivity activity = new TableActivity();
+    activity.setTable(table);
+    activity.setUser(user);
+    activity.setActionType(ActionType.valueOf("CREATED_TABLE"));
+    activity.setMessage("Table created by " + user.getMobileNumber());
+    activity.setTimestamp(LocalDateTime.now());
+    activityRepository.save(activity);
+
+    // 8️⃣ Update user’s usage (optional, if tracking table creation)
+    // Example: increment a `createdTables` counter in usage table
+    UserSubscriptionUsage usage = userSubscriptionUsageRepository
+            .findFirstByUserIdAndPlanIdOrderByDateDesc(user.getId(), plan.getId())
+            .orElse(new UserSubscriptionUsage());
+    usage.setUser(user);
+    usage.setPlan(plan);
+    usage.setDate(LocalDate.now());
+    usage.setUsedRightSwipes(usage.getUsedRightSwipes() == null ? 0 : usage.getUsedRightSwipes());
+    userSubscriptionUsageRepository.save(usage);
+
+    return table;
+}
+
 }
 

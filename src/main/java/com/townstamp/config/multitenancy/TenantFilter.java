@@ -1,55 +1,78 @@
 package com.townstamp.config.multitenancy;
 
-import com.townstamp.entity.CityRegistry;
 import com.townstamp.repository.CityRepository;
+import com.townstamp.security.JwtUtil;
+import com.townstamp.security.UserPrincipal;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
-@Slf4j
+import com.townstamp.repository.signupRepository;
+
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 @Component
-@RequiredArgsConstructor
 public class TenantFilter extends OncePerRequestFilter {
 
+    private final signupRepository userRepository;
+    private final JwtUtil jwtService;
     private final CityRepository cityRepository;
 
+    public TenantFilter(signupRepository userRepository, JwtUtil jwtService, CityRepository cityRepository) {
+        this.userRepository = userRepository;
+        this.jwtService = jwtService;
+        this.cityRepository = cityRepository;
+    }
+
     @Override
-    protected void doFilterInternal(@NonNull HttpServletRequest request,
-                                    @NonNull HttpServletResponse response,
-                                    @NonNull FilterChain filterChain)
+    protected void doFilterInternal(HttpServletRequest request,
+                                    HttpServletResponse response,
+                                    FilterChain filterChain)
             throws ServletException, IOException {
 
+        // 1️⃣ Set tenant first
+        String tenantIdParam = request.getHeader("X-Tenant-ID");
+        if (tenantIdParam != null) {
+            Long tenantId = Long.parseLong(tenantIdParam);
+            String tenantSchema = "schema_" + cityRepository.findById(tenantId)
+                    .orElseThrow(() -> new IllegalArgumentException("Invalid tenant ID"))
+                    .getCityName().toLowerCase();
+            TenantContext.setTenant(tenantSchema);
+        }
+
         try {
-            String tenantIdParam = request.getHeader("X-Tenant-ID");
+            final String authHeader = request.getHeader("Authorization");
+            if (authHeader != null && authHeader.startsWith("Bearer ")) {
+                String jwt = authHeader.substring(7);
+                String mobileNumber = jwtService.extractMobileNumber(jwt);
 
-            if (tenantIdParam != null && !tenantIdParam.isBlank()) {
-                Long tenantId = Long.parseLong(tenantIdParam);
+                if (mobileNumber != null && SecurityContextHolder.getContext().getAuthentication() == null) {
 
-                // Lookup the city using tenantId
-                CityRegistry city = cityRepository.findById(tenantId)
-                        .orElseThrow(() -> new IllegalArgumentException("Invalid tenant ID"));
+                    var userOpt = userRepository.findByMobileNumber(mobileNumber);
+                    if (userOpt.isPresent() && jwtService.isTokenValid(jwt, mobileNumber)) {
+                        UserPrincipal userDetails = new UserPrincipal(userOpt.get());
 
-                // Build schema name from city name
-                String tenantSchema = "schema_" + city.getCityName().toLowerCase();
-
-                // Set tenant in context
-                TenantContext.setTenant(tenantSchema);
-                log.info("🧩 TenantFilter: active tenant = {}", tenantSchema);
+                        UsernamePasswordAuthenticationToken authToken =
+                                new UsernamePasswordAuthenticationToken(
+                                        userDetails,
+                                        null,
+                                        userDetails.getAuthorities() // <-- ensures @PreAuthorize works
+                                );
+                        authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                        SecurityContextHolder.getContext().setAuthentication(authToken);
+                    }
+                }
             }
 
             filterChain.doFilter(request, response);
-
         } finally {
-            // Clean up after request
-            TenantContext.clear();
+            TenantContext.clear(); // clean up after request
         }
     }
 }

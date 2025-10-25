@@ -17,4 +17,6 @@ public interface UserSubscriptionUsageRepository extends JpaRepository<UserSubsc
     @Modifying
     @Query("DELETE FROM UserSubscriptionUsage u WHERE u.date < :cutoffDate")
     void deleteByDateBefore(LocalDate cutoffDate);
+
+    Optional<UserSubscriptionUsage> findFirstByUserIdAndPlanIdOrderByDateDesc(Long userId, Long planId);
 }

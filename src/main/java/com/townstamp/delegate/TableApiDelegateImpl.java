@@ -22,7 +22,7 @@ public class TableApiDelegateImpl implements TablesApiDelegate {
         this.tableService = tableService;
     }
 
-    @PreAuthorize("hasRole('Administrator')")
+    @PreAuthorize("hasRole('USER')")
     @Override
     public ResponseEntity<UnifiedApiResponse> createTable(String xTenantID, TableCreationDTO tableCreationDTO) {
         TableEntity table = tableService.createTable(tableCreationDTO);

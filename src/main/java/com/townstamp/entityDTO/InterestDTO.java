@@ -19,7 +19,7 @@ import jakarta.annotation.Generated;
  * InterestDTO
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T14:17:20.224441+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T16:19:14.525202700+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class InterestDTO {
 
   private String adventureTravels;

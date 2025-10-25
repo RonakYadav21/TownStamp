@@ -21,3 +21,19 @@ ADD COLUMN last_active TIMESTAMP;
 --changeset Ronak:2025-10-13_14-25-18-v3
 ALTER TABLE signup
 ADD COLUMN role VARCHAR(50) NOT NULL DEFAULT 'USER';
+
+--changeset Ronak:2025-10-13_14-25-18-v4
+
+ALTER TABLE signup
+ADD COLUMN verification_status VARCHAR(20) DEFAULT 'PENDING' NOT NULL;
+
+-- 2️⃣ Optional: migrate existing boolean data
+UPDATE signup
+SET verification_status = CASE
+    WHEN verified = TRUE THEN 'APPROVED'
+    ELSE 'PENDING'
+END;
+
+-- 3️⃣ Optional: drop old boolean column
+ALTER TABLE signup
+DROP COLUMN verified;

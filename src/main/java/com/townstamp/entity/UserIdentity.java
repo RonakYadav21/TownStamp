@@ -24,4 +24,6 @@ public class UserIdentity {
 
     @Column(name = "voice_recording_url")
     private String voiceRecordingUrl;
+    
+    
 }

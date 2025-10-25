@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Map;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T13:45:47.261774900+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T17:11:13.330940500+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Validated
 @Tag(name = "SubscriptionPlan", description = "the SubscriptionPlan API")
 public interface SubscriptionPlanApi {

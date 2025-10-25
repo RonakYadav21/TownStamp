@@ -1,6 +1,7 @@
 package com.townstamp.util;
 
 import com.townstamp.entity.Signup;
+import com.townstamp.enums.UserVerificationStatus;
 //import com.townstamp.security.UserPrincipal;
 import com.townstamp.security.UserPrincipal;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
@@ -36,6 +37,15 @@ public class LoggedInUserUtil {
     public boolean hasRole(String role) {
         return getCurrentUserRoles().contains("ROLE_" + role);
     }
+    public boolean isVerified() {
+        Signup user = getCurrentUser();
+        return user.getVerificationStatus() == UserVerificationStatus.APPROVED;
+    }
 
+    public void checkVerified() {
+        if (!isVerified()) {
+            throw new IllegalStateException("User is not verified");
+        }
+    }
 }
 

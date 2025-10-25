@@ -11,6 +11,8 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.townstamp.enums.UserVerificationStatus;
+
 @Data
 @Getter
 @Setter
@@ -30,7 +32,9 @@ public class Signup {
 //    @Column(name = "city", length = 100, nullable = true)
 //    private String city;
 
-    private boolean verified;  // Whether OTP is verified
+    @Enumerated(EnumType.STRING)
+    @Column(name = "verification_status", nullable = false)
+    private UserVerificationStatus verificationStatus = UserVerificationStatus.PENDING;
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private Subscription subscription;

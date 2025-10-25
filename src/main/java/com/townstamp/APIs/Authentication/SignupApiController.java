@@ -26,7 +26,7 @@ import java.util.Map;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T13:45:44.974199300+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T17:11:10.538210600+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Controller
 @RequestMapping("${openapi.auth.base-path:/auth}")
 public class SignupApiController implements SignupApi {

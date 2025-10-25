@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: User Identity API
   description: APIs for managing user identity documents in TownStamp
-  version: 1.0.0
+  version: 1.0.3
 tags:
   - name: UserIdentity
     description: Operations related to user identity verification
@@ -45,12 +45,12 @@ paths:
                 - faceImageFile
                 - voiceRecordingFile
       responses:
-        '200':
+        '201':
           description: User identity uploaded successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UnifiedApiResponse'
+                $ref: '#/components/schemas/UserIdentityResponseWrapper'
         '400':
           description: Bad request - missing or invalid data
           content:
@@ -97,6 +97,42 @@ components:
           type: string
           format: date-time
 
+    UserIdentityResponseDTO:
+      type: object
+      description: DTO containing only required user identity data
+      properties:
+        userId:
+          type: integer
+          format: int64
+          description: ID of the user
+          example: 3
+        aadharUrl:
+          type: string
+          description: URL of the user's Aadhaar card image
+          example: https://res.cloudinary.com/demo/image/upload/v1234/aadhar/example.jpg
+        faceImageUrl:
+          type: string
+          description: URL of the user's face image
+          example: https://res.cloudinary.com/demo/image/upload/v1234/face/example.jpg
+        voiceRecordingUrl:
+          type: string
+          description: URL of the user's voice recording
+          example: https://res.cloudinary.com/demo/video/upload/v1234/voice/example.mp3
+        verified:
+          type: string
+          description: User verification status
+          enum: [PENDING, APPROVED, REJECTED]
+          example: PENDING
+
+    UserIdentityResponseWrapper:
+      type: object
+      description: Wrapper for API response returning the DTO
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+        data:
+          $ref: '#/components/schemas/UserIdentityResponseDTO'
+
     ErrorResponse:
       type: object
       properties:
@@ -109,11 +145,3 @@ components:
         httpResponse:
           type: string
           example: "BAD_REQUEST"
-
-    UnifiedApiResponse:
-      type: object
-      properties:
-        meta:
-          $ref: '#/components/schemas/ErrorResponse'
-        data:
-          $ref: '#/components/schemas/UserIdentity'

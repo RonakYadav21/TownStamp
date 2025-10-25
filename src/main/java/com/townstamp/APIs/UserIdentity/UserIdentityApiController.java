@@ -1,7 +1,7 @@
 package com.townstamp.APIs.UserIdentity;
 
 import com.townstamp.entityDTO.ErrorResponse;
-import com.townstamp.entityDTO.UnifiedApiResponse;
+import com.townstamp.entityDTO.UserIdentityResponseWrapper;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,7 +26,7 @@ import java.util.Map;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T13:45:47.981077100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T17:11:14.207352400+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Controller
 @RequestMapping("${openapi.userIdentity.base-path:}")
 public class UserIdentityApiController implements UserIdentityApi {

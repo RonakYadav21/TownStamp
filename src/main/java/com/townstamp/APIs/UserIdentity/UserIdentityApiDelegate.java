@@ -1,7 +1,7 @@
 package com.townstamp.APIs.UserIdentity;
 
 import com.townstamp.entityDTO.ErrorResponse;
-import com.townstamp.entityDTO.UnifiedApiResponse;
+import com.townstamp.entityDTO.UserIdentityResponseWrapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +19,7 @@ import jakarta.annotation.Generated;
  * A delegate to be called by the {@link UserIdentityApiController}}.
  * Implement this interface with a {@link org.springframework.stereotype.Service} annotated class.
  */
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T13:45:47.981077100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T17:11:14.207352400+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public interface UserIdentityApiDelegate {
 
     default Optional<NativeWebRequest> getRequest() {
@@ -34,12 +34,12 @@ public interface UserIdentityApiDelegate {
      * @param aadharFile Aadhar document file (required)
      * @param faceImageFile Face image file (required)
      * @param voiceRecordingFile Voice recording file (required)
-     * @return User identity uploaded successfully (status code 200)
+     * @return User identity uploaded successfully (status code 201)
      *         or Bad request - missing or invalid data (status code 400)
      *         or Internal server error (status code 500)
      * @see UserIdentityApi#uploadUserIdentity
      */
-    default ResponseEntity<UnifiedApiResponse> uploadUserIdentity(String xTenantID,
+    default ResponseEntity<UserIdentityResponseWrapper> uploadUserIdentity(String xTenantID,
         Long userId,
         MultipartFile aadharFile,
         MultipartFile faceImageFile,
@@ -47,7 +47,7 @@ public interface UserIdentityApiDelegate {
         getRequest().ifPresent(request -> {
             for (MediaType mediaType: MediaType.parseMediaTypes(request.getHeader("Accept"))) {
                 if (mediaType.isCompatibleWith(MediaType.valueOf("application/json"))) {
-                    String exampleString = "{ \"data\" : { \"faceImageFileUrl\" : \"faceImageFileUrl\", \"createdAt\" : \"2000-01-23T04:56:07.000+00:00\", \"voiceRecordingFileUrl\" : \"voiceRecordingFileUrl\", \"aadharFileUrl\" : \"aadharFileUrl\", \"id\" : 0, \"userId\" : 6, \"updatedAt\" : \"2000-01-23T04:56:07.000+00:00\" }, \"meta\" : { \"error\" : \"Example of error message for API\", \"httpResponse\" : \"BAD_REQUEST\", \"responseCode\" : 400 } }";
+                    String exampleString = "{ \"data\" : { \"faceImageUrl\" : \"https://res.cloudinary.com/demo/image/upload/v1234/face/example.jpg\", \"voiceRecordingUrl\" : \"https://res.cloudinary.com/demo/video/upload/v1234/voice/example.mp3\", \"verified\" : \"PENDING\", \"aadharUrl\" : \"https://res.cloudinary.com/demo/image/upload/v1234/aadhar/example.jpg\", \"userId\" : 3 }, \"meta\" : { \"error\" : \"Example of error message for API\", \"httpResponse\" : \"BAD_REQUEST\", \"responseCode\" : 400 } }";
                     ApiUtil.setExampleResponse(request, "application/json", exampleString);
                     break;
                 }

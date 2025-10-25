@@ -6,7 +6,7 @@
 package com.townstamp.APIs.UserIdentity;
 
 import com.townstamp.entityDTO.ErrorResponse;
-import com.townstamp.entityDTO.UnifiedApiResponse;
+import com.townstamp.entityDTO.UserIdentityResponseWrapper;
 import io.swagger.v3.oas.annotations.ExternalDocumentation;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Map;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T13:45:47.981077100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T17:11:14.207352400+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Validated
 @Tag(name = "UserIdentity", description = "Operations related to user identity verification")
 public interface UserIdentityApi {
@@ -46,7 +46,7 @@ public interface UserIdentityApi {
      * @param aadharFile Aadhar document file (required)
      * @param faceImageFile Face image file (required)
      * @param voiceRecordingFile Voice recording file (required)
-     * @return User identity uploaded successfully (status code 200)
+     * @return User identity uploaded successfully (status code 201)
      *         or Bad request - missing or invalid data (status code 400)
      *         or Internal server error (status code 500)
      */
@@ -55,8 +55,8 @@ public interface UserIdentityApi {
         summary = "Upload user identity documents",
         tags = { "UserIdentity" },
         responses = {
-            @ApiResponse(responseCode = "200", description = "User identity uploaded successfully", content = {
-                @Content(mediaType = "application/json", schema = @Schema(implementation = UnifiedApiResponse.class))
+            @ApiResponse(responseCode = "201", description = "User identity uploaded successfully", content = {
+                @Content(mediaType = "application/json", schema = @Schema(implementation = UserIdentityResponseWrapper.class))
             }),
             @ApiResponse(responseCode = "400", description = "Bad request - missing or invalid data", content = {
                 @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
@@ -73,7 +73,7 @@ public interface UserIdentityApi {
         consumes = { "multipart/form-data" }
     )
     
-    default ResponseEntity<UnifiedApiResponse> uploadUserIdentity(
+    default ResponseEntity<UserIdentityResponseWrapper> uploadUserIdentity(
         @NotNull @Parameter(name = "X-Tenant-ID", description = "Tenant identifier for multi-tenancy.", required = true, in = ParameterIn.HEADER) @RequestHeader(value = "X-Tenant-ID", required = true) String xTenantID,
         @Parameter(name = "userId", description = "ID of the user", required = true) @Valid @RequestParam(value = "userId", required = true) Long userId,
         @Parameter(name = "aadharFile", description = "Aadhar document file", required = true) @RequestPart(value = "aadharFile", required = true) MultipartFile aadharFile,

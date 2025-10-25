@@ -23,6 +23,8 @@
     <include file="db/changelog/tenants/modules/2025-10-16_13-21-22_create_user_interest_table.sql"/>
      <include file="db/changelog/tenants/modules/2025-10-16_12-03-06_create_user_preference_table.sql"/>
     <include file="db/changelog/tenants/modules/2025-10-20_00-34-55_create_subscription_plan_table.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-21_17-01-46_create_user_subscription_usage_table.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-21_17-22-45_create_user_subscription_table.sql"/>
 </databaseChangeLog>
 
 

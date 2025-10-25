@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import javax.sql.DataSource;
 import java.sql.Connection;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class CityService {
@@ -70,7 +71,9 @@ public void createSchemaForCity(String city) {
     }
 }
 
-    public List<String> listAllSchemas() {
-        return jdbcTemplate.queryForList("SELECT schema_name FROM information_schema.schemata WHERE schema_name LIKE 'schema_%'", String.class);
+    public List<Map<String, Object>> listAllSchemas() {
+        return jdbcTemplate.queryForList(
+                "SELECT id, city_name FROM public.city_registry"
+        );
     }
 }

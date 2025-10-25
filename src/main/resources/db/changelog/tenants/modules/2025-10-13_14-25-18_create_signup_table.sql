@@ -17,3 +17,7 @@ ADD COLUMN swipe_count INT DEFAULT 0,
 ADD COLUMN table_created_count INT DEFAULT 0,
 ADD COLUMN last_swipe_reset TIMESTAMP,
 ADD COLUMN last_active TIMESTAMP;
+
+--changeset Ronak:2025-10-13_14-25-18-v3
+ALTER TABLE signup
+ADD COLUMN role VARCHAR(50) NOT NULL DEFAULT 'USER';

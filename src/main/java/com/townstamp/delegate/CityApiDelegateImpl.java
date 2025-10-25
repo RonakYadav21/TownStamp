@@ -1,12 +1,16 @@
 package com.townstamp.delegate;
 import com.townstamp.APIs.Cities.CityApiDelegate;
 import com.townstamp.entityDTO.CreateCitySchemaRequest;
+import com.townstamp.entityDTO.ErrorResponse;
+import com.townstamp.entityDTO.UnifiedApiResponse;
 import com.townstamp.service.CityService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.request.NativeWebRequest;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @RestController
@@ -32,8 +36,19 @@ public class CityApiDelegateImpl implements CityApiDelegate {
     }
 
     @Override
-    public ResponseEntity<List<String>> listSchemas() {
-        return ResponseEntity.ok(cityService.listAllSchemas());
+    public ResponseEntity<UnifiedApiResponse> listSchemas() {
+        List<Map<String, Object>> schemas = cityService.listAllSchemas();
+
+        UnifiedApiResponse response = new UnifiedApiResponse();
+        ErrorResponse meta = new ErrorResponse()
+                .error(null)
+                .responseCode(HttpStatus.OK.value())
+                .httpResponse(HttpStatus.OK.getReasonPhrase());
+
+        response.setMeta(meta);
+        response.setData(schemas);
+
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 }
 

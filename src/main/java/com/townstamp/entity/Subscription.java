@@ -28,17 +28,19 @@ public class Subscription {
     private SubscriptionPlan plan;
 
     private BigDecimal price;
+    @Column(name = "duration_in_days")
     private Integer durationInDays;
+    @Column(name = "max_right_swipes")
     private Integer maxRightSwipes;
 
-    @Column(nullable = false)
+    @Column(name = "can_left_swipe", nullable = false)
     private Boolean canLeftSwipe = false;
-
+    @Column(name = "max_table_creation")
     private Integer maxTableCreation;
 
-    @Column(nullable = false)
+    @Column(name = "can_see_who_followed", nullable = false)
     private Boolean canSeeWhoFollowed = false;
-
+    @Column(name = "feature_unlocks")
     private String featureUnlocks;
 
     @Column(name = "created_at")

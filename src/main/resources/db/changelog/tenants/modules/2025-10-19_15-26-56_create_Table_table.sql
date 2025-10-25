@@ -12,3 +12,30 @@ CREATE TABLE table_entity (
                               updated_at TIMESTAMP,
                               CONSTRAINT fk_table_user FOREIGN KEY (created_by) REFERENCES signup(id)
 );
+
+-- changeset Rounak:2025-10-19_15-26-56-v1
+ALTER TABLE table_entity
+    ADD COLUMN theme VARCHAR(100),
+    ADD COLUMN about_event TEXT,
+    ADD COLUMN venue_name VARCHAR(100),
+    ADD COLUMN venue_type VARCHAR(50),
+    ADD COLUMN venue_address VARCHAR(255),
+    ADD COLUMN city VARCHAR(100),
+    ADD COLUMN state VARCHAR(100),
+    ADD COLUMN latitude DECIMAL(10,6),
+    ADD COLUMN longitude DECIMAL(10,6),
+    ADD COLUMN event_date DATE,
+    ADD COLUMN event_time TIME,
+    ADD COLUMN gender_preference VARCHAR(20),
+    ADD COLUMN split_expense BOOLEAN DEFAULT FALSE,
+    ADD COLUMN table_image_url VARCHAR(255),
+    ADD COLUMN is_premium BOOLEAN DEFAULT FALSE;
+
+-- changeset Rounak:2025-10-19_15-26-56-v2
+ALTER TABLE table_entity
+    ALTER COLUMN max_members SET DEFAULT 2;
+
+-- changeset Rounak:2025-10-19_15-26-56-v3
+ALTER TABLE table_entity
+     DROP COLUMN name
+

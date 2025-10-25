@@ -9,20 +9,43 @@ servers:
     description: Local server
 
 components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: Bearer
+      bearerFormat: JWT
+  parameters:
+    X-Tenant-ID:
+      name: X-Tenant-ID
+      in: header
+      description: Tenant identifier for multi-tenancy.
+      required: true
+      schema:
+        type: string
   schemas:
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+        data:
+          type: object
+          example:
+            sampleField: "sample data value"
+            description: "This is an example of the data section."
+
     ErrorResponse:
       type: object
       properties:
         error:
           type: string
-          example: Invalid OTP. Try again!
-        httpResponse:
-          type: string
-          example: BAD_REQUEST
+          example: "example of Error message for API"
         responseCode:
           type: integer
-          example: 400
-
+          example: "exampleCode"
+        httpResponse:
+          type: object
+          example: "exampleCode"
     SigninData:
       type: object
       properties:
@@ -32,19 +55,30 @@ components:
         token:
           type: string
           example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-
-    UnifiedApiResponse:
+        isExistingUser:
+          type: boolean
+          example: true
+          description: Indicates whether the user already exists
+    AuthenticateRequest:
       type: object
+      required:
+        - mobileNumber
       properties:
-        meta:
-          $ref: '#/components/schemas/ErrorResponse'
-        data:
-          oneOf:
-            - $ref: '#/components/schemas/SigninData'
-            - type: object
-              description: Other data responses (e.g., OTP messages)
-          nullable: true
-
+        mobileNumber:
+          type: string
+          example: "9876543210"
+    VerifyOtpRequest:
+      type: object
+      required:
+        - mobileNumber
+        - enteredOtp
+      properties:
+        mobileNumber:
+          type: string
+          example: "9876543210"
+        enteredOtp:
+          type: string
+          example: "123456"
     OTPData:
       type: object
       properties:
@@ -59,18 +93,13 @@ paths:
       description: Generate OTP for user or admin signup. Users include X-Tenant-ID header; admins omit it.
       operationId: signup
       parameters:
-        - in: header
-          name: X-Tenant-ID
-          schema:
-            type: string
-          required: false
-          description: Optional tenant ID. Required for users, omitted for admins.
-        - in: query
-          name: mobileNumber
-          schema:
-            type: string
-          required: true
-          description: Mobile number to signup
+        - $ref: '#/components/parameters/X-Tenant-ID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthenticateRequest'
       responses:
         '200':
           description: OTP sent successfully
@@ -104,24 +133,13 @@ paths:
       description: Verify OTP sent to mobile number. If successful, create user/admin and return JWT.
       operationId: verifyOtp
       parameters:
-        - in: header
-          name: X-Tenant-ID
-          schema:
-            type: string
-          required: false
-          description: Optional tenant ID
-        - in: query
-          name: mobileNumber
-          schema:
-            type: string
-          required: true
-          description: Mobile number for OTP verification
-        - in: query
-          name: enteredOtp
-          schema:
-            type: string
-          required: true
-          description: OTP entered by user
+        - $ref: '#/components/parameters/X-Tenant-ID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOtpRequest'
       responses:
         '200':
           description: OTP verified successfully
@@ -146,52 +164,6 @@ paths:
               example:
                 meta:
                   error: Invalid OTP. Try again!
-                  httpResponse: BAD_REQUEST
-                  responseCode: 400
-                data: null
-
-  /signin:
-    post:
-      summary: Signin user or admin
-      description: Authenticate user/admin using mobile number and generate JWT.
-      operationId: signin
-      parameters:
-        - in: header
-          name: X-Tenant-ID
-          schema:
-            type: string
-          required: false
-          description: Optional tenant ID for users. Omit for admins.
-        - in: query
-          name: mobileNumber
-          schema:
-            type: string
-          required: true
-          description: Mobile number to login
-      responses:
-        '200':
-          description: Login successful
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UnifiedApiResponse'
-              example:
-                meta:
-                  error: SUCCESS
-                  httpResponse: OK
-                  responseCode: 200
-                data:
-                  userId: 1
-                  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-        '400':
-          description: User not found or not verified
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UnifiedApiResponse'
-              example:
-                meta:
-                  error: User not found!
                   httpResponse: BAD_REQUEST
                   responseCode: 400
                 data: null

@@ -7,7 +7,6 @@ public enum Occupation {
     TEACHER,
     BUSINESS,
     GOVERNMENT_EMPLOYEE,
-    FARMER,
     HOUSEWIFE,
     UNEMPLOYED,
     OTHER

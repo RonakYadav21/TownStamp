@@ -133,51 +133,17 @@ components:
       type: object
       properties:
         adventureTravels:
-          type: array
-          items:
-            type: string
-            enum:
-              - HIKING
-              - ROAD_TRIPS
-              - BEACH_DAYS
-              - CAMPING
-              - EXPLORING_NEW_CAFES
-              - STARGAZING
-              - OTHER
-          example: ["HIKING", "STARGAZING"]
+          type: string
+          description: Comma-separated list of adventure travel interests (e.g. "HIKING,STARGAZING")
+          example: "HIKING,STARGAZING"
         lifestylePersonalities:
-          type: array
-          items:
-            type: string
-            enum:
-              - READING_JOURNALING
-              - COFFEE_DATES
-              - LATE_NIGHT_TALKS
-              - SELF_CARE_SKINCARE
-              - CREATIVE_FUN
-              - FASHION_STYLING
-              - PHOTOGRAPHY
-              - MUSIC_PLAYLISTS
-              - DANCING
-              - WRITING
-              - DIY_CRAFTS
-              - SINGING
-              - ACTING_THEATRE
-              - OTHER
-          example: ["READING_JOURNALING", "PHOTOGRAPHY"]
+          type: string
+          description: Comma-separated list of lifestyle personalities (e.g. "READING_JOURNALING,PHOTOGRAPHY")
+          example: "READING_JOURNALING,PHOTOGRAPHY"
         sportsFitness:
-          type: array
-          items:
-            type: string
-            enum:
-              - YOGA
-              - RUNNING
-              - GYM_WORKOUTS
-              - SWIMMING
-              - BADMINTON
-              - CYCLING
-              - OTHER
-          example: ["YOGA", "RUNNING"]
+          type: string
+          description: Comma-separated list of sports & fitness interests (e.g. "YOGA,RUNNING")
+          example: "YOGA,RUNNING"
       required:
         - adventureTravels
         - lifestylePersonalities

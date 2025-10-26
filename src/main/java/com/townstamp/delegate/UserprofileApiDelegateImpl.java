@@ -40,8 +40,37 @@ public class UserprofileApiDelegateImpl implements UserprofileApiDelegate {
 
         UserProfileDto created = userProfileService.createUser(userId, userProfileDto);
 
+<<<<<<< HEAD
         if (created == null) {
             return buildResponse(null, HttpStatus.BAD_REQUEST, "UserId not found in signup table");
+=======
+                UnifiedApiResponse response = new UnifiedApiResponse();
+                response.setMeta(error);
+                response.setData(null);
+
+                return ResponseEntity.badRequest().body(response);
+            }
+            ErrorResponse successMeta = new ErrorResponse(); // reuse ErrorResponse for meta info
+            successMeta.setError(null); // no error
+            successMeta.setResponseCode(HttpStatus.CREATED.value()); // 201
+            successMeta.setHttpResponse(HttpStatus.CREATED.name());
+            UnifiedApiResponse response = new UnifiedApiResponse();
+            response.setMeta(successMeta);
+            response.setData(created);
+            return ResponseEntity.ok(response);
+
+        } catch (Exception e) {
+            ErrorResponse error = new ErrorResponse();
+            error.setError("Internal server error: " + e.getMessage());
+            error.setResponseCode(HttpStatus.INTERNAL_SERVER_ERROR.value());
+            error.setHttpResponse(HttpStatus.INTERNAL_SERVER_ERROR.name());
+
+            UnifiedApiResponse response = new UnifiedApiResponse();
+            response.setMeta(error);
+            response.setData(null);
+
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+>>>>>>> 99d242e912e4ecbb4bd7fd4e753ece4f82da9c83
         }
 
         // Always include meta info, even for successful response

@@ -26,6 +26,12 @@
     <include file="db/changelog/tenants/modules/2025-10-21_17-01-46_create_user_subscription_usage_table.sql"/>
     <include file="db/changelog/tenants/modules/2025-10-21_17-22-45_create_user_subscription_table.sql"/>
     <include file="db/changelog/tenants/modules/2025-10-19_15-24-41_create_Subscription_table.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-26_00-34-14_create_table_join_request.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-26_00-34-56_create_table_chat_session.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-26_00-35-21_create_table_voice_note.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-26_00-35-45_create_table_chat_message.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-26_00-36-17_create_table_lock_audit.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-26_00-36-43_create_table_user_reservation.sql"/>
 </databaseChangeLog>
 
 

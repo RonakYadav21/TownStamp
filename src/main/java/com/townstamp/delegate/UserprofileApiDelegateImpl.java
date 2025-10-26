@@ -41,7 +41,7 @@ public class UserprofileApiDelegateImpl implements UserprofileApiDelegate {
             successMeta.setResponseCode(HttpStatus.CREATED.value()); // 201
             successMeta.setHttpResponse(HttpStatus.CREATED.name());
             UnifiedApiResponse response = new UnifiedApiResponse();
-            response.setMeta(null);
+            response.setMeta(successMeta);
             response.setData(created);
             return ResponseEntity.ok(response);
 

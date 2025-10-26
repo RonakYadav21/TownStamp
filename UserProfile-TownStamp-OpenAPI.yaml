@@ -3,9 +3,6 @@ info:
   title: User Profile API
   description: APIs for managing user profiles in TownStamp
   version: 1.0.0
-servers:
-  - url: http://localhost:8080/api
-    description: Local server
 
 tags:
   - name: UserProfile

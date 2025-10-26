@@ -3,8 +3,7 @@ info:
   title: TownStamp Table Management API
   version: 1.0.0
   description: CRUD API for managing tables, invites, activities, chat sessions, messages, and voice notes in TownStamp
-servers:
-  - url: /api
+
 security:
   - BearerAuth: []
 

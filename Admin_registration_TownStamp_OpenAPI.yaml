@@ -1,0 +1,164 @@
+openapi: 3.0.3
+info:
+  title: Admin Registration API
+  version: 1.0.4
+  description: API for registering admins, sending OTP, verifying OTP, and accessing dashboard.
+
+paths:
+  /admin/register:
+    post:
+      summary: Register a new admin
+      description: Register an admin with name, phone number, and role. Status defaults to PENDING. Sends OTP to the provided phone number.
+      tags:
+        - Admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - phoneNo
+                - role
+              properties:
+                name:
+                  type: string
+                  example: "John Doe"
+                phoneNo:
+                  type: string
+                  pattern: "^[0-9]{10}$"
+                  example: "9876543210"
+                role:
+                  type: string
+                  enum: ["SUPER_ADMIN", "ADMIN", "MODERATOR"]
+                  example: "ADMIN"
+      responses:
+        '201':
+          description: OTP sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /admin/verify-otp:
+    post:
+      summary: Verify OTP for admin registration
+      description: Verify the OTP sent to admin phone number. On successful verification, JWT token is returned. Status remains PENDING until SUPER_ADMIN approval.
+      tags:
+        - Admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - phoneNo
+                - otp
+              properties:
+                phoneNo:
+                  type: string
+                  pattern: "^[0-9]{10}$"
+                  example: "9876543210"
+                otp:
+                  type: string
+                  example: "123456"
+      responses:
+        '200':
+          description: OTP verified successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponseWithToken'
+        '400':
+          description: Invalid OTP or input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    AdminResponseDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        name:
+          type: string
+          example: "John Doe"
+        phoneNo:
+          type: string
+          example: "9876543210"
+        role:
+          type: string
+          enum: ["SUPER_ADMIN", "ADMIN", "MODERATOR"]
+          example: "ADMIN"
+        status:
+          type: string
+          enum: ["PENDING", "ACCEPTED", "REJECTED"]
+          example: "PENDING"
+
+    AdminResponseDtoWithToken:
+      allOf:
+        - $ref: '#/components/schemas/AdminResponseDto'
+        - type: object
+          properties:
+            jwtToken:
+              type: string
+              example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+
+    UnifiedApiResponse:
+      type: object
+      properties:
+        responseCode:
+          type: integer
+          example: 201
+        message:
+          type: string
+          example: "OTP sent successfully"
+        data:
+          $ref: '#/components/schemas/AdminResponseDto'
+
+    UnifiedApiResponseWithToken:
+      type: object
+      properties:
+        responseCode:
+          type: integer
+          example: 200
+        message:
+          type: string
+          example: "OTP verified successfully"
+        data:
+          $ref: '#/components/schemas/AdminResponseDtoWithToken'
+
+    ErrorResponse:
+      type: object
+      properties:
+        responseCode:
+          type: integer
+          example: 400
+        message:
+          type: string
+          example: "Invalid phone number or OTP"

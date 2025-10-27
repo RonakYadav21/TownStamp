@@ -1,0 +1,174 @@
+openapi: 3.0.3
+info:
+  title: Admin Management API
+  version: 1.0.2
+  description: API to manage admins — fetch pending admins and update their status.
+
+paths:
+  /AdminStatus/pending:
+    get:
+      summary: Get all admins with status PENDING
+      description: Returns a list of all admins whose status is PENDING. No tenant ID required.
+      tags:
+        - Admin
+      responses:
+        '200':
+          description: List of pending admins
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedPendingAdminsResponse'
+              example:
+                responseCode: 200
+                message: "List of pending admins retrieved successfully"
+                data:
+                  - id: 1
+                    name: "John Doe"
+                    phoneNo: "9876543210"
+                    role: "ADMIN"
+                    status: "PENDING"
+                  - id: 2
+                    name: "Ronak Yadav"
+                    phoneNo: "3456789898"
+                    role: "ADMIN"
+                    status: "PENDING"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /AdminStatus/{adminId}/status:
+    put:
+      summary: Update admin status
+      description: Super Admin updates the status of a PENDING admin to either ACCEPTED or REJECTED.
+      tags:
+        - Admin
+      parameters:
+        - name: adminId
+          in: path
+          required: true
+          description: Unique ID of the admin to update
+          schema:
+            type: integer
+            format: int64
+            example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminStatusUpdateRequest'
+            example:
+              status: "ACCEPTED"
+      responses:
+        '200':
+          description: Admin status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                responseCode: 200
+                message: "Admin status updated successfully"
+                data:
+                  id: 1
+                  name: "John Doe"
+                  phoneNo: "9876543210"
+                  role: "ADMIN"
+                  status: "ACCEPTED"
+        '400':
+          description: Invalid input (e.g., invalid status)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                responseCode: 400
+                message: "Invalid status value. Must be ACCEPTED or REJECTED"
+        '404':
+          description: Admin not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                responseCode: 404
+                message: "Admin not found"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    AdminResponseDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        name:
+          type: string
+          example: "John Doe"
+        phoneNo:
+          type: string
+          example: "9876543210"
+        role:
+          type: string
+          enum: ["SUPER_ADMIN", "ADMIN", "MODERATOR"]
+          example: "ADMIN"
+        status:
+          type: string
+          enum: ["PENDING", "ACCEPTED", "REJECTED"]
+          example: "PENDING"
+
+    AdminStatusUpdateRequest:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum: ["ACCEPTED", "REJECTED"]
+          example: "ACCEPTED"
+
+    UnifiedApiResponse:
+      type: object
+      properties:
+        responseCode:
+          type: integer
+          example: 200
+        message:
+          type: string
+          example: "Admin status updated successfully"
+        data:
+          $ref: '#/components/schemas/AdminResponseDto'
+
+    UnifiedPendingAdminsResponse:
+      type: object
+      properties:
+        responseCode:
+          type: integer
+          example: 200
+        message:
+          type: string
+          example: "List of pending admins retrieved successfully"
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminResponseDto'
+
+    ErrorResponse:
+      type: object
+      properties:
+        responseCode:
+          type: integer
+          example: 500
+        message:
+          type: string
+          example: "Internal server error"

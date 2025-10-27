@@ -4,9 +4,6 @@ info:
   version: 1.0.0
   description: API for user and admin authentication with multi-tenancy support using UnifiedApiResponse.
 
-servers:
-  - url: /auth
-    description: Local server
 
 components:
   securitySchemes:

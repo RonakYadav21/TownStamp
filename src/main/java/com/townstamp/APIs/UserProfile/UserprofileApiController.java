@@ -27,9 +27,9 @@ import java.util.Map;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-27T10:19:55.539575400+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-27T10:32:53.193766500+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Controller
-@RequestMapping("${openapi.userProfile.base-path:/api}")
+@RequestMapping("${openapi.userProfile.base-path:}")
 public class UserprofileApiController implements UserprofileApi {
 
     private final UserprofileApiDelegate delegate;

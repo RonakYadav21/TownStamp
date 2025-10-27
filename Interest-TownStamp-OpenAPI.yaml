@@ -22,9 +22,9 @@ paths:
             schema:
               $ref: '#/components/schemas/InterestDTO'
             example:
-              adventureTravels: ["HIKING", "STARGAZING"]
-              lifestylePersonalities: ["READING_JOURNALING", "PHOTOGRAPHY"]
-              sportsFitness: ["YOGA", "RUNNING"]
+              adventureTravels: "HIKING,STARGAZING"
+              lifestylePersonalities: "READING_JOURNALING,PHOTOGRAPHY"
+              sportsFitness: "YOGA,RUNNING"
       responses:
         '201':
           description: Interest created successfully
@@ -96,6 +96,57 @@ paths:
         '404':
           description: Interest not found
 
+  /interests/adventure-travels:
+    get:
+      summary: Get all adventure travel options
+      tags:
+        - Interests
+      responses:
+        '200':
+          description: List of adventure travel options
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                  enum: [ HIKING, STARGAZING, CAMPING, SKYDIVING, PARAGLIDING ]
+                  example: "HIKING"
+
+  /interests/lifestyle-personalities:
+    get:
+      summary: Get all lifestyle personality options
+      tags:
+        - Interests
+      responses:
+        '200':
+          description: List of lifestyle personality options
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                  enum: [ READING_JOURNALING, PHOTOGRAPHY, PAINTING, MUSIC, COOKING ]
+                  example: "READING_JOURNALING"
+
+  /interests/sports-fitness:
+    get:
+      summary: Get all sports & fitness options
+      tags:
+        - Interests
+      responses:
+        '200':
+          description: List of sports & fitness options
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                  enum: [ YOGA, RUNNING, SWIMMING, CYCLING, GYM ]
+                  example: "YOGA"
+
 components:
   parameters:
     X-Tenant-ID:
@@ -133,51 +184,17 @@ components:
       type: object
       properties:
         adventureTravels:
-          type: array
-          items:
-            type: string
-            enum:
-              - HIKING
-              - ROAD_TRIPS
-              - BEACH_DAYS
-              - CAMPING
-              - EXPLORING_NEW_CAFES
-              - STARGAZING
-              - OTHER
-          example: ["HIKING", "STARGAZING"]
+          type: string
+          description: Comma-separated list of adventure travel interests (e.g. "HIKING,STARGAZING")
+          example: "HIKING,STARGAZING"
         lifestylePersonalities:
-          type: array
-          items:
-            type: string
-            enum:
-              - READING_JOURNALING
-              - COFFEE_DATES
-              - LATE_NIGHT_TALKS
-              - SELF_CARE_SKINCARE
-              - CREATIVE_FUN
-              - FASHION_STYLING
-              - PHOTOGRAPHY
-              - MUSIC_PLAYLISTS
-              - DANCING
-              - WRITING
-              - DIY_CRAFTS
-              - SINGING
-              - ACTING_THEATRE
-              - OTHER
-          example: ["READING_JOURNALING", "PHOTOGRAPHY"]
+          type: string
+          description: Comma-separated list of lifestyle personalities (e.g. "READING_JOURNALING,PHOTOGRAPHY")
+          example: "READING_JOURNALING,PHOTOGRAPHY"
         sportsFitness:
-          type: array
-          items:
-            type: string
-            enum:
-              - YOGA
-              - RUNNING
-              - GYM_WORKOUTS
-              - SWIMMING
-              - BADMINTON
-              - CYCLING
-              - OTHER
-          example: ["YOGA", "RUNNING"]
+          type: string
+          description: Comma-separated list of sports & fitness interests (e.g. "YOGA,RUNNING")
+          example: "YOGA,RUNNING"
       required:
         - adventureTravels
         - lifestylePersonalities

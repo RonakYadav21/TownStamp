@@ -26,7 +26,7 @@ import jakarta.annotation.Generated;
  * UserProfileDto
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-16T11:30:13.517119100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T15:29:12.754790500+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class UserProfileDto {
 
   private @Nullable Long userId;
@@ -37,6 +37,55 @@ public class UserProfileDto {
   private LocalDate dob;
 
   private String gender;
+
+  /**
+   * Gets or Sets relationshipStatus
+   */
+  public enum RelationshipStatusEnum {
+    SINGLE("SINGLE"),
+    
+    IN_RELATIONSHIP("IN_RELATIONSHIP"),
+    
+    MARRIED("MARRIED"),
+    
+    ENGAGED("ENGAGED"),
+    
+    DIVORCED("DIVORCED"),
+    
+    WIDOWED("WIDOWED"),
+    
+    SEPARATED("SEPARATED"),
+    
+    OTHER("OTHER");
+
+    private String value;
+
+    RelationshipStatusEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static RelationshipStatusEnum fromValue(String value) {
+      for (RelationshipStatusEnum b : RelationshipStatusEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  private RelationshipStatusEnum relationshipStatus;
 
   /**
    * Gets or Sets occupation
@@ -142,55 +191,6 @@ public class UserProfileDto {
 
   private ReligionEnum religion;
 
-  /**
-   * Gets or Sets relationshipStatus
-   */
-  public enum RelationshipStatusEnum {
-    SINGLE("SINGLE"),
-    
-    IN_RELATIONSHIP("IN_RELATIONSHIP"),
-    
-    MARRIED("MARRIED"),
-    
-    ENGAGED("ENGAGED"),
-    
-    DIVORCED("DIVORCED"),
-    
-    WIDOWED("WIDOWED"),
-    
-    SEPARATED("SEPARATED"),
-    
-    OTHER("OTHER");
-
-    private String value;
-
-    RelationshipStatusEnum(String value) {
-      this.value = value;
-    }
-
-    @JsonValue
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    @JsonCreator
-    public static RelationshipStatusEnum fromValue(String value) {
-      for (RelationshipStatusEnum b : RelationshipStatusEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-  }
-
-  private @Nullable RelationshipStatusEnum relationshipStatus;
-
   private @Nullable Double height;
 
   private @Nullable Double weight;
@@ -210,10 +210,11 @@ public class UserProfileDto {
   /**
    * Constructor with only required parameters
    */
-  public UserProfileDto(String fullName, LocalDate dob, String gender, ReligionEnum religion, String about) {
+  public UserProfileDto(String fullName, LocalDate dob, String gender, RelationshipStatusEnum relationshipStatus, ReligionEnum religion, String about) {
     this.fullName = fullName;
     this.dob = dob;
     this.gender = gender;
+    this.relationshipStatus = relationshipStatus;
     this.religion = religion;
     this.about = about;
   }
@@ -287,7 +288,7 @@ public class UserProfileDto {
    * Get gender
    * @return gender
    */
-  @NotNull @Size(max = 10) 
+  @NotNull 
   @Schema(name = "gender", example = "Male", requiredMode = Schema.RequiredMode.REQUIRED)
   @JsonProperty("gender")
   public String getGender() {
@@ -296,6 +297,26 @@ public class UserProfileDto {
 
   public void setGender(String gender) {
     this.gender = gender;
+  }
+
+  public UserProfileDto relationshipStatus(RelationshipStatusEnum relationshipStatus) {
+    this.relationshipStatus = relationshipStatus;
+    return this;
+  }
+
+  /**
+   * Get relationshipStatus
+   * @return relationshipStatus
+   */
+  @NotNull 
+  @Schema(name = "relationshipStatus", example = "SINGLE", requiredMode = Schema.RequiredMode.REQUIRED)
+  @JsonProperty("relationshipStatus")
+  public RelationshipStatusEnum getRelationshipStatus() {
+    return relationshipStatus;
+  }
+
+  public void setRelationshipStatus(RelationshipStatusEnum relationshipStatus) {
+    this.relationshipStatus = relationshipStatus;
   }
 
   public UserProfileDto occupation(OccupationEnum occupation) {
@@ -336,26 +357,6 @@ public class UserProfileDto {
 
   public void setReligion(ReligionEnum religion) {
     this.religion = religion;
-  }
-
-  public UserProfileDto relationshipStatus(RelationshipStatusEnum relationshipStatus) {
-    this.relationshipStatus = relationshipStatus;
-    return this;
-  }
-
-  /**
-   * Get relationshipStatus
-   * @return relationshipStatus
-   */
-  
-  @Schema(name = "relationshipStatus", example = "SINGLE", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("relationshipStatus")
-  public RelationshipStatusEnum getRelationshipStatus() {
-    return relationshipStatus;
-  }
-
-  public void setRelationshipStatus(RelationshipStatusEnum relationshipStatus) {
-    this.relationshipStatus = relationshipStatus;
   }
 
   public UserProfileDto height(Double height) {
@@ -471,9 +472,9 @@ public class UserProfileDto {
         Objects.equals(this.fullName, userProfileDto.fullName) &&
         Objects.equals(this.dob, userProfileDto.dob) &&
         Objects.equals(this.gender, userProfileDto.gender) &&
+        Objects.equals(this.relationshipStatus, userProfileDto.relationshipStatus) &&
         Objects.equals(this.occupation, userProfileDto.occupation) &&
         Objects.equals(this.religion, userProfileDto.religion) &&
-        Objects.equals(this.relationshipStatus, userProfileDto.relationshipStatus) &&
         Objects.equals(this.height, userProfileDto.height) &&
         Objects.equals(this.weight, userProfileDto.weight) &&
         Objects.equals(this.about, userProfileDto.about) &&
@@ -487,7 +488,7 @@ public class UserProfileDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(userId, fullName, dob, gender, occupation, religion, relationshipStatus, height, weight, about, hashCodeNullable(createdAt), hashCodeNullable(updatedAt));
+    return Objects.hash(userId, fullName, dob, gender, relationshipStatus, occupation, religion, height, weight, about, hashCodeNullable(createdAt), hashCodeNullable(updatedAt));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -505,9 +506,9 @@ public class UserProfileDto {
     sb.append("    fullName: ").append(toIndentedString(fullName)).append("\n");
     sb.append("    dob: ").append(toIndentedString(dob)).append("\n");
     sb.append("    gender: ").append(toIndentedString(gender)).append("\n");
+    sb.append("    relationshipStatus: ").append(toIndentedString(relationshipStatus)).append("\n");
     sb.append("    occupation: ").append(toIndentedString(occupation)).append("\n");
     sb.append("    religion: ").append(toIndentedString(religion)).append("\n");
-    sb.append("    relationshipStatus: ").append(toIndentedString(relationshipStatus)).append("\n");
     sb.append("    height: ").append(toIndentedString(height)).append("\n");
     sb.append("    weight: ").append(toIndentedString(weight)).append("\n");
     sb.append("    about: ").append(toIndentedString(about)).append("\n");

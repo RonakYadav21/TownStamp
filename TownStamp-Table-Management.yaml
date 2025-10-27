@@ -1,0 +1,252 @@
+openapi: 3.0.1
+info:
+  title: TownStamp Table Management API
+  version: 1.0.0
+  description: CRUD API for managing tables, invites, activities, chat sessions, messages, and voice notes in TownStamp
+
+security:
+  - BearerAuth: []
+
+paths:
+  # ================= Table Invites =================
+  /table/{tableId}/invites:
+    get:
+      summary: Get invites for a table
+      operationId: getTableInvites
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - in: path
+          name: tableId
+          schema:
+            type: integer
+          required: true
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: List of invites
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+    post:
+      summary: Send an invite to a user
+      operationId: sendTableInvite
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - in: path
+          name: tableId
+          schema:
+            type: integer
+          required: true
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableInviteDTO'
+      responses:
+        '200':
+          description: Invite sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+  # ================= Table Activities =================
+  /table/{tableId}/activities:
+    get:
+      summary: Get all activities for a table
+      operationId: getTableActivities
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - in: path
+          name: tableId
+          schema:
+            type: integer
+          required: true
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: List of activities
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+  # ================= Chat Sessions =================
+  /table/{tableId}/sessions:
+    get:
+      summary: Get chat sessions for a table
+      operationId: getTableChatSessions
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - in: path
+          name: tableId
+          schema:
+            type: integer
+          required: true
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: List of chat sessions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+    post:
+      summary: Create a chat session
+      operationId: createTableChatSession
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - in: path
+          name: tableId
+          schema:
+            type: integer
+          required: true
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableChatSessionDTO'
+      responses:
+        '200':
+          description: Chat session created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+  # ================= Chat Messages =================
+  /sessions/{sessionId}/messages:
+    get:
+      summary: Get messages in a session
+      operationId: getSessionMessages
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - in: path
+          name: sessionId
+          schema:
+            type: integer
+          required: true
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: List of messages
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+    post:
+      summary: Send a message in a session
+      operationId: sendSessionMessage
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - in: path
+          name: sessionId
+          schema:
+            type: integer
+          required: true
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TableMessageDTO'
+      responses:
+        '200':
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    X-Tenant-ID:
+      in: header
+      name: X-Tenant-ID
+      required: true
+      schema:
+        type: string
+      description: Tenant ID for multi-tenancy
+
+  schemas:
+    TableInviteDTO:
+      type: object
+      properties:
+        invitedUserId:
+          type: integer
+          example: 12
+
+    TableChatSessionDTO:
+      type: object
+      properties:
+        joinerId:
+          type: integer
+          example: 15
+
+    TableMessageDTO:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [TEXT, VOICE]
+          example: TEXT
+        text:
+          type: string
+          example: "Hello there!"
+        voiceUrl:
+          type: string
+          example: "https://example.com/voice.mp3"
+        durationSec:
+          type: integer
+          example: 12
+
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          type: object
+          properties:
+            error:
+              type: string
+              example: SUCCESS
+            httpResponse:
+              type: string
+              example: OK
+            responseCode:
+              type: integer
+              example: 200
+        data:
+          oneOf:
+            - $ref: '#/components/schemas/TableInviteDTO'
+            - $ref: '#/components/schemas/TableChatSessionDTO'
+            - $ref: '#/components/schemas/TableMessageDTO'
+            - type: array
+              items:
+                oneOf:
+                  - $ref: '#/components/schemas/TableInviteDTO'
+                  - $ref: '#/components/schemas/TableChatSessionDTO'
+                  - $ref: '#/components/schemas/TableMessageDTO'
+            - type: object
+          nullable: true

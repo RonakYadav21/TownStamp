@@ -26,7 +26,7 @@ import java.util.Map;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-27T10:13:08.147326700+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-27T10:19:55.974623700+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Controller
 @RequestMapping("${openapi.townStamp.base-path:}")
 public class InterestsApiController implements InterestsApi {

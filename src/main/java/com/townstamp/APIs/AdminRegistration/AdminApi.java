@@ -32,7 +32,7 @@ import java.util.List;
 import java.util.Map;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-27T10:13:08.425981500+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-27T10:19:56.218915200+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Validated
 @Tag(name = "Admin", description = "the Admin API")
 public interface AdminApi {

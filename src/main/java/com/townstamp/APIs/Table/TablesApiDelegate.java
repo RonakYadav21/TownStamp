@@ -19,7 +19,7 @@ import jakarta.annotation.Generated;
  * A delegate to be called by the {@link TablesApiController}}.
  * Implement this interface with a {@link org.springframework.stereotype.Service} annotated class.
  */
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T17:11:12.577750300+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-27T10:13:05.388889700+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public interface TablesApiDelegate {
 
     default Optional<NativeWebRequest> getRequest() {

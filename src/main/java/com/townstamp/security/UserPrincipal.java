@@ -60,12 +60,7 @@ public class UserPrincipal implements UserDetails {
         return user;
     }
 
- // ✅ Check if the user is verified
-    public boolean isVerified() {
-        System.out.println("🔍 Checking user verification for: " + user.getMobileNumber());
-        System.out.println("🔍 Current verification status: " + user.getVerificationStatus());
-        return user.getVerificationStatus() == UserVerificationStatus.APPROVED;
-    }
+
 
 }
 

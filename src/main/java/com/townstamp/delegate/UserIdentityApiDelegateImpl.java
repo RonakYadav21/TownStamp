@@ -17,12 +17,12 @@ public class UserIdentityApiDelegateImpl implements UserIdentityApiDelegate {
     @Autowired
     private UserIdentityService userIdentityService;
 
-    private void validateFileSize(MultipartFile file, String fileName) {
-        long maxFileSize = 5 * 1024 * 1024; // 5 MB
-        if (file.getSize() > maxFileSize) {
-            throw new IllegalArgumentException(fileName + " exceeds maximum size of 5 MB");
-        }
-    }
+//    private void validateFileSize(MultipartFile file, String fileName) {
+//        long maxFileSize = 5 * 1024 * 1024; // 5 MB
+//        if (file.getSize() > maxFileSize) {
+//            throw new IllegalArgumentException(fileName + " exceeds maximum size of 5 MB");
+//        }
+//    }
 
     @Override
     public ResponseEntity<UserIdentityResponseWrapper> uploadUserIdentity(
@@ -32,9 +32,9 @@ public class UserIdentityApiDelegateImpl implements UserIdentityApiDelegate {
             MultipartFile faceImageFile,
             MultipartFile voiceRecordingFile
     ) {
-        validateFileSize(aadharFile, "Aadhar File");
-        validateFileSize(faceImageFile, "Face Image File");
-        validateFileSize(voiceRecordingFile, "Voice File");
+//        validateFileSize(aadharFile, "Aadhar File");
+//        validateFileSize(faceImageFile, "Face Image File");
+//        validateFileSize(voiceRecordingFile, "Voice File");
 
         UserIdentityResponseWrapper responseWrapper = new UserIdentityResponseWrapper();
         try {

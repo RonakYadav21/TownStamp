@@ -19,7 +19,7 @@ import jakarta.annotation.Generated;
  * A delegate to be called by the {@link UserPhotosApiController}}.
  * Implement this interface with a {@link org.springframework.stereotype.Service} annotated class.
  */
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T17:11:15.680831+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-27T10:13:07.931706100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public interface UserPhotosApiDelegate {
 
     default Optional<NativeWebRequest> getRequest() {

@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Map;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-25T17:11:14.610917+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-27T10:13:07.066036900+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Validated
 @Tag(name = "preferences", description = "the preferences API")
 public interface PreferencesApi {
@@ -85,7 +85,7 @@ public interface PreferencesApi {
      * @param xTenantID Tenant identifier for multi-tenancy (required)
      * @param userId User ID from signup table (foreign key) (required)
      * @param userPreferenceDTO  (required)
-     * @return Preferences saved successfully (status code 200)
+     * @return Preferences saved successfully (status code 201)
      *         or Bad request (status code 400)
      *         or User not found (status code 404)
      *         or Internal server error (status code 500)
@@ -95,7 +95,7 @@ public interface PreferencesApi {
         summary = "Create or update user preferences",
         description = "Create or update preferences for a tenant user. `userId` must exist in signup table. Tenant ID must be passed in header.",
         responses = {
-            @ApiResponse(responseCode = "200", description = "Preferences saved successfully", content = {
+            @ApiResponse(responseCode = "201", description = "Preferences saved successfully", content = {
                 @Content(mediaType = "application/json", schema = @Schema(implementation = UnifiedApiResponse.class))
             }),
             @ApiResponse(responseCode = "400", description = "Bad request", content = {

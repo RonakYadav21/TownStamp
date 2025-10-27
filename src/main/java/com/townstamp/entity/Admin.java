@@ -4,8 +4,10 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.*;
 import java.time.LocalDateTime;
-import com.townstamp.enums.Role;
-import com.townstamp.enums.Status;
+
+import com.townstamp.enums.AdminRole;
+import com.townstamp.enums.AdminStatus;
+
 @Entity
 @Table(name = "admin")
 @Getter
@@ -29,13 +31,12 @@ public class Admin {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Role role = Role.ADMIN;
+    private AdminRole role = AdminRole.ADMIN;
 
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Status status = Status.PENDING;
-
+    private AdminStatus status = AdminStatus.PENDING;
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
     

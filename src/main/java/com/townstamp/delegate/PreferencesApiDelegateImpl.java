@@ -28,41 +28,30 @@ public class PreferencesApiDelegateImpl implements PreferencesApiDelegate {
     @Override
     @Transactional(readOnly = true)
     public ResponseEntity<UnifiedApiResponse> getUserPreferences(String xTenantID, Integer userId) {
+
         if (xTenantID == null || xTenantID.isEmpty()) {
-            return ResponseEntity.badRequest()
-                    .body(new UnifiedApiResponse()
-                            .meta(new ErrorResponse()
-                                    .error("Missing tenant ID")
-                                    .httpResponse("BAD_REQUEST")
-                                    .responseCode(400))
-                            .data(null));
+            return buildErrorResponse("Missing tenant ID", HttpStatus.BAD_REQUEST);
         }
 
         Optional<Signup> userOpt = signupRepository.findById(userId.longValue());
         if (userOpt.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new UnifiedApiResponse()
-                            .meta(new ErrorResponse()
-                                    .error("User not found")
-                                    .httpResponse("NOT_FOUND")
-                                    .responseCode(404))
-                            .data(null));
+            return buildErrorResponse("User not found", HttpStatus.NOT_FOUND);
         }
 
         Optional<UserPreference> prefOpt = userPreferenceRepository.findByUserId(userId.longValue());
         if (prefOpt.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new UnifiedApiResponse()
-                            .meta(new ErrorResponse()
-                                    .error("Preferences not found")
-                                    .httpResponse("NOT_FOUND")
-                                    .responseCode(404))
-                            .data(null));
+            return buildErrorResponse("Preferences not found", HttpStatus.NOT_FOUND);
         }
 
-        return ResponseEntity.ok(new UnifiedApiResponse()
-                .meta(null)
-                .data(prefOpt.get()));
+        UserPreference preference = prefOpt.get();
+
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new UnifiedApiResponse()
+                        .meta(new ErrorResponse()
+                                .error(null)
+                                .httpResponse(HttpStatus.OK.name())
+                                .responseCode(HttpStatus.OK.value()))
+                        .data(preference));
     }
 
     @Override
@@ -71,29 +60,16 @@ public class PreferencesApiDelegateImpl implements PreferencesApiDelegate {
                                                                   Integer userId,
                                                                   UserPreferenceDTO userPreferenceDTO) {
         if (xTenantID == null || xTenantID.isEmpty()) {
-            return ResponseEntity.badRequest()
-                    .body(new UnifiedApiResponse()
-                            .meta(new ErrorResponse()
-                                    .error("Missing tenant ID")
-                                    .httpResponse("BAD_REQUEST")
-                                    .responseCode(400))
-                            .data(null));
+            return buildErrorResponse("Missing tenant ID", HttpStatus.BAD_REQUEST);
         }
 
         Optional<Signup> userOpt = signupRepository.findById(userId.longValue());
         if (userOpt.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new UnifiedApiResponse()
-                            .meta(new ErrorResponse()
-                                    .error("User not found")
-                                    .httpResponse("NOT_FOUND")
-                                    .responseCode(404))
-                            .data(null));
+            return buildErrorResponse("User not found", HttpStatus.NOT_FOUND);
         }
 
         Signup user = userOpt.get();
 
-        // Check if preference already exists
         UserPreference pref = userPreferenceRepository.findByUserId(user.getId())
                 .orElseGet(() -> {
                     UserPreference newPref = new UserPreference();
@@ -101,7 +77,6 @@ public class PreferencesApiDelegateImpl implements PreferencesApiDelegate {
                     return newPref;
                 });
 
-        // Map DTO -> Entity safely
         pref.setMinAge(userPreferenceDTO.getMinAge());
         pref.setMaxAge(userPreferenceDTO.getMaxAge());
         pref.setMinDistanceKm(userPreferenceDTO.getMinDistanceKm());
@@ -118,17 +93,30 @@ public class PreferencesApiDelegateImpl implements PreferencesApiDelegate {
         );
 
         try {
-            // Save to DB
             UserPreference savedPref = userPreferenceRepository.save(pref);
 
-            return ResponseEntity.ok(new UnifiedApiResponse()
-                    .meta(null)
-                    .data(savedPref));
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(new UnifiedApiResponse()
+                            .meta(new ErrorResponse()
+                                    .error(null)
+                                    .httpResponse(HttpStatus.CREATED.name())
+                                    .responseCode(HttpStatus.CREATED.value()))
+                            .data(savedPref));
 
         } catch (Exception e) {
-            // Log and rethrow to avoid UnexpectedRollbackException
             e.printStackTrace();
-            throw e;
+            return buildErrorResponse("Internal server error", HttpStatus.INTERNAL_SERVER_ERROR);
         }
+    }
+
+    // 🔹 Helper method for uniform error responses
+    private ResponseEntity<UnifiedApiResponse> buildErrorResponse(String message, HttpStatus status) {
+        return ResponseEntity.status(status)
+                .body(new UnifiedApiResponse()
+                        .meta(new ErrorResponse()
+                                .error(message)
+                                .httpResponse(status.name())
+                                .responseCode(status.value()))
+                        .data(null));
     }
 }

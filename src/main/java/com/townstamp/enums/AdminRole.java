@@ -1,6 +1,6 @@
 package com.townstamp.enums;
 
-public enum Role {
+public enum AdminRole  {
     SUPER_ADMIN,
     ADMIN,
     MODERATOR

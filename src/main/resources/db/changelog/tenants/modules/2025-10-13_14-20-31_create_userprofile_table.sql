@@ -43,3 +43,11 @@ ADD COLUMN IF NOT EXISTS height DOUBLE PRECISION;
 --changeset piyush:2025-10-13_14-20-31-v7
 ALTER TABLE user_profile
 ADD COLUMN IF NOT EXISTS weight DOUBLE PRECISION;
+
+--changeset piyush:2025-10-13_14-20-31-v8
+ALTER TABLE user_profile
+ADD COLUMN IF NOT EXISTS profile_photo VARCHAR(500) NULL;
+
+--changeset piyush:2025-10-13_14-20-31-v9
+ALTER TABLE user_profile
+ADD COLUMN IF NOT EXISTS background_photo VARCHAR(500) NULL;

@@ -39,6 +39,9 @@ public class UserProfileService {
 
     /** Create a new UserProfile */
     public UserProfileDto createUser(Long userId, UserProfileDto dto) {
+        if (userProfileRepository.findByUserId(userId).isPresent()) {
+            throw new IllegalStateException("User profile already exists for this userId.");
+        }
         Optional<Signup> signupOpt = getSignupById(userId);
         if (signupOpt.isEmpty()) {
             return null; // UserId not found

@@ -49,6 +49,12 @@ public class UserProfile {
     @Column(nullable = false)
     private String about;
 
+    @Column(name = "profile_photo" ,nullable = true)
+    private String profilePhoto;
+
+    @Column(name = "background_photo" ,nullable = true)
+    private String backgroundPhoto;
+
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 

@@ -2,11 +2,17 @@ package com.townstamp.service;
 
 import com.townstamp.entity.*;
 import com.townstamp.entityDTO.TableCreationDTO;
+import com.townstamp.entityDTO.TableEntityDTO;
 import com.townstamp.enums.ActionType;
+import com.townstamp.mapper.TableEntityMapper;
 import com.townstamp.repository.*;
 import java.math.BigDecimal;
 
+import com.townstamp.specification.TableSpecification;
 import com.townstamp.util.LoggedInUserUtil;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,6 +20,9 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class TableService {
@@ -24,10 +33,11 @@ public class TableService {
     private final LoggedInUserUtil loggedInUserUtil;
     private final UserSubscriptionRepository userSubscriptionRepository;
     private final UserSubscriptionUsageRepository userSubscriptionUsageRepository;
+    private final TableEntityMapper tableEntityMapper;
 
     public TableService(signupRepository signupRepository,
                         TableEntityRepository tableRepository,
-                        TableActivityRepository activityRepository,
+                        TableActivityRepository activityRepository,TableEntityMapper tableEntityMapper,
                         LoggedInUserUtil loggedInUserUtil,UserSubscriptionRepository userSubscriptionRepository, UserSubscriptionUsageRepository userSubscriptionUsageRepository) {
         this.signupRepository = signupRepository;
         this.tableRepository = tableRepository;
@@ -35,6 +45,7 @@ public class TableService {
         this.loggedInUserUtil = loggedInUserUtil;
         this.userSubscriptionRepository=userSubscriptionRepository;
         this.userSubscriptionUsageRepository=userSubscriptionUsageRepository;
+        this.tableEntityMapper=tableEntityMapper;
     }
 
 //    @Transactional
@@ -109,7 +120,7 @@ public class TableService {
 //        return table;
 //    }
 @Transactional
-public TableEntity createTable(TableCreationDTO request) {
+public TableEntityDTO createTable(TableCreationDTO request) {
     Long id = loggedInUserUtil.getCurrentUser().getId();; // Hardcoded temporarily; ideally pass from controller
     Signup user = signupRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("User not found"));
@@ -182,8 +193,112 @@ public TableEntity createTable(TableCreationDTO request) {
     usage.setUsedRightSwipes(usage.getUsedRightSwipes() == null ? 0 : usage.getUsedRightSwipes());
     userSubscriptionUsageRepository.save(usage);
 
-    return table;
+    return tableEntityMapper.toDto(table);
 }
 
+    // ✅ READ (GET ALL)
+//    @Transactional(readOnly = true)
+//    public List<TableEntityDTO> getAllTables() {
+//        return tableRepository.findByIsActiveTrueOrderByCreatedAtDesc()
+//                .stream()
+//                .map(tableEntityMapper::toDto)
+//                .collect(Collectors.toList());
+//    }
+    @Transactional(readOnly = true)
+    public Page<TableEntityDTO> filterTables(
+            String city,
+            String state,
+            String venueType,
+            String theme,
+            String genderPreference,
+            Boolean isPremium,
+            LocalDate fromDate,
+            LocalDate toDate,
+            String search,
+            Pageable pageable
+    ) {
+        Specification<TableEntity> spec = TableSpecification.getTables(
+                city, state, venueType, theme, genderPreference, isPremium, fromDate, toDate, search
+        );
+
+        Page<TableEntity> tablePage = tableRepository.findAll(spec, pageable);
+
+        return tablePage.map(tableEntityMapper::toDto);
+    }
+
+    // ✅ READ (GET BY ID)
+    @Transactional(readOnly = true)
+    public TableEntityDTO getTableById(Integer id) {
+        return tableRepository.findById(Long.valueOf(id))
+                .filter(TableEntity::getIsActive)
+                .map(tableEntityMapper::toDto)
+                .orElse(null);
+    }
+
+    // ✅ UPDATE
+    @Transactional
+    public TableEntityDTO updateTable(Integer id, TableCreationDTO dto) {
+        Optional<TableEntity> optionalTable = tableRepository.findById(Long.valueOf(id));
+        if (optionalTable.isEmpty()) return null;
+
+        TableEntity table = optionalTable.get();
+
+        table.setDescription(dto.getDescription());
+        table.setMaxMembers(dto.getMaxMembers());
+        table.setTheme(dto.getTheme());
+        table.setAboutEvent(dto.getAboutEvent());
+        table.setVenueName(dto.getVenueName());
+        table.setVenueType(dto.getVenueType());
+        table.setVenueAddress(dto.getVenueAddress());
+        table.setCity(dto.getCity());
+        table.setState(dto.getState());
+        assert dto.getLatitude() != null;
+        table.setLatitude(new BigDecimal(dto.getLatitude()));
+        assert dto.getLongitude() != null;
+        table.setLongitude(new BigDecimal(dto.getLongitude()));
+        table.setEventDate(dto.getEventDate());
+        assert dto.getEventTime() != null;
+        table.setEventTime(LocalTime.parse(dto.getEventTime(), DateTimeFormatter.ofPattern("HH:mm:ss")));
+        table.setGenderPreference(dto.getGenderPreference());
+        table.setSplitExpense(Boolean.TRUE.equals(dto.getSplitExpense()));
+        table.setTableImageUrl(dto.getTableImageUrl());
+        table.setIsPremium(Boolean.TRUE.equals(dto.getIsPremium()));
+        table.setUpdatedAt(LocalDateTime.now());
+
+        tableRepository.save(table);
+
+        // Log update activity
+        TableActivity activity = new TableActivity();
+        activity.setTable(table);
+        activity.setUser(table.getCreatedBy());
+        activity.setActionType(ActionType.UPDATED_TABLE);
+        activity.setMessage("Table updated by " + table.getCreatedBy().getMobileNumber());
+        activity.setTimestamp(LocalDateTime.now());
+        activityRepository.save(activity);
+
+        return tableEntityMapper.toDto(table);
+    }
+
+    // ✅ DELETE
+    @Transactional
+    public boolean deleteTable(Integer id) {
+        Optional<TableEntity> optionalTable = tableRepository.findById(Long.valueOf(id));
+        if (optionalTable.isEmpty()) return false;
+
+        TableEntity table = optionalTable.get();
+        table.setIsActive(false);
+        table.setUpdatedAt(LocalDateTime.now());
+        tableRepository.save(table);
+
+        TableActivity activity = new TableActivity();
+        activity.setTable(table);
+        activity.setUser(table.getCreatedBy());
+        activity.setActionType(ActionType.DELETED_TABLE);
+        activity.setMessage("Table deleted by " + table.getCreatedBy().getMobileNumber());
+        activity.setTimestamp(LocalDateTime.now());
+        activityRepository.save(activity);
+
+        return true;
+    }
 }
 

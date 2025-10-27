@@ -52,7 +52,7 @@ public class JwtUtil {
                 .setClaims(claims)
                 .setSubject(subject)
                 .setIssuedAt(new Date(now))
-                .setExpiration(new Date(now + 1000 * 60 * 60 * 10)) // 10 hours validity
+                .setExpiration(new Date(now + 10000 * 60 * 60 * 10)) // 10 hours validity
                 .signWith(key, SignatureAlgorithm.HS256)
                 .compact();
     }

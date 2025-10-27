@@ -7,8 +7,6 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import java.time.LocalDate;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.lang.Nullable;
-import com.fasterxml.jackson.annotation.JsonTypeName;
-import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
 import jakarta.validation.Valid;
@@ -23,8 +21,8 @@ import jakarta.annotation.Generated;
  * TableCreationDTO
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-22T11:55:44.740645400+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
-public class TableCreationDTO implements UnifiedApiResponseData {
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-27T21:21:21.984709800+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+public class TableCreationDTO {
 
   private @Nullable String description;
 

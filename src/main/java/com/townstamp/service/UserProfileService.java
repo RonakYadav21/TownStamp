@@ -1,5 +1,7 @@
 package com.townstamp.service;
 
+import com.cloudinary.Cloudinary;
+import com.cloudinary.utils.ObjectUtils;
 import com.townstamp.entity.UserProfile;
 import com.townstamp.entity.Signup;
 import com.townstamp.entityDTO.UserProfileDto;
@@ -10,10 +12,15 @@ import com.townstamp.repository.UserProfileRepository;
 import com.townstamp.repository.signupRepository;
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -23,7 +30,8 @@ public class UserProfileService {
     private final UserProfileRepository userProfileRepository;
     private final signupRepository signupRepository;
     private final ModelMapper modelMapper;
-
+    @Autowired
+    private Cloudinary cloudinary;
     public UserProfileService(UserProfileRepository userProfileRepository,
                               signupRepository signupRepository,
                               ModelMapper modelMapper) {
@@ -105,5 +113,39 @@ public class UserProfileService {
         return userProfileRepository.findAll().stream()
                 .map(user -> modelMapper.map(user, UserProfileDto.class))
                 .collect(Collectors.toList());
+    }
+
+    public Map<String, String> uploadAndSaveUserPhotos(Integer userId,
+                                                       MultipartFile profilePhoto,
+                                                       MultipartFile backgroundPhoto) throws IOException {
+        Signup user = signupRepository.findById(Long.valueOf(userId))
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        UserProfile profile = userProfileRepository.findByUserId(Long.valueOf(userId))
+                .orElseThrow(() -> new RuntimeException("User profile not found"));;
+
+        Map<String, String> uploadedUrls = new HashMap<>();
+
+        if (profilePhoto != null && !profilePhoto.isEmpty()) {
+            Map<?, ?> result = cloudinary.uploader().upload(profilePhoto.getBytes(), ObjectUtils.asMap(
+                    "folder", "user_profiles/" + userId
+            ));
+            String url = result.get("secure_url").toString();
+            profile.setProfilePhoto(url);
+            uploadedUrls.put("profilePhoto", url);
+        }
+
+        if (backgroundPhoto != null && !backgroundPhoto.isEmpty()) {
+            Map<?, ?> result = cloudinary.uploader().upload(backgroundPhoto.getBytes(), ObjectUtils.asMap(
+                    "folder", "user_profiles/" + userId
+            ));
+            String url = result.get("secure_url").toString();
+            profile.setBackgroundPhoto(url);
+            uploadedUrls.put("backgroundPhoto", url);
+        }
+
+        profile.setUpdatedAt(LocalDateTime.now());
+        userProfileRepository.save(profile);
+        return uploadedUrls;
     }
 }

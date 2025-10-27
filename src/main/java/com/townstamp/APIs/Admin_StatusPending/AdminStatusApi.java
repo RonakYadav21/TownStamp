@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.Map;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-26T21:48:34.569924600+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-27T23:35:16.474235300+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Validated
 @Tag(name = "Admin", description = "the Admin API")
 public interface AdminStatusApi {
@@ -41,7 +41,7 @@ public interface AdminStatusApi {
     }
 
     /**
-     * PUT /AdminStatus/{adminId}/status : Update admin status
+     * PATCH /AdminStatus/{adminId}/status : Update admin status
      * Super Admin updates the status of a PENDING admin to either ACCEPTED or REJECTED.
      *
      * @param adminId Unique ID of the admin to update (required)
@@ -52,7 +52,7 @@ public interface AdminStatusApi {
      *         or Internal server error (status code 500)
      */
     @Operation(
-        operationId = "adminStatusAdminIdStatusPut",
+        operationId = "adminStatusAdminIdStatusPatch",
         summary = "Update admin status",
         description = "Super Admin updates the status of a PENDING admin to either ACCEPTED or REJECTED.",
         tags = { "Admin" },
@@ -72,17 +72,17 @@ public interface AdminStatusApi {
         }
     )
     @RequestMapping(
-        method = RequestMethod.PUT,
+        method = RequestMethod.PATCH,
         value = "/AdminStatus/{adminId}/status",
         produces = { "application/json" },
         consumes = { "application/json" }
     )
     
-    default ResponseEntity<UnifiedApiResponse> adminStatusAdminIdStatusPut(
+    default ResponseEntity<UnifiedApiResponse> adminStatusAdminIdStatusPatch(
         @Parameter(name = "adminId", description = "Unique ID of the admin to update", required = true, in = ParameterIn.PATH) @PathVariable("adminId") Long adminId,
         @Parameter(name = "AdminStatusUpdateRequest", description = "", required = true) @Valid @RequestBody AdminStatusUpdateRequest adminStatusUpdateRequest
     ) {
-        return getDelegate().adminStatusAdminIdStatusPut(adminId, adminStatusUpdateRequest);
+        return getDelegate().adminStatusAdminIdStatusPatch(adminId, adminStatusUpdateRequest);
     }
 
 

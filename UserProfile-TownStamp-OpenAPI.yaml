@@ -125,7 +125,46 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-
+  /userprofile/{userId}/photos:
+    post:
+      summary: Upload profile/background photos for a user
+      tags: [ User Photos ]
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                profilePhoto:
+                  type: string
+                  format: binary
+                backgroundPhoto:
+                  type: string
+                  format: binary
+            encoding:
+              profilePhoto:
+                contentType: image/jpeg, image/png
+              backgroundPhoto:
+                contentType: image/jpeg, image/png
+      responses:
+        '200':
+          description: Uploaded and saved photo URLs
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '400':
+          description: Bad request
+        '404':
+          description: User not found
   /dropdowns/religions:
     get:
       summary: Get all religions

@@ -40,7 +40,7 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
 
   /AdminStatus/{adminId}/status:
-    put:
+    patch:
       summary: Update admin status
       description: Super Admin updates the status of a PENDING admin to either ACCEPTED or REJECTED.
       tags:

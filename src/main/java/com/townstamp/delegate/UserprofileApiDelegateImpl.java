@@ -9,6 +9,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.util.Map;
 
 @Service
 public class UserprofileApiDelegateImpl implements UserprofileApiDelegate {
@@ -75,6 +78,39 @@ public class UserprofileApiDelegateImpl implements UserprofileApiDelegate {
         return buildResponse(updated, HttpStatus.OK, "User profile updated successfully");
     }
 
+    @Override
+    public ResponseEntity<UnifiedApiResponse> userprofileUserIdPhotosPost(String xTenantID, Integer userId, MultipartFile profilePhoto, MultipartFile backgroundPhoto) {
+        UnifiedApiResponse resp = new UnifiedApiResponse();
+        ErrorResponse meta = new ErrorResponse();
+
+        try {
+            // (Optional) authorization: ensure logged in user equals userId or has rights
+            // Long currentId = loggedInUserUtil.getCurrentUserId();
+            // if (!currentId.equals(userId)) throw new AccessDeniedException(...);
+
+            Map<String, String> saved = userProfileService.uploadAndSaveUserPhotos(userId, profilePhoto, backgroundPhoto);
+
+            meta.setError(null);
+            meta.setResponseCode(200);
+            meta.setHttpResponse("OK");
+            resp.setMeta(meta);
+            resp.setData(saved);
+
+            return ResponseEntity.ok(resp);
+        } catch (RuntimeException e) {
+            meta.setError(e.getMessage());
+            meta.setResponseCode(404);
+            meta.setHttpResponse("NOT_FOUND");
+            resp.setMeta(meta);
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(resp);
+        } catch (Exception e) {
+            meta.setError("Failed to upload: " + e.getMessage());
+            meta.setResponseCode(500);
+            meta.setHttpResponse("INTERNAL_SERVER_ERROR");
+            resp.setMeta(meta);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(resp);
+        }
+    }
 //    @Override
 //    public ResponseEntity<UnifiedApiResponse> userprofileUserIdDelete(String xTenantID,
 //                                                                      Long userId) {

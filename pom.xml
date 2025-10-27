@@ -301,6 +301,7 @@
                             </importMappings>
                         </configuration>
                     </execution>
+
                     <execution>
                         <id>generate-Table-api</id>
                         <goals>

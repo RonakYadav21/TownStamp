@@ -21,7 +21,7 @@ import jakarta.annotation.Generated;
  * A delegate to be called by the {@link AdminStatusApiController}}.
  * Implement this interface with a {@link org.springframework.stereotype.Service} annotated class.
  */
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-26T21:48:34.569924600+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-27T23:35:16.474235300+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public interface AdminStatusApiDelegate {
 
     default Optional<NativeWebRequest> getRequest() {
@@ -29,7 +29,7 @@ public interface AdminStatusApiDelegate {
     }
 
     /**
-     * PUT /AdminStatus/{adminId}/status : Update admin status
+     * PATCH /AdminStatus/{adminId}/status : Update admin status
      * Super Admin updates the status of a PENDING admin to either ACCEPTED or REJECTED.
      *
      * @param adminId Unique ID of the admin to update (required)
@@ -38,9 +38,9 @@ public interface AdminStatusApiDelegate {
      *         or Invalid input (e.g., invalid status) (status code 400)
      *         or Admin not found (status code 404)
      *         or Internal server error (status code 500)
-     * @see AdminStatusApi#adminStatusAdminIdStatusPut
+     * @see AdminStatusApi#adminStatusAdminIdStatusPatch
      */
-    default ResponseEntity<UnifiedApiResponse> adminStatusAdminIdStatusPut(Long adminId,
+    default ResponseEntity<UnifiedApiResponse> adminStatusAdminIdStatusPatch(Long adminId,
         AdminStatusUpdateRequest adminStatusUpdateRequest) {
         getRequest().ifPresent(request -> {
             for (MediaType mediaType: MediaType.parseMediaTypes(request.getHeader("Accept"))) {

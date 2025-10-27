@@ -5,6 +5,7 @@ import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.net.URI;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Arrays;
@@ -26,7 +27,7 @@ import jakarta.annotation.Generated;
  * UserProfileDto
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-26T22:03:28.980940300+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-28T00:28:35.569743200+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class UserProfileDto {
 
   private @Nullable Long userId;
@@ -196,6 +197,10 @@ public class UserProfileDto {
   private @Nullable Double weight;
 
   private String about;
+
+  private @Nullable URI profilePhoto;
+
+  private @Nullable URI backgroundPhoto;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   private JsonNullable<LocalDateTime> createdAt = JsonNullable.<LocalDateTime>undefined();
@@ -419,6 +424,46 @@ public class UserProfileDto {
     this.about = about;
   }
 
+  public UserProfileDto profilePhoto(URI profilePhoto) {
+    this.profilePhoto = profilePhoto;
+    return this;
+  }
+
+  /**
+   * Get profilePhoto
+   * @return profilePhoto
+   */
+  @Valid 
+  @Schema(name = "profilePhoto", example = "https://res.cloudinary.com/demo/image/upload/v172345/photo1.jpg", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("profilePhoto")
+  public URI getProfilePhoto() {
+    return profilePhoto;
+  }
+
+  public void setProfilePhoto(URI profilePhoto) {
+    this.profilePhoto = profilePhoto;
+  }
+
+  public UserProfileDto backgroundPhoto(URI backgroundPhoto) {
+    this.backgroundPhoto = backgroundPhoto;
+    return this;
+  }
+
+  /**
+   * Get backgroundPhoto
+   * @return backgroundPhoto
+   */
+  @Valid 
+  @Schema(name = "backgroundPhoto", example = "https://res.cloudinary.com/demo/image/upload/v172345/bg1.jpg", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("backgroundPhoto")
+  public URI getBackgroundPhoto() {
+    return backgroundPhoto;
+  }
+
+  public void setBackgroundPhoto(URI backgroundPhoto) {
+    this.backgroundPhoto = backgroundPhoto;
+  }
+
   public UserProfileDto createdAt(LocalDateTime createdAt) {
     this.createdAt = JsonNullable.of(createdAt);
     return this;
@@ -478,6 +523,8 @@ public class UserProfileDto {
         Objects.equals(this.height, userProfileDto.height) &&
         Objects.equals(this.weight, userProfileDto.weight) &&
         Objects.equals(this.about, userProfileDto.about) &&
+        Objects.equals(this.profilePhoto, userProfileDto.profilePhoto) &&
+        Objects.equals(this.backgroundPhoto, userProfileDto.backgroundPhoto) &&
         equalsNullable(this.createdAt, userProfileDto.createdAt) &&
         equalsNullable(this.updatedAt, userProfileDto.updatedAt);
   }
@@ -488,7 +535,7 @@ public class UserProfileDto {
 
   @Override
   public int hashCode() {
-    return Objects.hash(userId, fullName, dob, gender, relationshipStatus, occupation, religion, height, weight, about, hashCodeNullable(createdAt), hashCodeNullable(updatedAt));
+    return Objects.hash(userId, fullName, dob, gender, relationshipStatus, occupation, religion, height, weight, about, profilePhoto, backgroundPhoto, hashCodeNullable(createdAt), hashCodeNullable(updatedAt));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -512,6 +559,8 @@ public class UserProfileDto {
     sb.append("    height: ").append(toIndentedString(height)).append("\n");
     sb.append("    weight: ").append(toIndentedString(weight)).append("\n");
     sb.append("    about: ").append(toIndentedString(about)).append("\n");
+    sb.append("    profilePhoto: ").append(toIndentedString(profilePhoto)).append("\n");
+    sb.append("    backgroundPhoto: ").append(toIndentedString(backgroundPhoto)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("}");

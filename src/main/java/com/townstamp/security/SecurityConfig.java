@@ -20,11 +20,9 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final TenantFilter jwtAuthFilter;
-//    private final VerifiedUserFilter verifiedUserFilter;
 
     public SecurityConfig(TenantFilter jwtAuthFilter) {
         this.jwtAuthFilter = jwtAuthFilter;
-//        this.verifiedUserFilter = verifiedUserFilter;
     }
 
     @Bean

@@ -37,15 +37,6 @@ public class LoggedInUserUtil {
     public boolean hasRole(String role) {
         return getCurrentUserRoles().contains("ROLE_" + role);
     }
-    public boolean isVerified() {
-        Signup user = getCurrentUser();
-        return user.getVerificationStatus() == UserVerificationStatus.APPROVED;
-    }
-
-    public void checkVerified() {
-        if (!isVerified()) {
-            throw new IllegalStateException("User is not verified");
-        }
-    }
+  
 }
 

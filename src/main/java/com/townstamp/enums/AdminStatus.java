@@ -1,6 +1,6 @@
 package com.townstamp.enums;
 
-public enum Status {
+public enum AdminStatus {
     PENDING,
     ACCEPTED,
     REJECTED

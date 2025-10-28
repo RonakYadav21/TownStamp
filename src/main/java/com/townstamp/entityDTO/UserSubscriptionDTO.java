@@ -4,11 +4,7 @@ import java.net.URI;
 import java.util.Objects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import java.time.LocalDateTime;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.lang.Nullable;
-import com.fasterxml.jackson.annotation.JsonTypeName;
-import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
 import jakarta.validation.Valid;
@@ -20,67 +16,16 @@ import java.util.*;
 import jakarta.annotation.Generated;
 
 /**
- * UserSubscriptionDTO
+ * DTO for creating or updating user subscription
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-21T18:15:51.478681300+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
-public class UserSubscriptionDTO implements UnifiedApiResponseData {
-
-  private @Nullable Long id;
-
-  private @Nullable Long userId;
+@Schema(name = "UserSubscriptionDTO", description = "DTO for creating or updating user subscription")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-28T16:10:39.400731+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+public class UserSubscriptionDTO {
 
   private @Nullable Long planId;
 
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  private @Nullable LocalDateTime startDate;
-
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-  private @Nullable LocalDateTime endDate;
-
-  private @Nullable Boolean isActive;
-
   private @Nullable Boolean autoRenew;
-
-  public UserSubscriptionDTO id(Long id) {
-    this.id = id;
-    return this;
-  }
-
-  /**
-   * Get id
-   * @return id
-   */
-  
-  @Schema(name = "id", example = "1", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("id")
-  public Long getId() {
-    return id;
-  }
-
-  public void setId(Long id) {
-    this.id = id;
-  }
-
-  public UserSubscriptionDTO userId(Long userId) {
-    this.userId = userId;
-    return this;
-  }
-
-  /**
-   * Get userId
-   * @return userId
-   */
-  
-  @Schema(name = "userId", example = "10", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("userId")
-  public Long getUserId() {
-    return userId;
-  }
-
-  public void setUserId(Long userId) {
-    this.userId = userId;
-  }
 
   public UserSubscriptionDTO planId(Long planId) {
     this.planId = planId;
@@ -100,66 +45,6 @@ public class UserSubscriptionDTO implements UnifiedApiResponseData {
 
   public void setPlanId(Long planId) {
     this.planId = planId;
-  }
-
-  public UserSubscriptionDTO startDate(LocalDateTime startDate) {
-    this.startDate = startDate;
-    return this;
-  }
-
-  /**
-   * Get startDate
-   * @return startDate
-   */
-  @Valid 
-  @Schema(name = "startDate", example = "2025-10-20T00:00Z", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("startDate")
-  public LocalDateTime getStartDate() {
-    return startDate;
-  }
-
-  public void setStartDate(LocalDateTime startDate) {
-    this.startDate = startDate;
-  }
-
-  public UserSubscriptionDTO endDate(LocalDateTime endDate) {
-    this.endDate = endDate;
-    return this;
-  }
-
-  /**
-   * Get endDate
-   * @return endDate
-   */
-  @Valid 
-  @Schema(name = "endDate", example = "2025-11-20T00:00Z", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("endDate")
-  public LocalDateTime getEndDate() {
-    return endDate;
-  }
-
-  public void setEndDate(LocalDateTime endDate) {
-    this.endDate = endDate;
-  }
-
-  public UserSubscriptionDTO isActive(Boolean isActive) {
-    this.isActive = isActive;
-    return this;
-  }
-
-  /**
-   * Get isActive
-   * @return isActive
-   */
-  
-  @Schema(name = "isActive", example = "true", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
-  @JsonProperty("isActive")
-  public Boolean getIsActive() {
-    return isActive;
-  }
-
-  public void setIsActive(Boolean isActive) {
-    this.isActive = isActive;
   }
 
   public UserSubscriptionDTO autoRenew(Boolean autoRenew) {
@@ -191,30 +76,20 @@ public class UserSubscriptionDTO implements UnifiedApiResponseData {
       return false;
     }
     UserSubscriptionDTO userSubscriptionDTO = (UserSubscriptionDTO) o;
-    return Objects.equals(this.id, userSubscriptionDTO.id) &&
-        Objects.equals(this.userId, userSubscriptionDTO.userId) &&
-        Objects.equals(this.planId, userSubscriptionDTO.planId) &&
-        Objects.equals(this.startDate, userSubscriptionDTO.startDate) &&
-        Objects.equals(this.endDate, userSubscriptionDTO.endDate) &&
-        Objects.equals(this.isActive, userSubscriptionDTO.isActive) &&
+    return Objects.equals(this.planId, userSubscriptionDTO.planId) &&
         Objects.equals(this.autoRenew, userSubscriptionDTO.autoRenew);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, userId, planId, startDate, endDate, isActive, autoRenew);
+    return Objects.hash(planId, autoRenew);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class UserSubscriptionDTO {\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    planId: ").append(toIndentedString(planId)).append("\n");
-    sb.append("    startDate: ").append(toIndentedString(startDate)).append("\n");
-    sb.append("    endDate: ").append(toIndentedString(endDate)).append("\n");
-    sb.append("    isActive: ").append(toIndentedString(isActive)).append("\n");
     sb.append("    autoRenew: ").append(toIndentedString(autoRenew)).append("\n");
     sb.append("}");
     return sb.toString();

@@ -5,6 +5,7 @@ import com.townstamp.entity.UserSubscription;
 import com.townstamp.entityDTO.ErrorResponse;
 import com.townstamp.entityDTO.UnifiedApiResponse;
 import com.townstamp.entityDTO.UserSubscriptionDTO;
+import com.townstamp.entityDTO.UserSubscriptionResponseDTO;
 import com.townstamp.mapper.UserSubscriptionMapper;
 import com.townstamp.service.UserSubscriptionService;
 import org.springframework.http.HttpStatus;
@@ -27,17 +28,19 @@ public class UserSubscriptionApiDelegateImpl implements UserSubscriptionApiDeleg
 
     @Override
     public ResponseEntity<UnifiedApiResponse> createUserSubscription(String xTenantID, UserSubscriptionDTO dto) {
-        UserSubscription created = userSubscriptionService.createUserSubscription(dto.getUserId(), dto.getPlanId(), dto.getAutoRenew());
+        UserSubscription created = userSubscriptionService.createUserSubscription(dto.getPlanId(), dto.getAutoRenew());
+        UserSubscriptionResponseDTO responseDTO = mapper.toResponseDto(created);
+
         UnifiedApiResponse response = new UnifiedApiResponse();
         ErrorResponse meta = new ErrorResponse()
                 .error(null)
                 .responseCode(HttpStatus.CREATED.value());
 
         response.setMeta(meta);
-        response.setData(mapper.toDto(created));
+        response.setData(responseDTO);
 
         return new ResponseEntity<>(response, HttpStatus.CREATED);
-   }
+    }
 
     @Override
     public ResponseEntity<UnifiedApiResponse> deleteUserSubscription(String xTenantID, Integer id) {
@@ -57,7 +60,7 @@ public class UserSubscriptionApiDelegateImpl implements UserSubscriptionApiDeleg
     @Override
     public ResponseEntity<UnifiedApiResponse> getAllUserSubscriptions(String xTenantID) {
         List<UserSubscription> subscriptions = userSubscriptionService.getAllUserSubscriptions();
-        List<UserSubscriptionDTO> dtoList = mapper.toDto(subscriptions);
+        List<UserSubscriptionResponseDTO> dtoList = mapper.toResponseDto(subscriptions);
 
         UnifiedApiResponse response = new UnifiedApiResponse();
         ErrorResponse meta = new ErrorResponse()
@@ -66,6 +69,7 @@ public class UserSubscriptionApiDelegateImpl implements UserSubscriptionApiDeleg
 
         response.setMeta(meta);
         response.setData(dtoList);
+
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
@@ -75,8 +79,9 @@ public class UserSubscriptionApiDelegateImpl implements UserSubscriptionApiDeleg
 
         UnifiedApiResponse response = new UnifiedApiResponse();
         ErrorResponse meta = new ErrorResponse();
+
         if (optional.isPresent()) {
-            UserSubscriptionDTO dto = mapper.toDto(optional.get());
+            UserSubscriptionResponseDTO dto = mapper.toResponseDto(optional.get());
             meta.error(null).responseCode(HttpStatus.OK.value());
             response.setMeta(meta);
             response.setData(dto);
@@ -90,9 +95,10 @@ public class UserSubscriptionApiDelegateImpl implements UserSubscriptionApiDeleg
     }
 
     @Override
-    public ResponseEntity<UnifiedApiResponse> updateUserSubscription(String xTenantID, Integer id, UserSubscriptionDTO userSubscriptionDTO) {
-        UserSubscription updatedEntity = mapper.toEntity(userSubscriptionDTO);
-        UserSubscription updated = userSubscriptionService.updateUserSubscription(id.longValue(), updatedEntity);
+    public ResponseEntity<UnifiedApiResponse> updateUserSubscription(String xTenantID, Integer id, UserSubscriptionDTO dto) {
+        UserSubscription entityToUpdate = mapper.toEntity(dto);
+        UserSubscription updated = userSubscriptionService.updateUserSubscription(id.longValue(), entityToUpdate);
+        UserSubscriptionResponseDTO responseDTO = mapper.toResponseDto(updated);
 
         UnifiedApiResponse response = new UnifiedApiResponse();
         ErrorResponse meta = new ErrorResponse()
@@ -100,9 +106,8 @@ public class UserSubscriptionApiDelegateImpl implements UserSubscriptionApiDeleg
                 .responseCode(HttpStatus.OK.value());
 
         response.setMeta(meta);
-        response.setData(mapper.toDto(updated));
+        response.setData(responseDTO);
 
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 }
-

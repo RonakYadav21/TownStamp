@@ -6,6 +6,7 @@ import com.townstamp.entityDTO.UnifiedApiResponse;
 import com.townstamp.service.CityService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.request.NativeWebRequest;
 
@@ -29,6 +30,7 @@ public class CityApiDelegateImpl implements CityApiDelegate {
     }
 
     @Override
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> createCitySchema(CreateCitySchemaRequest createCitySchemaRequest) {
         cityService.createSchemaForCity(createCitySchemaRequest.getCityName());
 //        return ResponseEntity.ok("Schema created successfully for city: " + createCitySchemaRequest.getCityName());
@@ -36,6 +38,7 @@ public class CityApiDelegateImpl implements CityApiDelegate {
     }
 
     @Override
+    
     public ResponseEntity<UnifiedApiResponse> listSchemas() {
         List<Map<String, Object>> schemas = cityService.listAllSchemas();
 

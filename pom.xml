@@ -613,6 +613,37 @@
                             </importMappings>
                         </configuration>
                     </execution>
+
+                    <execution>
+                        <id>generate-TrustedPeople-api</id>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <configOptions>
+                                <dateLibrary>java8</dateLibrary>
+                                <delegatePattern>true</delegatePattern>
+                                <useSpringBoot3>true</useSpringBoot3>
+                                <useJakartaEe>true</useJakartaEe>
+                            </configOptions>
+                            <inputSpec>${project.basedir}/TrustedPeople-TownStamp-OpenAPI.yaml</inputSpec>
+                            <generatorName>spring</generatorName>
+                            <output>${project.basedir}</output>
+                            <skipOverwrite>true</skipOverwrite>
+                            <ignoreFileOverride>${project.basedir}/.aim-generator-ignore</ignoreFileOverride>
+                            <modelPackage>com.townstamp.entityDTO</modelPackage>
+                            <apiPackage>com.townstamp.APIs.TrustedPeople</apiPackage>
+
+                            <typeMappings>
+                                <typeMapping>DateTime=LocalDateTime</typeMapping>
+                                <typeMapping>Date=Date</typeMapping>
+                            </typeMappings>
+                            <importMappings>
+                                <importMapping>LocalDateTime=java.time.LocalDateTime</importMapping>
+                                <importMapping>Date=java.util.Date</importMapping>
+                            </importMappings>
+                        </configuration>
+                    </execution>
                     
                      <execution>
                         <id>Admin-registration-api</id>
@@ -836,7 +867,12 @@
                                 <include>**/*</include>
                             </includes>
                         </fileset>
-
+                        <fileset>
+                            <directory>${project.basedir}/src/main/java/com/townstamp/APIs/TrustedPeople</directory>
+                            <includes>
+                                <include>**/*</include>
+                            </includes>
+                        </fileset>
 
                     </filesets>
                 </configuration>

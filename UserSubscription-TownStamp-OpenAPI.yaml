@@ -123,10 +123,7 @@ components:
         meta:
           $ref: '#/components/schemas/ErrorResponse'
         data:
-          type: object
-          example:
-            sampleField: "sample data value"
-            description: "This is an example of the data section."
+          $ref: '#/components/schemas/UserSubscriptionResponseDTO'
 
     ErrorResponse:
       type: object
@@ -141,8 +138,9 @@ components:
           type: object
           example: "exampleCode"
 
-    UserSubscriptionDTO:
+    UserSubscriptionResponseDTO:
       type: object
+      description: DTO for returning subscription data in response
       properties:
         id:
           type: integer
@@ -171,3 +169,21 @@ components:
           type: boolean
           example: false
 
+    UserSubscriptionDTO:
+      type: object
+      description: DTO for creating or updating user subscription
+      properties:
+        planId:
+          type: integer
+          format: int64
+          example: 2
+#        startDate:
+#          type: string
+#          format: date-time
+#          example: "2025-10-20T00:00:00Z"
+#        isActive:
+#          type: boolean
+#          example: true
+        autoRenew:
+          type: boolean
+          example: false

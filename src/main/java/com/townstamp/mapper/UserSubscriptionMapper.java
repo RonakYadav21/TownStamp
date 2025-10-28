@@ -3,6 +3,7 @@ package com.townstamp.mapper;
 
 import com.townstamp.entity.UserSubscription;
 import com.townstamp.entityDTO.UserSubscriptionDTO;
+import com.townstamp.entityDTO.UserSubscriptionResponseDTO;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -13,14 +14,13 @@ public interface UserSubscriptionMapper {
 
     @Mapping(source = "user.id", target = "userId")
     @Mapping(source = "plan.id", target = "planId")
-    UserSubscriptionDTO toDto(UserSubscription userSubscription);
+    UserSubscriptionResponseDTO toResponseDto(UserSubscription userSubscription);
 
-    @Mapping(source = "userId", target = "user.id")
+    // Request DTO -> Entity
     @Mapping(source = "planId", target = "plan.id")
     UserSubscription toEntity(UserSubscriptionDTO userSubscriptionDTO);
 
-    List<UserSubscriptionDTO> toDto(List<UserSubscription> userSubscriptions);
-
-    List<UserSubscription> toEntity(List<UserSubscriptionDTO> userSubscriptionDTOs);
+    List<UserSubscriptionResponseDTO> toResponseDto(List<UserSubscription> userSubscriptions);
+    List<UserSubscription> toEntityList(List<UserSubscriptionDTO> userSubscriptionDTOs);
 }
 

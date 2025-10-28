@@ -3,10 +3,10 @@ package com.townstamp.service;
 import com.townstamp.entity.UserSubscription;
 import com.townstamp.entity.Signup;
 import com.townstamp.entity.SubscriptionPlan;
-import com.townstamp.repository.UserRepository;
 import com.townstamp.repository.SubscriptionPlanRepository;
 import com.townstamp.repository.UserSubscriptionRepository;
 import com.townstamp.repository.signupRepository;
+import com.townstamp.util.LoggedInUserUtil;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -19,13 +19,16 @@ public class UserSubscriptionService {
     private final UserSubscriptionRepository userSubscriptionRepository;
     private final signupRepository signupRepository;
     private final SubscriptionPlanRepository subscriptionPlanRepository;
+    private final LoggedInUserUtil loggedInUserUtil;
 
     public UserSubscriptionService(UserSubscriptionRepository userSubscriptionRepository,
                                    signupRepository signupRepository,
-                                   SubscriptionPlanRepository subscriptionPlanRepository) {
+                                   SubscriptionPlanRepository subscriptionPlanRepository,
+                                   LoggedInUserUtil loggedInUserUtil) {
         this.userSubscriptionRepository = userSubscriptionRepository;
         this.signupRepository = signupRepository;
         this.subscriptionPlanRepository = subscriptionPlanRepository;
+        this.loggedInUserUtil = loggedInUserUtil;
     }
 
     public List<UserSubscription> getAllUserSubscriptions() {
@@ -36,7 +39,8 @@ public class UserSubscriptionService {
         return userSubscriptionRepository.findById(id);
     }
 
-    public UserSubscription createUserSubscription(Long userId, Long planId, Boolean autoRenew) {
+    public UserSubscription createUserSubscription(Long planId, Boolean autoRenew) {
+        Long userId = loggedInUserUtil.getCurrentUser().getId();
         Signup user = signupRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found with id: " + userId));
 
@@ -78,4 +82,3 @@ public class UserSubscriptionService {
         userSubscriptionRepository.deleteById(id);
     }
 }
-

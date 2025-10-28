@@ -1,0 +1,159 @@
+openapi: 3.0.1
+info:
+  title: Vibes & Venue Types API
+  version: 1.0.0
+  description: API to manage and fetch vibes with their associated venue types.
+
+components:
+  schemas:
+    VibeDTO:
+      type: object
+      properties:
+        id:
+          type: number
+          format: int64
+          example: 1
+        name:
+          type: string
+          example: "Cafe & Restaurant"
+
+    VenueTypeDTO:
+      type: object
+      properties:
+        id:
+          type: number
+          format: int64
+          example: 1
+        name:
+          type: string
+          example: "Tea"
+        vibeId:
+          type: number
+          format: int64
+          example: 1
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "Vibe not found"
+        httpResponse:
+          type: string
+          example: "NOT_FOUND"
+        responseCode:
+          type: integer
+          example: 404
+
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+          nullable: true
+        data:
+          oneOf:
+            - type: array
+              items:
+                oneOf:
+                  - $ref: '#/components/schemas/VibeDTO'
+                  - $ref: '#/components/schemas/VenueTypeDTO'
+            - type: string
+          nullable: true
+
+paths:
+  /vibes:
+    get:
+      summary: Get all vibes
+      description: Retrieve all available vibes for the system.
+      operationId: getAllVibes
+      tags:
+        - Vibes
+      responses:
+        '200':
+          description: Successfully fetched vibes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta: null
+                data:
+                  - id: 1
+                    name: "Cafe & Restaurant"
+                  - id: 2
+                    name: "Movies"
+                  - id: 3
+                    name: "Events"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: "Internal server error"
+                  httpResponse: "INTERNAL_SERVER_ERROR"
+                  responseCode: 500
+                data: null
+
+  /vibes/{vibeId}/venue-types:
+    get:
+      summary: Get venue types for a specific vibe
+      description: Retrieve all venue types under a particular vibe.
+      operationId: getVenueTypesByVibe
+      tags:
+        - Venue Types
+      parameters:
+        - name: vibeId
+          in: path
+          description: The ID of the vibe to fetch its associated venue types
+          required: true
+          schema:
+            type: number
+            format: int64
+            example: 1
+      responses:
+        '200':
+          description: Successfully fetched venue types for the given vibe
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta: null
+                data:
+                  - id: 1
+                    name: "Tea"
+                    vibeId: 1
+                  - id: 2
+                    name: "Coffee"
+                    vibeId: 1
+                  - id: 3
+                    name: "Lunch"
+                    vibeId: 1
+        '404':
+          description: Vibe not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: "Vibe not found"
+                  httpResponse: "NOT_FOUND"
+                  responseCode: 404
+                data: null
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: "Internal server error"
+                  httpResponse: "INTERNAL_SERVER_ERROR"
+                  responseCode: 500
+                data: null

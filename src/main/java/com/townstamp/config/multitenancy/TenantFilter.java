@@ -45,6 +45,15 @@ public class TenantFilter extends OncePerRequestFilter {
         String authHeader = request.getHeader("Authorization");
 
         try {
+            if (tenantIdParam != null) {
+                Long tenantId = Long.parseLong(tenantIdParam);
+                String tenantSchema = "schema_" + cityRepository.findById(tenantId)
+                        .orElseThrow(() -> new IllegalArgumentException("Invalid tenant ID"))
+                        .getCityName().toLowerCase();
+                TenantContext.setTenant(tenantSchema);
+            }else {
+                TenantContext.setTenant("public");
+            }
             if (authHeader != null && authHeader.startsWith("Bearer ")) {
                 String jwt = authHeader.substring(7);
                 String mobileNumber = jwtService.extractMobileNumber(jwt);
@@ -52,12 +61,7 @@ public class TenantFilter extends OncePerRequestFilter {
                 if (mobileNumber != null && SecurityContextHolder.getContext().getAuthentication() == null) {
 
                     // ✅ 1️⃣ Check if the request has a tenant → it's a USER
-                    if (tenantIdParam != null) {
-                        Long tenantId = Long.parseLong(tenantIdParam);
-                        String tenantSchema = "schema_" + cityRepository.findById(tenantId)
-                                .orElseThrow(() -> new IllegalArgumentException("Invalid tenant ID"))
-                                .getCityName().toLowerCase();
-                        TenantContext.setTenant(tenantSchema);
+
 
                         var userOpt = userRepository.findByMobileNumber(mobileNumber);
                         if (userOpt.isPresent() && jwtService.isTokenValid(jwt, mobileNumber)) {
@@ -68,9 +72,6 @@ public class TenantFilter extends OncePerRequestFilter {
                     } 
                     // ✅ 2️⃣ If no tenant → it's ADMIN (public schema)
                     else {
-                        // Switch to public schema
-                        TenantContext.setTenant("public");
-
                         var adminOpt = adminRepository. findByPhoneNo(mobileNumber);
                         if (adminOpt.isPresent() && jwtService.isTokenValid(jwt, mobileNumber)) {
                             UserPrincipal adminDetails = new UserPrincipal(adminOpt.get());
@@ -78,7 +79,6 @@ public class TenantFilter extends OncePerRequestFilter {
                         }
                     }
                 }
-            }
 
             filterChain.doFilter(request, response);
         } finally {

@@ -1,5 +1,6 @@
 package com.townstamp.repository;
 
+import com.townstamp.entity.Signup;
 import com.townstamp.entity.UserSubscriptionUsage;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -19,4 +20,7 @@ public interface UserSubscriptionUsageRepository extends JpaRepository<UserSubsc
     void deleteByDateBefore(LocalDate cutoffDate);
 
     Optional<UserSubscriptionUsage> findFirstByUserIdAndPlanIdOrderByDateDesc(Long userId, Long planId);
+//    Optional<UserSubscriptionUsage> findByUserAndDate(Long userId, LocalDate date);
+
+    Optional<UserSubscriptionUsage> findByUserAndDate(Signup user, LocalDate date);
 }

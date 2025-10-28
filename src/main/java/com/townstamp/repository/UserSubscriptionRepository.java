@@ -9,5 +9,7 @@ import java.util.Optional;
 @Repository
 public interface UserSubscriptionRepository extends JpaRepository<UserSubscription, Long> {
     Optional<UserSubscription> findFirstByUserIdAndIsActiveTrueOrderByEndDateDesc(Long userId);
+
+    UserSubscription findActiveByUserId(Long userId);
 }
 

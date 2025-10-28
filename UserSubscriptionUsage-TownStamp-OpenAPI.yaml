@@ -1,0 +1,129 @@
+openapi: 3.0.1
+info:
+  title: Swipe API
+  version: 1.0.0
+  description: API for handling user swipe actions and tracking daily swipe usage
+
+paths:
+  /swipes:
+    post:
+      summary: Record a user swipe action
+      operationId: handleSwipe
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SwipeRequest'
+      responses:
+        '200':
+          description: Swipe recorded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '400':
+          description: Invalid swipe request or limit reached
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+  /swipes/usage/{userId}:
+    get:
+      summary: Get user's swipe usage for the current day
+      operationId: getUserSwipeUsage
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: integer
+          description: ID of the user
+      responses:
+        '200':
+          description: Returns the swipe usage data for today
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: User not found or no active subscription
+
+components:
+  parameters:
+    X-Tenant-ID:
+      in: header
+      name: X-Tenant-ID
+      required: true
+      schema:
+        type: string
+      description: Tenant ID for multi-tenancy
+
+  schemas:
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+        data:
+          type: object
+          example:
+            message: "Swipe recorded successfully"
+            remainingRightSwipes: 8
+            remainingLeftSwipes: 4
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "Daily right swipe limit reached"
+        responseCode:
+          type: integer
+          example: 400
+        httpResponse:
+          type: object
+          example: "Bad Request"
+
+    SwipeRequest:
+      type: object
+      properties:
+        userId:
+          type: integer
+          format: int64
+          example: 12
+        direction:
+          type: string
+          enum: [LEFT, RIGHT]
+          example: RIGHT
+      required:
+        - userId
+        - direction
+
+    SwipeUsageResponse:
+      type: object
+      properties:
+        userId:
+          type: integer
+          format: int64
+          example: 12
+        date:
+          type: string
+          format: date
+          example: "2025-10-28"
+        usedRightSwipes:
+          type: integer
+          example: 5
+        usedLeftSwipes:
+          type: integer
+          example: 2
+        remainingRightSwipes:
+          type: integer
+          example: 45
+        remainingLeftSwipes:
+          type: integer
+          example: 18

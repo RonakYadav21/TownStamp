@@ -21,6 +21,19 @@ import java.util.stream.Collectors;
 //@ControllerAdvice(assignableTypes = {ManufacturerApiDelegateImpl.class, CategoryApiDelegateImpl.class})
 public class GlobalExceptionHandler {
 
+    @ExceptionHandler(CustomException.class)
+    public ResponseEntity<UnifiedApiResponse> handleCustomException(CustomException ex) {
+        ErrorResponse errorResponse = new ErrorResponse();
+        errorResponse.setError(ex.getMessage());
+        errorResponse.setResponseCode(HttpStatus.BAD_REQUEST.value());
+
+        UnifiedApiResponse unifiedApiResponse = new UnifiedApiResponse();
+        unifiedApiResponse.setMeta(errorResponse);
+        unifiedApiResponse.setData(null);
+
+        return new ResponseEntity<>(unifiedApiResponse, HttpStatus.BAD_REQUEST);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<UnifiedApiResponse> handleValidationExceptions(MethodArgumentNotValidException ex) {
 

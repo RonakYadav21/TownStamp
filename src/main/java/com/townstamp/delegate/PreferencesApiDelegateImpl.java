@@ -12,6 +12,7 @@ import com.townstamp.repository.signupRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,6 +28,7 @@ public class PreferencesApiDelegateImpl implements PreferencesApiDelegate {
 
     @Override
     @Transactional(readOnly = true)
+    @PreAuthorize("hasRole('USER')")
     public ResponseEntity<UnifiedApiResponse> getUserPreferences(String xTenantID, Integer userId) {
 
         if (xTenantID == null || xTenantID.isEmpty()) {
@@ -56,6 +58,7 @@ public class PreferencesApiDelegateImpl implements PreferencesApiDelegate {
 
     @Override
     @Transactional
+    @PreAuthorize("hasRole('USER')")
     public ResponseEntity<UnifiedApiResponse> saveUserPreferences(String xTenantID,
                                                                   Integer userId,
                                                                   UserPreferenceDTO userPreferenceDTO) {

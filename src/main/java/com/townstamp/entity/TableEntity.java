@@ -45,8 +45,8 @@ public class TableEntity {
     private LocalDateTime updatedAt;
 
     /** Event Details */
-    @Column(name = "theme", length = 100)
-    private String theme;
+    @Column(name = "vibes", length = 100)
+    private String vibes;
 
     @Column(name = "about_event", columnDefinition = "TEXT")
     private String aboutEvent;
@@ -84,8 +84,8 @@ public class TableEntity {
     @Column(name = "gender_preference", length = 20)
     private String genderPreference;
 
-    @Column(name = "split_expense")
-    private Boolean splitExpense = false;
+//    @Column(name = "split_expense")
+//    private Boolean splitExpense = false;
 
     @Column(name = "table_image_url", length = 255)
     private String tableImageUrl;
@@ -100,7 +100,6 @@ public class TableEntity {
             inverseJoinColumns = @JoinColumn(name = "user_id")
     )
     private List<Signup> members = new ArrayList<>();
-
     @OneToMany(mappedBy = "table", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<TableInvite> invites = new ArrayList<>();
 

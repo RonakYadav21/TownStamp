@@ -37,3 +37,5 @@ END;
 -- 3️⃣ Optional: drop old boolean column
 ALTER TABLE signup
 DROP COLUMN verified;
+
+

@@ -37,7 +37,7 @@ public class TrustedPeopleApiDelegateImpl implements TrustedPeopleApiDelegate {
         TrustedPeople created = trustedPeopleService.createTrustedPerson(entity);
 
         UnifiedApiResponse response = new UnifiedApiResponse();
-        response.setData(mapper.toDto(created));
+        response.setData(mapper.toResponseDto(created));
         response.setMeta(new ErrorResponse()
                 .error(null)
                 .httpResponse(HttpStatus.CREATED.name())
@@ -52,7 +52,7 @@ public class TrustedPeopleApiDelegateImpl implements TrustedPeopleApiDelegate {
         List<TrustedPeople> list = trustedPeopleService.getAllTrustedPeople();
 
         UnifiedApiResponse response = new UnifiedApiResponse();
-        response.setData(mapper.toDto(list));
+        response.setData(mapper.toResponseDtoList(list));
         response.setMeta(new ErrorResponse()
                 .error(null)
                 .httpResponse(HttpStatus.OK.name())
@@ -81,7 +81,7 @@ public class TrustedPeopleApiDelegateImpl implements TrustedPeopleApiDelegate {
                 .httpResponse(HttpStatus.OK.name())
                 .responseCode(HttpStatus.OK.value());
         response.setMeta(meta);
-        response.setData(mapper.toDto(list));
+        response.setData(mapper.toResponseDtoList(list));
 
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
@@ -95,7 +95,7 @@ public class TrustedPeopleApiDelegateImpl implements TrustedPeopleApiDelegate {
         ErrorResponse meta = new ErrorResponse();
 
         if (optional.isPresent()) {
-            response.setData(mapper.toDto(optional.get()));
+            response.setData(mapper.toResponseDto(optional.get()));
             meta.error(null)
                     .httpResponse(HttpStatus.OK.name())
                     .responseCode(HttpStatus.OK.value());
@@ -117,7 +117,7 @@ public class TrustedPeopleApiDelegateImpl implements TrustedPeopleApiDelegate {
         TrustedPeople updated = trustedPeopleService.updateTrustedPerson(id, entityToUpdate);
 
         UnifiedApiResponse response = new UnifiedApiResponse();
-        response.setData(mapper.toDto(updated));
+        response.setData(mapper.toResponseDto(updated));
         response.setMeta(new ErrorResponse()
                 .error(null)
                 .httpResponse(HttpStatus.OK.name())

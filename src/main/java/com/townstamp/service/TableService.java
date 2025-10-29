@@ -3,6 +3,8 @@ package com.townstamp.service;
 import com.townstamp.entity.*;
 import com.townstamp.entityDTO.TableCreationDTO;
 import com.townstamp.entityDTO.TableEntityDTO;
+import com.townstamp.entityDTO.HostProfileDTO;
+import com.townstamp.entityDTO.TableListEntityDTO;
 import com.townstamp.enums.ActionType;
 import com.townstamp.mapper.TableEntityMapper;
 import com.townstamp.repository.*;
@@ -20,9 +22,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 public class TableService {
@@ -34,11 +34,14 @@ public class TableService {
     private final UserSubscriptionRepository userSubscriptionRepository;
     private final UserSubscriptionUsageRepository userSubscriptionUsageRepository;
     private final TableEntityMapper tableEntityMapper;
+    private final UserProfileRepository userProfileRepository;
+    private final UserPhotoRepository userPhotoRepository;
+
 
     public TableService(signupRepository signupRepository,
                         TableEntityRepository tableRepository,
                         TableActivityRepository activityRepository,TableEntityMapper tableEntityMapper,
-                        LoggedInUserUtil loggedInUserUtil,UserSubscriptionRepository userSubscriptionRepository, UserSubscriptionUsageRepository userSubscriptionUsageRepository) {
+                        LoggedInUserUtil loggedInUserUtil,UserPhotoRepository userPhotoRepository,UserSubscriptionRepository userSubscriptionRepository, UserSubscriptionUsageRepository userSubscriptionUsageRepository,UserProfileRepository userProfileRepository) {
         this.signupRepository = signupRepository;
         this.tableRepository = tableRepository;
         this.activityRepository = activityRepository;
@@ -46,79 +49,10 @@ public class TableService {
         this.userSubscriptionRepository=userSubscriptionRepository;
         this.userSubscriptionUsageRepository=userSubscriptionUsageRepository;
         this.tableEntityMapper=tableEntityMapper;
+        this.userProfileRepository=userProfileRepository;
+        this.userPhotoRepository=userPhotoRepository;
     }
 
-//    @Transactional
-//    public TableEntity createTable(TableCreationDTO request) {
-//        Long id = loggedInUserUtil.getCurrentUser().getId();
-//        Signup user = signupRepository.findById(id)
-//                .orElseThrow(() -> new RuntimeException("User not found"));
-//
-//        // 1️⃣ Fetch active subscription for this user
-//        UserSubscription activeSubscription = userSubscriptionRepository
-//                .findFirstByUserIdAndIsActiveTrueOrderByEndDateDesc(id)
-//                .orElseThrow(() -> new RuntimeException("Active subscription required to create table"));
-//
-//        // 2️⃣ Validate subscription period
-//        if (activeSubscription.getEndDate().isBefore(LocalDateTime.now())) {
-//            throw new RuntimeException("Subscription expired. Please renew your plan.");
-//        }
-//
-//        // 3️⃣ Get plan details
-//        SubscriptionPlan plan = activeSubscription.getPlan();
-//
-//        // 4️⃣ Check how many tables user has already created
-//        int createdCount = tableRepository.countByCreatedById(id);
-//        if (createdCount >= plan.getMaxTableCreation()) {
-//            throw new RuntimeException("Table creation limit reached for your subscription plan");
-//        }
-//
-//        // Create table entity
-//        TableEntity table = new TableEntity();
-//        table.setCreatedBy(user);
-//        table.setDescription(request.getDescription());
-//        table.setMaxMembers(request.getMaxMembers());
-//        table.setTheme(request.getTheme());
-//        table.setAboutEvent(request.getAboutEvent());
-//        table.setVenueName(request.getVenueName());
-//        table.setVenueType(request.getVenueType());
-//        table.setVenueAddress(request.getVenueAddress());
-//        table.setCity(request.getCity());
-//        table.setState(request.getState());
-//        assert request.getLatitude() != null;
-//        table.setLatitude(new BigDecimal(request.getLatitude()));
-//        assert request.getLongitude() != null;
-//        table.setLongitude(new BigDecimal(request.getLongitude()));
-//        table.setEventDate(request.getEventDate());
-//        // Assuming request.getEventTime() returns a String like "20:00:00"
-//        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
-//        assert request.getEventTime() != null;
-//        table.setEventTime(LocalTime.parse(request.getEventTime(), formatter));
-//        table.setGenderPreference(request.getGenderPreference());
-//        table.setSplitExpense(request.getSplitExpense() != null ? request.getSplitExpense() : false);
-//        table.setTableImageUrl(request.getTableImageUrl());
-//        table.setIsPremium(request.getIsPremium() != null ? request.getIsPremium() : false);
-//        table.setCreatedAt(LocalDateTime.now());
-//        tableRepository.save(table);
-//
-//        // Add creator as a member
-//        table.getMembers().add(user);
-//
-//        // Log table activity
-//        TableActivity activity = new TableActivity();
-//        activity.setTable(table);
-//        activity.setUser(user);
-//        activity.setActionType(ActionType.valueOf("CREATED_TABLE"));
-//        activity.setMessage("Table created by " + user.getMobileNumber());
-//        activity.setTimestamp(LocalDateTime.now());
-//        activityRepository.save(activity);
-//
-//        // Update user table creation count
-//        user.setTableCreatedCount(user.getTableCreatedCount() + 1);
-//        signupRepository.save(user);
-//
-//        return table;
-//    }
 @Transactional
 public TableEntityDTO createTable(TableCreationDTO request) {
     Long id = loggedInUserUtil.getCurrentUser().getId();; // Hardcoded temporarily; ideally pass from controller
@@ -205,7 +139,7 @@ public TableEntityDTO createTable(TableCreationDTO request) {
 //                .collect(Collectors.toList());
 //    }
     @Transactional(readOnly = true)
-    public Page<TableEntityDTO> filterTables(
+    public Page<TableListEntityDTO> filterTables(
             String city,
             String state,
             String venueType,
@@ -223,7 +157,40 @@ public TableEntityDTO createTable(TableCreationDTO request) {
 
         Page<TableEntity> tablePage = tableRepository.findAll(spec, pageable);
 
-        return tablePage.map(tableEntityMapper::toDto);
+//        return tablePage.map(tableEntityMapper::toDto);
+        // ✅ map to DTO
+        Page<TableListEntityDTO> dtoPage = tablePage.map(tableEntityMapper::tolistDto);
+
+        // ✅ enrich each DTO with host info
+        dtoPage.forEach(dto -> {
+            if (dto.getCreatedById() != null) {
+                userProfileRepository.findByUserId(Long.valueOf(dto.getCreatedById())).ifPresent(profile -> {
+                    HostProfileDTO host = new HostProfileDTO();
+                    host.setId(profile.getId());
+                    host.setFullName(profile.getFullName());
+//                    host.setProfilePhoto(profile.getProfilePhoto());
+                    if (profile.getProfilePhoto() != null && !profile.getProfilePhoto().isEmpty()) {
+                        host.setProfilePhoto(profile.getProfilePhoto());
+                    } else {
+                        userPhotoRepository.findFirstByUserId(Long.valueOf(dto.getCreatedById()))
+                                .ifPresentOrElse(
+                                        photo -> host.setProfilePhoto(photo.getImageUrl()),
+                                        () -> host.setProfilePhoto("https://example.com/default_profile.jpg") // final fallback
+                                );
+                    }
+                    // calculate age
+                    host.setAge(java.time.Period.between(profile.getDob(), LocalDate.now()).getYears());
+
+//                    // fetch average rating (if exists)
+//                    Double rating = ratingRepository.findAverageRatingByUserId(dto.getCreatedById());
+//                    host.setRating(rating != null ? rating : 0.0);
+
+                    dto.setHostProfile(host);
+                });
+            }
+        });
+
+        return dtoPage;
     }
 
     // ✅ READ (GET BY ID)

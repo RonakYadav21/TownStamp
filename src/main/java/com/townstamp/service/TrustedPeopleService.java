@@ -65,6 +65,8 @@ public class TrustedPeopleService {
                         existing.setPhone(updatedPerson.getPhone());
                     if (updatedPerson.getEmail() != null)
                         existing.setEmail(updatedPerson.getEmail());
+                    if (updatedPerson.getGender() != null)
+                        existing.setGender(updatedPerson.getGender());
                     if (updatedPerson.getRelation() != null)
                         existing.setRelation(updatedPerson.getRelation());
                     return trustedPeopleRepository.save(existing);

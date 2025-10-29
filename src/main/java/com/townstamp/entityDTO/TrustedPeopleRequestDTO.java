@@ -21,12 +21,14 @@ import jakarta.annotation.Generated;
  */
 
 @Schema(name = "TrustedPeopleRequestDTO", description = "DTO for creating or updating trusted person")
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:19.556066800+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T17:24:44.762058100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class TrustedPeopleRequestDTO {
 
   private @Nullable String name;
 
   private @Nullable String phone;
+
+  private @Nullable String gender;
 
   private @Nullable String email;
 
@@ -123,6 +125,26 @@ public class TrustedPeopleRequestDTO {
     this.phone = phone;
   }
 
+  public TrustedPeopleRequestDTO gender(String gender) {
+    this.gender = gender;
+    return this;
+  }
+
+  /**
+   * Get gender
+   * @return gender
+   */
+  
+  @Schema(name = "gender", example = "male", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("gender")
+  public String getGender() {
+    return gender;
+  }
+
+  public void setGender(String gender) {
+    this.gender = gender;
+  }
+
   public TrustedPeopleRequestDTO email(String email) {
     this.email = email;
     return this;
@@ -174,13 +196,14 @@ public class TrustedPeopleRequestDTO {
     TrustedPeopleRequestDTO trustedPeopleRequestDTO = (TrustedPeopleRequestDTO) o;
     return Objects.equals(this.name, trustedPeopleRequestDTO.name) &&
         Objects.equals(this.phone, trustedPeopleRequestDTO.phone) &&
+        Objects.equals(this.gender, trustedPeopleRequestDTO.gender) &&
         Objects.equals(this.email, trustedPeopleRequestDTO.email) &&
         Objects.equals(this.relation, trustedPeopleRequestDTO.relation);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, phone, email, relation);
+    return Objects.hash(name, phone, gender, email, relation);
   }
 
   @Override
@@ -189,6 +212,7 @@ public class TrustedPeopleRequestDTO {
     sb.append("class TrustedPeopleRequestDTO {\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    phone: ").append(toIndentedString(phone)).append("\n");
+    sb.append("    gender: ").append(toIndentedString(gender)).append("\n");
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    relation: ").append(toIndentedString(relation)).append("\n");
     sb.append("}");

@@ -23,7 +23,7 @@ import jakarta.annotation.Generated;
  * UserPreferenceDTO
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:18.731849200+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T17:24:43.952986200+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class UserPreferenceDTO implements UnifiedApiResponseData {
 
   private @Nullable Integer minAge;

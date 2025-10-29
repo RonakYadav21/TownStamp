@@ -33,6 +33,7 @@
     <include file="db/changelog/tenants/modules/2025-10-26_00-36-17_create_table_lock_audit.sql"/>
     <include file="db/changelog/tenants/modules/2025-10-26_00-36-43_create_table_user_reservation.sql"/>
     <include file="db/changelog/tenants/modules/2025-10-28_17-38-50_create_table_TrustedPerson.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-29_16-41-56_create_table_rating.sql"/>
 </databaseChangeLog>
 
 

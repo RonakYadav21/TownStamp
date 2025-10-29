@@ -21,7 +21,7 @@ import jakarta.annotation.Generated;
  */
 
 @JsonTypeName("createUser_request")
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:18.895627200+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T17:24:44.100629900+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class CreateUserRequest {
 
   private @Nullable String name;

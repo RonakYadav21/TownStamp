@@ -20,7 +20,7 @@ import jakarta.annotation.Generated;
  * UnifiedApiResponse
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:16.264589300+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T17:24:40.986461100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class UnifiedApiResponse {
 
   private @Nullable ErrorResponse meta;

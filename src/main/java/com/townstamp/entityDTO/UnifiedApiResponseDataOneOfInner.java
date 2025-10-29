@@ -23,6 +23,6 @@ import java.util.*;
 import jakarta.annotation.Generated;
 
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:17.074660100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T17:24:41.728558800+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public interface UnifiedApiResponseDataOneOfInner {
 }

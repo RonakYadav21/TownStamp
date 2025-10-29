@@ -25,7 +25,7 @@ import jakarta.annotation.Generated;
  */
 
 @Schema(name = "PanicResponseDTO", description = "DTO returned after panic alert is sent")
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T15:16:17.679811400+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T17:24:45.371626200+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class PanicResponseDTO {
 
   private @Nullable String message;

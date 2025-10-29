@@ -6,10 +6,10 @@
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
 
-        <!-- Public schema -->
+        <!-- Public schema
         <include file="db/changelog/tenants/modules/2025-10-13_14-25-18_create_signup_table.sql"/>
-        <!-- Tenant schema -->
         <include file="db/changelog/tenants/modules/2025-10-13_14-20-31_create_userprofile_table.sql"/>
+        
        <include file="db/changelog/tenants/modules/2025-10-07_11-43-23_create_user_table.sql"/>
         <include file="db/changelog/tenants/modules/2025-10-13_14-28-37_create_opt_verification_table.sql"/>
         <include file="db/changelog/tenants/modules/2025-10-13_14-31-04_create_user_photo_table.sql"/>
@@ -33,10 +33,16 @@
     <include file="db/changelog/tenants/modules/2025-10-26_00-36-17_create_table_lock_audit.sql"/>
     <include file="db/changelog/tenants/modules/2025-10-26_00-36-43_create_table_user_reservation.sql"/>
     <include file="db/changelog/tenants/modules/2025-10-28_17-38-50_create_table_TrustedPerson.sql"/>
+
+
+    <include file="db/changelog/tenants/modules/2025-10-29_17-41-19_create_follow_table.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-29_16-41-56_create_table_rating.sql"/>
+
     <include file="db/changelog/tenants/modules/2025-10-29_10-50-36_create_table_wallet.sql"/>
     <include file="db/changelog/tenants/modules/2025-10-29_10-51-14_create_table_wallet_transaction.sql"/>
     <include file="db/changelog/tenants/modules/2025-10-29_10-51-55_create_table_payment_order.sql"/>
     <include file="db/changelog/tenants/modules/2025-10-29_10-52-19_create_table_refund_request.sql"/>
+
 </databaseChangeLog>
 
 

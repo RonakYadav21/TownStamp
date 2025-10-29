@@ -22,7 +22,7 @@ import jakarta.annotation.Generated;
  */
 
 @Schema(name = "UserSubscriptionResponseDTO", description = "DTO for returning subscription data in response")
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:18.397517200+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T17:24:43.563785100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class UserSubscriptionResponseDTO {
 
   private @Nullable Long id;

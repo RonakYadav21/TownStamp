@@ -6,11 +6,9 @@ import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
 import com.townstamp.enums.UserVerificationStatus;
 
 @Data
@@ -28,9 +26,6 @@ public class Signup {
     @Pattern(regexp = "^[0-9]{10}$", message = "Mobile number must be 10 digits")
     @Column(name = "mobile_number", unique = true, nullable = false)
     private String mobileNumber;
-
-//    @Column(name = "city", length = 100, nullable = true)
-//    private String city;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "verification_status", nullable = false)
@@ -70,5 +65,15 @@ public class Signup {
     private LocalDateTime lastActive;
 
     @Column(name = "role", length = 50, nullable = false)
-    private String role = "USER"; // default role
+    private String role = "USER";
+
+    /** ✅ FOLLOW SYSTEM RELATIONSHIPS **/
+
+    // users this user is following
+    @OneToMany(mappedBy = "follower", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Follow> followingList = new ArrayList<>();
+
+    // users following this user
+    @OneToMany(mappedBy = "following", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Follow> followersList = new ArrayList<>();
 }

@@ -3,7 +3,6 @@ package com.townstamp.delegate;
 import com.townstamp.APIs.TrustedPeople.TrustedPeopleApiDelegate;
 import com.townstamp.entity.TrustedPeople;
 import com.townstamp.entityDTO.TrustedPeopleRequestDTO;
-import com.townstamp.entityDTO.TrustedPeopleResponseDTO;
 import com.townstamp.entityDTO.UnifiedApiResponse;
 import com.townstamp.entityDTO.ErrorResponse;
 import com.townstamp.service.TrustedPeopleService;

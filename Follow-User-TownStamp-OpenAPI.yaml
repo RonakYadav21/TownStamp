@@ -1,0 +1,287 @@
+openapi: 3.0.1
+info:
+  title: Follow-Following API
+  version: 1.0.0
+  description: API for managing user follow and following logic within a specific tenant (city).
+
+servers:
+  - url: /api/follows
+
+paths:
+  /{followingId}:
+    post:
+      summary: Follow a user
+      parameters:
+        - name: followingId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+          description: ID of the user to follow
+        - name: X-Tenant-ID
+          in: header
+          required: true
+          schema:
+            type: string
+          description: Tenant (City) identifier
+      responses:
+        '200':
+          description: Successfully followed user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: "User not found"
+                  httpResponse: "NOT_FOUND"
+                  responseCode: 404
+                data: null
+
+    delete:
+      summary: Unfollow a user
+      parameters:
+        - name: followingId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+          description: ID of the user to unfollow
+        - name: X-Tenant-ID
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successfully unfollowed user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: Follow relationship not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+  /followers/{userId}:
+    get:
+      summary: Get all followers of a user
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: X-Tenant-ID
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of followers
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+  /following/{userId}:
+    get:
+      summary: Get all users a user is following
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: X-Tenant-ID
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of users being followed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+  /status/{userId}:
+    get:
+      summary: Check if current user follows another user
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: X-Tenant-ID
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Follow status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+  /suggestions:
+    get:
+      summary: Get suggested users to follow
+      parameters:
+        - name: X-Tenant-ID
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Suggested users list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+  /counts/{userId}:
+    get:
+      summary: Get follower and following counts of a user
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: X-Tenant-ID
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Follower and following counts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+components:
+  schemas:
+
+    # ✅ Error Response
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "User not found"
+        httpResponse:
+          type: string
+          example: "NOT_FOUND"
+        responseCode:
+          type: integer
+          example: 404
+
+    # ✅ Unified API Response
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+          nullable: true
+        data:
+          oneOf:
+            - $ref: '#/components/schemas/FollowDTO'
+            - $ref: '#/components/schemas/FollowListDTO'
+            - $ref: '#/components/schemas/FollowCountDTO'
+            - type: string
+          nullable: true
+
+    # ✅ DTOs
+    FollowDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        followerId:
+          type: integer
+          format: int64
+        followingId:
+          type: integer
+          format: int64
+        createdAt:
+          type: string
+          format: date-time
+      example:
+        id: 1
+        followerId: 12
+        followingId: 45
+        createdAt: "2025-10-29T10:45:00"
+
+    FollowListDTO:
+      type: array
+      items:
+        $ref: '#/components/schemas/UserFollowInfoDTO'
+
+    UserFollowInfoDTO:
+      type: object
+      properties:
+        userId:
+          type: integer
+          format: int64
+        name:
+          type: string
+          example: "John Doe"
+        profileImage:
+          type: string
+          example: "https://cdn.example.com/john.jpg"
+        isFollowing:
+          type: boolean
+          example: true
+
+    FollowCountDTO:
+      type: object
+      properties:
+        followersCount:
+          type: integer
+          example: 120
+        followingCount:
+          type: integer
+          example: 200

@@ -1,6 +1,5 @@
 package com.townstamp.mapper;
 
-import com.townstamp.entity.Signup;
 import com.townstamp.entity.TableEntity;
 import com.townstamp.entityDTO.TableEntityDTO;
 import com.townstamp.entityDTO.TableListEntityDTO;
@@ -10,7 +9,7 @@ import org.mapstruct.Mappings;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring",uses= {Signup.class})
+@Mapper(componentModel = "spring")
 public interface TableEntityMapper {
     @Mappings({
             @Mapping(source = "createdBy.id", target = "createdById"),  // ✅ map Signup.id → createdById
@@ -28,4 +27,3 @@ public interface TableEntityMapper {
 
     List<TableListEntityDTO> tolistDtoList(List<TableEntity> entities);
 }
-

@@ -21,7 +21,7 @@ import jakarta.annotation.Generated;
  */
 
 @JsonTypeName("UnifiedApiResponse_meta")
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-20T01:14:21.332403200+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:17.074660100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class UnifiedApiResponseMeta {
 
   private @Nullable String error;

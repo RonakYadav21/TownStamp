@@ -21,7 +21,7 @@ import jakarta.annotation.Generated;
  */
 
 @Schema(name = "TrustedPeopleRequestDTO", description = "DTO for creating or updating trusted person")
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-28T18:04:27.822117300+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:19.556066800+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class TrustedPeopleRequestDTO {
 
   private @Nullable String name;

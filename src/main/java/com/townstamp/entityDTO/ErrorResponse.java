@@ -19,7 +19,7 @@ import jakarta.annotation.Generated;
  * ErrorResponse
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-05T17:41:39.325661700+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:16.264589300+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class ErrorResponse {
 
   private @Nullable String error;

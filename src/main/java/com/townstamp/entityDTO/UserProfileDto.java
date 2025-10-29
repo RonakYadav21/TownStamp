@@ -26,7 +26,7 @@ import jakarta.annotation.Generated;
  * UserProfileDto
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:19.036869400+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T17:24:44.245067200+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class UserProfileDto {
 
   private @Nullable Long userId;

@@ -22,7 +22,7 @@ import jakarta.annotation.Generated;
  * VenueTypeDTO
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:17.619374700+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T17:24:42.408577600+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class VenueTypeDTO implements UnifiedApiResponseData, UnifiedApiResponseDataOneOfInner {
 
   private @Nullable BigDecimal id;

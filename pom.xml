@@ -837,6 +837,37 @@
                             </importMappings>
                         </configuration>
                     </execution>
+
+                    <execution>
+                        <id>User-Rating-api</id>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <configOptions>
+                                <dateLibrary>java8</dateLibrary>
+                                <delegatePattern>true</delegatePattern>
+                                <useSpringBoot3>true</useSpringBoot3>
+                                <useJakartaEe>true</useJakartaEe>
+                            </configOptions>
+                            <inputSpec>${project.basedir}/Rating-TownStamp-OpenAPI.yaml</inputSpec>
+                            <generatorName>spring</generatorName>
+                            <output>${project.basedir}</output>
+                            <skipOverwrite>true</skipOverwrite>
+                            <ignoreFileOverride>${project.basedir}/.aim-generator-ignore</ignoreFileOverride>
+                            <modelPackage>com.townstamp.entityDTO</modelPackage>
+                            <apiPackage>com.townstamp.APIs.UserRating</apiPackage>
+
+                            <typeMappings>
+                                <typeMapping>DateTime=LocalDateTime</typeMapping>
+                                <typeMapping>Date=Date</typeMapping>
+                            </typeMappings>
+                            <importMappings>
+                                <importMapping>LocalDateTime=java.time.LocalDateTime</importMapping>
+                                <importMapping>Date=java.util.Date</importMapping>
+                            </importMappings>
+                        </configuration>
+                    </execution>
                     
                 </executions>
             </plugin>
@@ -988,6 +1019,12 @@
                         </fileset>
                         <fileset>
                             <directory>${project.basedir}/src/main/java/com/townstamp/APIs/PanicAlert</directory>
+                            <includes>
+                                <include>**/*</include>
+                            </includes>
+                        </fileset>
+                        <fileset>
+                            <directory>${project.basedir}/src/main/java/com/townstamp/APIs/Rating</directory>
                             <includes>
                                 <include>**/*</include>
                             </includes>

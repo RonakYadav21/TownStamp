@@ -21,7 +21,7 @@ import jakarta.annotation.Generated;
  * SubscriptionPlanDTO
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:18.228282600+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T17:24:43.387459500+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class SubscriptionPlanDTO implements UnifiedApiResponseData {
 
   private @Nullable Long id;

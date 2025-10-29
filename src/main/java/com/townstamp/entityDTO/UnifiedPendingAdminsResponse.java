@@ -23,7 +23,7 @@ import jakarta.annotation.Generated;
  * UnifiedPendingAdminsResponse
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:19.966333700+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T17:24:45.204240100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class UnifiedPendingAdminsResponse {
 
   private @Nullable Integer responseCode;

@@ -1,0 +1,147 @@
+openapi: 3.0.3
+info:
+  title: Admin User Approval API
+  version: 1.0.1
+  description: |
+    This API allows an admin to fetch pending users (per tenant)
+    and approve users by ID in the multi-tenant dating app.
+
+paths:
+  /usersStatus/pending:
+    get:
+      summary: Fetch users with pending verification status (tenant-wise)
+      operationId: getPendingUsers
+      tags:
+        - Admin Approval
+      parameters:
+        - name: X-Tenant-ID
+          in: header
+          required: true
+          description: Tenant identifier used to select the correct tenant schema.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of users with pending status retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: null
+                  httpResponse: "OK"
+                  responseCode: 200
+                data:
+                  - userId: 1
+                    mobileNumber: "9876543210"
+                    status: "PENDING"
+                  - userId: 2
+                    mobileNumber: "9999999999"
+                    status: "PENDING"
+        '404':
+          description: No pending users found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: "No pending users found"
+                  httpResponse: "NOT_FOUND"
+                  responseCode: 404
+                data: null
+
+  /usersStatus/{userId}/approve:
+    put:
+      summary: Approve a user by their ID
+      operationId: approveUser
+      tags:
+        - Admin Approval
+      parameters:
+        - name: X-Tenant-ID
+          in: header
+          required: true
+          description: Tenant identifier used to select the correct tenant schema.
+          schema:
+            type: string
+        - name: userId
+          in: path
+          required: true
+          description: ID of the user to approve
+          schema:
+            type: integer
+            format: int64          # ✅ Long type
+      responses:
+        '200':
+          description: User approved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: null
+                  httpResponse: "OK"
+                  responseCode: 200
+                data: "User approved successfully"
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: "User not found"
+                  httpResponse: "NOT_FOUND"
+                  responseCode: 404
+                data: null
+
+components:
+  schemas:
+
+    # ✅ DTO for pending users
+    PendingUserDTO:
+      type: object
+      properties:
+        userId:
+          type: integer
+          format: int64          # ✅ reflects entity Long type
+          example: 1
+        mobileNumber:
+          type: string
+          example: "9876543210"
+        status:
+          type: string
+          enum: [PENDING, APPROVED, REJECTED]
+          example: "PENDING"
+
+    # ✅ Error response schema
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "User not found"
+        httpResponse:
+          type: string
+          example: "NOT_FOUND"
+        responseCode:
+          type: integer
+          example: 404
+
+    # ✅ Unified API response schema
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+          nullable: true
+        data:
+          oneOf:
+            - type: array
+              items:
+                $ref: '#/components/schemas/PendingUserDTO'
+            - type: string
+          nullable: true

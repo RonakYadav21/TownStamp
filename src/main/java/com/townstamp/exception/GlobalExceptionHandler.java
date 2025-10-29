@@ -9,6 +9,7 @@ import com.townstamp.exception.custom.EmailLimitExceededException;
 import com.townstamp.exception.custom.InternalServerErrorException;
 import com.townstamp.exception.custom.InvalidTokenException;
 import com.townstamp.exception.custom.NotFoundException;
+import com.townstamp.exception.custom.ResourceNotFoundException;
 import com.townstamp.exception.custom.TokenExpiredException;
 import com.townstamp.exception.custom.UnauthorizedException;
 

@@ -164,7 +164,7 @@ public TableEntityDTO createTable(TableCreationDTO request) {
     assert request.getEventTime() != null;
     table.setEventTime(LocalTime.parse(request.getEventTime(), DateTimeFormatter.ofPattern("HH:mm:ss")));
     table.setGenderPreference(request.getGenderPreference());
-    table.setSplitExpense(request.getSplitExpense() != null ? request.getSplitExpense() : false);
+//    table.setSplitExpense(request.getSplitExpense() != null ? request.getSplitExpense() : false);
     table.setTableImageUrl(request.getTableImageUrl());
     table.setIsPremium(request.getIsPremium() != null ? request.getIsPremium() : false);
     table.setCreatedAt(LocalDateTime.now());
@@ -260,7 +260,7 @@ public TableEntityDTO createTable(TableCreationDTO request) {
         assert dto.getEventTime() != null;
         table.setEventTime(LocalTime.parse(dto.getEventTime(), DateTimeFormatter.ofPattern("HH:mm:ss")));
         table.setGenderPreference(dto.getGenderPreference());
-        table.setSplitExpense(Boolean.TRUE.equals(dto.getSplitExpense()));
+//        table.setSplitExpense(Boolean.TRUE.equals(dto.getSplitExpense()));
         table.setTableImageUrl(dto.getTableImageUrl());
         table.setIsPremium(Boolean.TRUE.equals(dto.getIsPremium()));
         table.setUpdatedAt(LocalDateTime.now());

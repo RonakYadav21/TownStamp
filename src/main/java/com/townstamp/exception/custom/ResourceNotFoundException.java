@@ -1,4 +1,4 @@
-package com.townstamp.exception;
+package com.townstamp.exception.custom;
 
 public class ResourceNotFoundException extends RuntimeException {
     public ResourceNotFoundException(String message) {

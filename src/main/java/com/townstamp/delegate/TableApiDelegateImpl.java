@@ -1,12 +1,10 @@
 package com.townstamp.delegate;
 
 import com.townstamp.APIs.Table.TablesApiDelegate;
-import com.townstamp.entityDTO.ErrorResponse;
-import com.townstamp.entityDTO.TableEntityDTO;
-import com.townstamp.entityDTO.UnifiedApiResponse;
-import com.townstamp.entityDTO.TableCreationDTO;
+import com.townstamp.entityDTO.*;
 import com.townstamp.service.TableService;
 import org.springframework.data.domain.Page;
+import com.townstamp.entityDTO.TableListEntityDTO;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -90,7 +88,7 @@ public class TableApiDelegateImpl implements TablesApiDelegate {
                     : Sort.Direction.DESC;
             Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortField));
 
-            Page<TableEntityDTO> tables = tableService.filterTables(
+            Page<TableListEntityDTO> tables = tableService.filterTables(
                     city, state, venueType, theme, genderPreference, isPremium, fromDate, toDate, search, pageable
             );
 

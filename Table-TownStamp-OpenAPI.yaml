@@ -311,6 +311,89 @@ components:
             type: integer
           example: [1, 2, 3, 4]
 
+    TableListEntityDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 101
+        description:
+          type: string
+          example: "Weekend night meetup with tech enthusiasts"
+        maxMembers:
+          type: integer
+          example: 10
+        isActive:
+          type: boolean
+          example: true
+        theme:
+          type: string
+          example: "Tech Talks & Networking"
+        aboutEvent:
+          type: string
+          example: "A fun networking evening for developers and founders to share startup ideas."
+        venueName:
+          type: string
+          example: "Code Cafe"
+        venueType:
+          type: string
+          example: "Cafe"
+        venueAddress:
+          type: string
+          example: "123 MG Road, Indore"
+        city:
+          type: string
+          example: "Indore"
+        state:
+          type: string
+          example: "Madhya Pradesh"
+        latitude:
+          type: number
+          format: double
+          example: 22.7196
+        longitude:
+          type: number
+          format: double
+          example: 75.8577
+        eventDate:
+          type: string
+          format: date
+          example: "2025-11-15"
+        eventTime:
+          type: string
+          format: time
+          example: "19:30:00"
+        genderPreference:
+          type: string
+          example: "Mixed"
+        splitExpense:
+          type: boolean
+          example: true
+        tableImageUrl:
+          type: string
+          example: "https://cdn.townstamp.in/images/table_101.png"
+        isPremium:
+          type: boolean
+          example: false
+        createdAt:
+          type: string
+          format: date-time
+          example: "2025-10-26T18:45:00"
+        updatedAt:
+          type: string
+          format: date-time
+          example: "2025-10-26T19:00:00"
+        createdById:
+          type: integer
+          example: 1
+        memberIds:
+          type: array
+          items:
+            type: integer
+          example: [ 1, 2, 3, 4 ]
+        HostProfile:
+          $ref: '#/components/schemas/HostProfileDTO'
+
     TableCreationDTO:
       type: object
       properties:
@@ -367,6 +450,32 @@ components:
         isPremium:
           type: boolean
           example: true
+    HostProfileDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        fullName:
+          type: string
+          example: "Rounak Gupta"
+        age:
+          type: integer
+          format: int32
+          example: 28
+        profilePhoto:
+          type: string
+          description: URL or base64 string of the profile photo
+          example: "https://example.com/images/profile.jpg"
+        gender:
+          type: string
+          enum: [ Male, Female, Other ]
+          example: "Male"
+        rating:
+          type: number
+          format: double
+          nullable: true
+          example: 4.7
 
     UnifiedApiResponse:
       type: object

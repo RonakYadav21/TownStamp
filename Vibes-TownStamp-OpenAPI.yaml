@@ -1,0 +1,316 @@
+openapi: 3.0.1
+info:
+  title: Vibes & Venue Types API
+  version: 1.1.0
+  description: API to manage and fetch vibes with their associated venue types.
+
+components:
+  schemas:
+    VibeDTO:
+      type: object
+      properties:
+        id:
+          type: number
+          format: int64
+          example: 1
+        name:
+          type: string
+          example: "Cafe & Restaurant"
+
+    VenueTypeDTO:
+      type: object
+      properties:
+        id:
+          type: number
+          format: int64
+          example: 1
+        name:
+          type: string
+          example: "Tea"
+        vibeId:
+          type: number
+          format: int64
+          example: 1
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "Vibe not found"
+        httpResponse:
+          type: string
+          example: "NOT_FOUND"
+        responseCode:
+          type: integer
+          example: 404
+
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+          nullable: true
+        data:
+          oneOf:
+            - type: array
+              items:
+                oneOf:
+                  - $ref: '#/components/schemas/VibeDTO'
+                  - $ref: '#/components/schemas/VenueTypeDTO'
+            - $ref: '#/components/schemas/VibeDTO'
+            - $ref: '#/components/schemas/VenueTypeDTO'
+            - type: string
+          nullable: true
+
+paths:
+  /vibes:
+    get:
+      summary: Get all vibes
+      description: Retrieve all available vibes for the system.
+      operationId: getAllVibes
+      tags:
+        - Vibes
+      responses:
+        '200':
+          description: Successfully fetched vibes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+    post:
+      summary: Create a new vibe
+      description: Add a new vibe to the system.
+      operationId: createVibe
+      tags:
+        - Vibes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VibeDTO'
+            example:
+              name: "Gaming Zone"
+      responses:
+        '201':
+          description: Vibe created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+  /vibes/{vibeId}:
+    put:
+      summary: Update an existing vibe
+      description: Modify the details of an existing vibe by its ID.
+      operationId: updateVibe
+      tags:
+        - Vibes
+      parameters:
+        - name: vibeId
+          in: path
+          required: true
+          schema:
+            type: number
+            format: int64
+            example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VibeDTO'
+            example:
+              name: "Updated Cafe & Restaurant"
+      responses:
+        '200':
+          description: Vibe updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: Vibe not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+    delete:
+      summary: Delete a vibe
+      description: Remove a vibe by its ID.
+      operationId: deleteVibe
+      tags:
+        - Vibes
+      parameters:
+        - name: vibeId
+          in: path
+          required: true
+          schema:
+            type: number
+            format: int64
+            example: 1
+      responses:
+        '204':
+          description: Vibe deleted successfully
+        '404':
+          description: Vibe not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+  /vibes/{vibeId}/venue-types:
+    get:
+      summary: Get venue types for a specific vibe
+      description: Retrieve all venue types under a particular vibe.
+      operationId: getVenueTypesByVibe
+      tags:
+        - Venue Types
+      parameters:
+        - name: vibeId
+          in: path
+          description: The ID of the vibe to fetch its associated venue types
+          required: true
+          schema:
+            type: number
+            format: int64
+            example: 1
+      responses:
+        '200':
+          description: Successfully fetched venue types
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: Vibe not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+    post:
+      summary: Create a new venue type for a specific vibe
+      description: Add a new venue type under the given vibe ID.
+      operationId: createVenueType
+      tags:
+        - Venue Types
+      parameters:
+        - name: vibeId
+          in: path
+          required: true
+          schema:
+            type: number
+            format: int64
+            example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VenueTypeDTO'
+            example:
+              name: "Juice Bar"
+      responses:
+        '201':
+          description: Venue type created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: Vibe not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+  /vibes/{vibeId}/venue-types/{venueTypeId}:
+    put:
+      summary: Update a venue type
+      description: Update details of a venue type under a specific vibe.
+      operationId: updateVenueType
+      tags:
+        - Venue Types
+      parameters:
+        - name: vibeId
+          in: path
+          required: true
+          schema:
+            type: number
+            format: int64
+            example: 1
+        - name: venueTypeId
+          in: path
+          required: true
+          schema:
+            type: number
+            format: int64
+            example: 2
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VenueTypeDTO'
+            example:
+              name: "Updated Coffee Zone"
+      responses:
+        '200':
+          description: Venue type updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: Venue type or vibe not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+
+    delete:
+      summary: Delete a venue type
+      description: Remove a venue type under a specific vibe.
+      operationId: deleteVenueType
+      tags:
+        - Venue Types
+      parameters:
+        - name: vibeId
+          in: path
+          required: true
+          schema:
+            type: number
+            format: int64
+            example: 1
+        - name: venueTypeId
+          in: path
+          required: true
+          schema:
+            type: number
+            format: int64
+            example: 3
+      responses:
+        '204':
+          description: Venue type deleted successfully
+        '404':
+          description: Venue type or vibe not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'

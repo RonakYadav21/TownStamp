@@ -44,13 +44,6 @@ paths:
       operationId: getTrustedPeopleByUserId
       parameters:
         - $ref: '#/components/parameters/X-Tenant-ID'
-        - in: path
-          name: userId
-          schema:
-            type: integer
-            format: int64
-          required: true
-          description: ID of the user
       responses:
         '200':
           description: List of trusted people for the user

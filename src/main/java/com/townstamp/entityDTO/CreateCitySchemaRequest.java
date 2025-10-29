@@ -21,7 +21,7 @@ import jakarta.annotation.Generated;
  */
 
 @JsonTypeName("createCitySchema_request")
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-06T14:27:00.247006800+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:17.425652500+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class CreateCitySchemaRequest {
 
   private @Nullable String cityName;

@@ -63,14 +63,14 @@ public class TrustedPeopleApiDelegateImpl implements TrustedPeopleApiDelegate {
 
     // ✅ Get Trusted People by User ID
     @Override
-    public ResponseEntity<UnifiedApiResponse> getTrustedPeopleByUserId(String xTenantID, Long userId) {
-        List<TrustedPeople> list = trustedPeopleService.getTrustedPeopleByUserId(userId);
+    public ResponseEntity<UnifiedApiResponse> getTrustedPeopleByUserId(String xTenantID) {
+        List<TrustedPeople> list = trustedPeopleService.getTrustedPeopleByUserId();
 
         UnifiedApiResponse response = new UnifiedApiResponse();
         ErrorResponse meta = new ErrorResponse();
 
         if (list.isEmpty()) {
-            meta.error("No trusted people found for user ID " + userId)
+            meta.error("No trusted people found for user ")
                     .httpResponse(HttpStatus.NOT_FOUND.name())
                     .responseCode(HttpStatus.NOT_FOUND.value());
             response.setMeta(meta);

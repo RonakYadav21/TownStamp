@@ -20,7 +20,7 @@ import jakarta.annotation.Generated;
  * AdminResponseDtoWithToken
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-26T21:54:52.755458500+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:19.749408500+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class AdminResponseDtoWithToken {
 
   private @Nullable Long id;

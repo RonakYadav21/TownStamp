@@ -33,9 +33,15 @@
     <include file="db/changelog/tenants/modules/2025-10-26_00-36-17_create_table_lock_audit.sql"/>
     <include file="db/changelog/tenants/modules/2025-10-26_00-36-43_create_table_user_reservation.sql"/>
     <include file="db/changelog/tenants/modules/2025-10-28_17-38-50_create_table_TrustedPerson.sql"/>
-         -->
+
     <include file="db/changelog/tenants/modules/2025-10-29_17-41-19_create_follow_table.sql"/>
     
+=======
+    <include file="db/changelog/tenants/modules/2025-10-29_10-50-36_create_table_wallet.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-29_10-51-14_create_table_wallet_transaction.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-29_10-51-55_create_table_payment_order.sql"/>
+    <include file="db/changelog/tenants/modules/2025-10-29_10-52-19_create_table_refund_request.sql"/>
+
 </databaseChangeLog>
 
 

@@ -1,0 +1,113 @@
+openapi: 3.0.1
+info:
+  title: Wallet API
+  version: 1.0.0
+  description: API for wallet top-up and payment verification using Razorpay
+
+paths:
+  /wallet/create-order:
+    post:
+      summary: Create Razorpay order for wallet top-up
+      operationId: createWalletOrder
+      description: Creates a Razorpay order for a user to top up their wallet balance.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+      responses:
+        '200':
+          description: Razorpay order created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  orderId:
+                    type: string
+                    example: "order_J1g72hjhT58zsd"
+                  amount:
+                    type: number
+                    format: double
+                    example: 500.00
+                  currency:
+                    type: string
+                    example: "INR"
+        '400':
+          description: Invalid request payload
+        '500':
+          description: Razorpay server error
+
+  /wallet/verify-payment:
+    post:
+      summary: Verify Razorpay payment and credit wallet
+      operationId: verifyWalletPayment
+      description: Verifies a successful Razorpay payment and credits the user’s wallet balance.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyPaymentRequest'
+      responses:
+        '200':
+          description: Wallet credited successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Wallet credited successfully"
+        '400':
+          description: Invalid payment verification payload
+        '500':
+          description: Server error while verifying payment
+
+components:
+  schemas:
+    CreateOrderRequest:
+      type: object
+      description: Request to create Razorpay order for wallet top-up
+      properties:
+        userId:
+          type: integer
+          format: int64
+          example: 101
+        amount:
+          type: number
+          format: double
+          example: 500.00
+      required:
+        - userId
+        - amount
+
+    VerifyPaymentRequest:
+      type: object
+      description: Request to verify payment and credit wallet
+      properties:
+        orderId:
+          type: string
+          example: "order_J1g72hjhT58zsd"
+        paymentId:
+          type: string
+          example: "pay_J1g8XWZt5n9F7S"
+      required:
+        - orderId
+        - paymentId
+
+    RazorpayWebhookPayload:
+      type: object
+      description: Payload received from Razorpay webhook for events
+      properties:
+        event:
+          type: string
+          example: "payment.captured"
+        payload:
+          type: string
+          example: "{\"payment\": {\"id\": \"pay_J1g8XWZt5n9F7S\"}}"
+        signature:
+          type: string
+          example: "f3a4eaf9b9374d7e2e99891e6b08d44f0c12345e"

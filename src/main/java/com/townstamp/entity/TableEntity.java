@@ -84,8 +84,8 @@ public class TableEntity {
     @Column(name = "gender_preference", length = 20)
     private String genderPreference;
 
-    @Column(name = "split_expense")
-    private Boolean splitExpense = false;
+//    @Column(name = "split_expense")
+//    private Boolean splitExpense = false;
 
     @Column(name = "table_image_url", length = 255)
     private String tableImageUrl;

@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import java.math.BigDecimal;
 import org.springframework.lang.Nullable;
 import com.fasterxml.jackson.annotation.JsonTypeName;
+import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 import java.time.OffsetDateTime;
 import jakarta.validation.Valid;
@@ -21,8 +22,8 @@ import jakarta.annotation.Generated;
  * VenueTypeDTO
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-28T17:47:46.136623300+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
-public class VenueTypeDTO implements UnifiedApiResponseDataOneOfInner {
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-28T22:15:42.397748300+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+public class VenueTypeDTO implements UnifiedApiResponseData, UnifiedApiResponseDataOneOfInner {
 
   private @Nullable BigDecimal id;
 

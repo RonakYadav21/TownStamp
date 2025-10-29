@@ -20,7 +20,7 @@ import jakarta.annotation.Generated;
  * SwipeRequest
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:20.298509600+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T17:24:45.536919300+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class SwipeRequest {
 
   private Long userId;

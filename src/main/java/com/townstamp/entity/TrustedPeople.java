@@ -27,6 +27,10 @@ public class TrustedPeople {
     @Column(nullable = false, unique = false)
     private String phone;
 
+    @Column(nullable = false)
+    private String gender;
+
+
     @Column(nullable = true)
     private String email;
 

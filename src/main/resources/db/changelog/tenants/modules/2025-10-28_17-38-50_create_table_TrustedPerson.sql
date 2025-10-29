@@ -19,3 +19,7 @@ CREATE TABLE trusted_people (
 -- indexes
 CREATE INDEX idx_trusted_people_user_id ON trusted_people(user_id);
 CREATE INDEX idx_trusted_people_relation ON trusted_people(relation);
+
+-- changeset piyush:2025-10-28_17-38-50-v1
+ALTER TABLE trusted_people
+ADD COLUMN IF NOT EXISTS gender VARCHAR(50);

@@ -20,7 +20,7 @@ import jakarta.annotation.Generated;
  */
 
 @Schema(name = "TrustedPeopleResponseDTO", description = "DTO for returning trusted person data in response")
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:19.556066800+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T17:24:44.762058100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class TrustedPeopleResponseDTO {
 
   private @Nullable Long id;
@@ -30,6 +30,8 @@ public class TrustedPeopleResponseDTO {
   private @Nullable String name;
 
   private @Nullable String phone;
+
+  private @Nullable String gender;
 
   private @Nullable String email;
 
@@ -115,6 +117,26 @@ public class TrustedPeopleResponseDTO {
     this.phone = phone;
   }
 
+  public TrustedPeopleResponseDTO gender(String gender) {
+    this.gender = gender;
+    return this;
+  }
+
+  /**
+   * Get gender
+   * @return gender
+   */
+  
+  @Schema(name = "gender", example = "male", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("gender")
+  public String getGender() {
+    return gender;
+  }
+
+  public void setGender(String gender) {
+    this.gender = gender;
+  }
+
   public TrustedPeopleResponseDTO email(String email) {
     this.email = email;
     return this;
@@ -168,13 +190,14 @@ public class TrustedPeopleResponseDTO {
         Objects.equals(this.userId, trustedPeopleResponseDTO.userId) &&
         Objects.equals(this.name, trustedPeopleResponseDTO.name) &&
         Objects.equals(this.phone, trustedPeopleResponseDTO.phone) &&
+        Objects.equals(this.gender, trustedPeopleResponseDTO.gender) &&
         Objects.equals(this.email, trustedPeopleResponseDTO.email) &&
         Objects.equals(this.relation, trustedPeopleResponseDTO.relation);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, userId, name, phone, email, relation);
+    return Objects.hash(id, userId, name, phone, gender, email, relation);
   }
 
   @Override
@@ -185,6 +208,7 @@ public class TrustedPeopleResponseDTO {
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    phone: ").append(toIndentedString(phone)).append("\n");
+    sb.append("    gender: ").append(toIndentedString(gender)).append("\n");
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    relation: ").append(toIndentedString(relation)).append("\n");
     sb.append("}");

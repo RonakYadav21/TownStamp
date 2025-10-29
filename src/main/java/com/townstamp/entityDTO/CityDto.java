@@ -19,7 +19,7 @@ import jakarta.annotation.Generated;
  * CityDto
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:17.425652500+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T17:24:42.197169800+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class CityDto {
 
   private @Nullable Long id;

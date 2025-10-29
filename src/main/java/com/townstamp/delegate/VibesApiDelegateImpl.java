@@ -4,11 +4,13 @@ import com.townstamp.entity.VenueType;
 import com.townstamp.entity.Vibe;
 import com.townstamp.entityDTO.ErrorResponse;
 import com.townstamp.entityDTO.UnifiedApiResponse;
-import com.townstamp.exception.ResourceNotFoundException;
+import com.townstamp.exception.custom.ResourceNotFoundException;
+//import com.townstamp.exception.ResourceNotFoundException;
 import com.townstamp.service.VibeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,6 +26,7 @@ public class VibesApiDelegateImpl implements VibesApiDelegate {
     /** ✅ Create a new Vibe */
     @Override
     @Transactional
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UnifiedApiResponse> createVibe(com.townstamp.entityDTO.VibeDTO vibeDTO) {
         Vibe createdVibe = vibeService.createVibe(vibeDTO);
 
@@ -60,6 +63,7 @@ public class VibesApiDelegateImpl implements VibesApiDelegate {
     /** ✅ Update an existing Vibe */
     @Override
     @Transactional
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UnifiedApiResponse> updateVibe(BigDecimal vibeId, com.townstamp.entityDTO.VibeDTO vibeDTO) {
         Vibe updatedVibe = vibeService.updateVibe(vibeId.longValue(), vibeDTO);
 
@@ -76,6 +80,7 @@ public class VibesApiDelegateImpl implements VibesApiDelegate {
     /** ✅ Delete a Vibe */
     @Override
     @Transactional
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteVibe(BigDecimal vibeId) {
         vibeService.deleteVibe(vibeId.longValue());
         return ResponseEntity.noContent().build();
@@ -84,6 +89,7 @@ public class VibesApiDelegateImpl implements VibesApiDelegate {
     /** ✅ Create Venue Type for a specific Vibe */
     @Override
     @Transactional
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UnifiedApiResponse> createVenueType(BigDecimal vibeId, com.townstamp.entityDTO.VenueTypeDTO venueTypeDTO) {
         VenueType createdVenueType = vibeService.createVenueType(vibeId.longValue(), venueTypeDTO);
 
@@ -120,6 +126,7 @@ public class VibesApiDelegateImpl implements VibesApiDelegate {
     /** ✅ Update a Venue Type */
     @Override
     @Transactional
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UnifiedApiResponse> updateVenueType(BigDecimal vibeId, BigDecimal venueTypeId, com.townstamp.entityDTO.VenueTypeDTO venueTypeDTO) {
         VenueType updatedVenueType = vibeService.updateVenueType(vibeId.longValue(), venueTypeId.longValue(), venueTypeDTO);
 
@@ -129,13 +136,13 @@ public class VibesApiDelegateImpl implements VibesApiDelegate {
                         .httpResponse(HttpStatus.OK.name())
                         .responseCode(HttpStatus.OK.value()))
                 .data(updatedVenueType);
-
         return ResponseEntity.ok(response);
     }
 
     /** ✅ Delete a Venue Type */
     @Override
     @Transactional
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteVenueType(BigDecimal vibeId, BigDecimal venueTypeId) {
         vibeService.deleteVenueType(vibeId.longValue(), venueTypeId.longValue());
         return ResponseEntity.noContent().build();

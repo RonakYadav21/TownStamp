@@ -1,0 +1,109 @@
+openapi: 3.0.1
+info:
+  title: Panic Alert API
+  version: 1.0.0
+  description: API for sending panic alerts to all trusted contacts of a user
+
+paths:
+  /panic:
+    post:
+      summary: Send panic alert to all trusted contacts of a user
+      operationId: sendPanicAlert
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PanicRequestDTO'
+      responses:
+        '200':
+          description: Panic alert sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '404':
+          description: No trusted contacts found for this user
+        '500':
+          description: Internal server error
+
+components:
+  parameters:
+    X-Tenant-ID:
+      in: header
+      name: X-Tenant-ID
+      required: true
+      schema:
+        type: string
+      description: Tenant ID for multi-tenancy
+
+  schemas:
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+        data:
+          $ref: '#/components/schemas/PanicResponseDTO'
+
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: null
+        responseCode:
+          type: integer
+          format: int64
+          example: 200
+        httpResponse:
+          type: string
+          example: "OK"
+
+    PanicRequestDTO:
+      type: object
+      description: DTO for triggering panic alert
+      properties:
+        latitude:
+          type: number
+          format: double
+          example: 28.6139
+        longitude:
+          type: number
+          format: double
+          example: 77.2090
+      required:
+        - userId
+        - latitude
+        - longitude
+
+    PanicResponseDTO:
+      type: object
+      description: DTO returned after panic alert is sent
+      properties:
+        message:
+          type: string
+          example: "Panic alert sent successfully to 3 contacts"
+        notifiedContacts:
+          type: array
+          items:
+            type: string
+          example:
+            - "+919876543210"
+            - "+919812345678"
+            - "+919800012345"
+        latitude:
+          type: number
+          format: double
+          example: 28.6139
+        longitude:
+          type: number
+          format: double
+          example: 77.2090
+        timestamp:
+          type: string
+          format: date-time
+          example: "2025-10-29T14:20:00Z"

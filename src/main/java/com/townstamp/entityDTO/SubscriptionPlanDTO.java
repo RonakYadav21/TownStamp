@@ -21,10 +21,10 @@ import jakarta.annotation.Generated;
  * SubscriptionPlanDTO
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-20T01:35:10.364695800+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T14:38:18.228282600+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class SubscriptionPlanDTO implements UnifiedApiResponseData {
 
-  private @Nullable Integer id;
+  private @Nullable Long id;
 
   private @Nullable String planName;
 
@@ -46,7 +46,7 @@ public class SubscriptionPlanDTO implements UnifiedApiResponseData {
 
   private @Nullable Boolean isActive;
 
-  public SubscriptionPlanDTO id(Integer id) {
+  public SubscriptionPlanDTO id(Long id) {
     this.id = id;
     return this;
   }
@@ -58,11 +58,11 @@ public class SubscriptionPlanDTO implements UnifiedApiResponseData {
   
   @Schema(name = "id", example = "1", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
   @JsonProperty("id")
-  public Integer getId() {
+  public Long getId() {
     return id;
   }
 
-  public void setId(Integer id) {
+  public void setId(Long id) {
     this.id = id;
   }
 

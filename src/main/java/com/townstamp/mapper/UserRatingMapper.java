@@ -16,6 +16,7 @@ public interface UserRatingMapper {
 
 
     // Entity → Response DTO
+    @Mapping(source = "ratedUser.id", target = "ratedUserId")
     UserRatingResponseDTO toResponseDto(UserRating entity);
 
     // List mappings

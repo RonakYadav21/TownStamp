@@ -6,7 +6,7 @@
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
 
-        <!-- Public schema
+
         <include file="db/changelog/tenants/modules/2025-10-13_14-25-18_create_signup_table.sql"/>
         <include file="db/changelog/tenants/modules/2025-10-13_14-20-31_create_userprofile_table.sql"/>
         
@@ -44,10 +44,3 @@
     <include file="db/changelog/tenants/modules/2025-10-29_10-52-19_create_table_refund_request.sql"/>
 
 </databaseChangeLog>
-
-
-
-   
-
-
-

@@ -22,12 +22,14 @@ import jakarta.annotation.Generated;
  * VibeDTO
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-29T17:24:42.408577600+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-10-30T14:55:30.044396600+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public class VibeDTO implements UnifiedApiResponseData, UnifiedApiResponseDataOneOfInner {
 
   private @Nullable BigDecimal id;
 
   private @Nullable String name;
+
+  private @Nullable String imageUrl;
 
   public VibeDTO id(BigDecimal id) {
     this.id = id;
@@ -69,6 +71,26 @@ public class VibeDTO implements UnifiedApiResponseData, UnifiedApiResponseDataOn
     this.name = name;
   }
 
+  public VibeDTO imageUrl(String imageUrl) {
+    this.imageUrl = imageUrl;
+    return this;
+  }
+
+  /**
+   * Get imageUrl
+   * @return imageUrl
+   */
+  
+  @Schema(name = "imageUrl", example = "https://res.cloudinary.com/demo/image/upload/v1729912321/vibes/cafe.png", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("imageUrl")
+  public String getImageUrl() {
+    return imageUrl;
+  }
+
+  public void setImageUrl(String imageUrl) {
+    this.imageUrl = imageUrl;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -79,12 +101,13 @@ public class VibeDTO implements UnifiedApiResponseData, UnifiedApiResponseDataOn
     }
     VibeDTO vibeDTO = (VibeDTO) o;
     return Objects.equals(this.id, vibeDTO.id) &&
-        Objects.equals(this.name, vibeDTO.name);
+        Objects.equals(this.name, vibeDTO.name) &&
+        Objects.equals(this.imageUrl, vibeDTO.imageUrl);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name);
+    return Objects.hash(id, name, imageUrl);
   }
 
   @Override
@@ -93,6 +116,7 @@ public class VibeDTO implements UnifiedApiResponseData, UnifiedApiResponseDataOn
     sb.append("class VibeDTO {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    imageUrl: ").append(toIndentedString(imageUrl)).append("\n");
     sb.append("}");
     return sb.toString();
   }

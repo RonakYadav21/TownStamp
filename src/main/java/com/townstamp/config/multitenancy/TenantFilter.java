@@ -2,7 +2,7 @@ package com.townstamp.config.multitenancy;
 
 import com.townstamp.repository.CityRepository;
 import com.townstamp.repository.signupRepository;
-import com.townstamp.repository.AdminRepository; // ✅ for admin
+import com.townstamp.repository.AdminRepository;
 import com.townstamp.security.JwtUtil;
 import com.townstamp.security.UserPrincipal;
 import jakarta.servlet.FilterChain;
@@ -21,7 +21,7 @@ import java.io.IOException;
 public class TenantFilter extends OncePerRequestFilter {
 
     private final signupRepository userRepository;
-    private final AdminRepository adminRepository; // ✅
+    private final AdminRepository adminRepository;
     private final JwtUtil jwtService;
     private final CityRepository cityRepository;
 
@@ -45,44 +45,55 @@ public class TenantFilter extends OncePerRequestFilter {
         String authHeader = request.getHeader("Authorization");
 
         try {
+            // 🟢 Step 1: Determine tenant context
             if (tenantIdParam != null) {
                 Long tenantId = Long.parseLong(tenantIdParam);
                 String tenantSchema = "schema_" + cityRepository.findById(tenantId)
                         .orElseThrow(() -> new IllegalArgumentException("Invalid tenant ID"))
-                        .getCityName().toLowerCase();
+                        .getCityName()
+                        .toLowerCase();
                 TenantContext.setTenant(tenantSchema);
-            }else {
-                TenantContext.setTenant("public");
+            } else {
+                TenantContext.setTenant("public"); // default for admin or global endpoints
             }
+
+//            // 🟢 Step 2: Skip tenant/auth checks for public endpoints (e.g., login, signup)
+//            String uri = request.getRequestURI();
+//            if (uri.startsWith("/auth") || uri.startsWith("/public") || uri.startsWith("/docs")) {
+//                filterChain.doFilter(request, response);
+//                return;
+//            }
+
+            // 🟢 Step 3: Validate JWT if present
             if (authHeader != null && authHeader.startsWith("Bearer ")) {
                 String jwt = authHeader.substring(7);
                 String mobileNumber = jwtService.extractMobileNumber(jwt);
 
                 if (mobileNumber != null && SecurityContextHolder.getContext().getAuthentication() == null) {
 
-                    // ✅ 1️⃣ Check if the request has a tenant → it's a USER
-
-
+                    if (tenantIdParam != null) {
+                        // 🟩 Case 1: Tenant header present → use tenant schema signup table
                         var userOpt = userRepository.findByMobileNumber(mobileNumber);
                         if (userOpt.isPresent() && jwtService.isTokenValid(jwt, mobileNumber)) {
                             UserPrincipal userDetails = new UserPrincipal(userOpt.get());
                             setAuthentication(userDetails, request);
                         }
-
-                    } 
-                    // ✅ 2️⃣ If no tenant → it's ADMIN (public schema)
-                    else {
-                        var adminOpt = adminRepository. findByPhoneNo(mobileNumber);
+                    } else {
+                        // 🟦 Case 2: No tenant header → use admin table from public schema
+                        var adminOpt = adminRepository.findByPhoneNo(mobileNumber);
                         if (adminOpt.isPresent() && jwtService.isTokenValid(jwt, mobileNumber)) {
                             UserPrincipal adminDetails = new UserPrincipal(adminOpt.get());
                             setAuthentication(adminDetails, request);
                         }
                     }
                 }
+            }
 
+            // 🟢 Step 4: Continue the filter chain
             filterChain.doFilter(request, response);
+
         } finally {
-            TenantContext.clear();
+            TenantContext.clear(); // always clean up tenant context
         }
     }
 

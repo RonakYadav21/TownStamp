@@ -10,6 +10,8 @@ paths:
       summary: Create Razorpay order for wallet top-up
       operationId: createWalletOrder
       description: Creates a Razorpay order for a user to top up their wallet balance.
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
       requestBody:
         required: true
         content:
@@ -17,23 +19,12 @@ paths:
             schema:
               $ref: '#/components/schemas/CreateOrderRequest'
       responses:
-        '200':
+        '201':
           description: Razorpay order created successfully
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  orderId:
-                    type: string
-                    example: "order_J1g72hjhT58zsd"
-                  amount:
-                    type: number
-                    format: double
-                    example: 500.00
-                  currency:
-                    type: string
-                    example: "INR"
+                $ref: '#/components/schemas/UnifiedApiResponse'
         '400':
           description: Invalid request payload
         '500':
@@ -44,6 +35,8 @@ paths:
       summary: Verify Razorpay payment and credit wallet
       operationId: verifyWalletPayment
       description: Verifies a successful Razorpay payment and credits the user’s wallet balance.
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
       requestBody:
         required: true
         content:
@@ -51,23 +44,88 @@ paths:
             schema:
               $ref: '#/components/schemas/VerifyPaymentRequest'
       responses:
-        '200':
+        '201':
           description: Wallet credited successfully
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  message:
-                    type: string
-                    example: "Wallet credited successfully"
+                $ref: '#/components/schemas/UnifiedApiResponse'
         '400':
           description: Invalid payment verification payload
         '500':
           description: Server error while verifying payment
+  /wallet/razorpay-webhook:
+    post:
+      summary: Razorpay Webhook for server-side payment capture
+      operationId: razorpayWebhook
+      tags:
+        - Wallet
+      description: >
+        Razorpay posts events (e.g., `payment.captured`) to this endpoint.
+        Used for backend verification and wallet crediting via server webhook.
+      parameters:
+        - name: X-Razorpay-Signature
+          in: header
+          required: true
+          description: Signature sent by Razorpay for verifying webhook authenticity.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RazorpayWebhookPayload'
+      responses:
+        '201':
+          description: Webhook processed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponse'
+        '400':
+          description: Invalid webhook payload or signature verification failed
+        '500':
+          description: Server error while processing Razorpay webhook
 
 components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: Bearer
+      bearerFormat: JWT
+  parameters:
+    X-Tenant-ID:
+      name: X-Tenant-ID
+      in: header
+      description: Tenant identifier for multi-tenancy.
+      required: true
+      schema:
+        type: string
   schemas:
+    UnifiedApiResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+        data:
+          type: object
+          example:
+            sampleField: "sample data value"
+            description: "This is an example of the data section."
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "example of Error message for API"
+        responseCode:
+          type: integer
+          example: "exampleCode"
+        httpResponse:
+          type: object
+          example: "exampleCode"
     CreateOrderRequest:
       type: object
       description: Request to create Razorpay order for wallet top-up

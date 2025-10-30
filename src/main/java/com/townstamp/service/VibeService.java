@@ -3,16 +3,19 @@ package com.townstamp.service;
 import com.townstamp.entity.Vibe;
 import com.townstamp.entity.VenueType;
 import com.townstamp.entityDTO.VibeDTO;
-import com.townstamp.exception.custom.ResourceNotFoundException;
 import com.townstamp.entityDTO.VenueTypeDTO;
+import com.townstamp.exception.custom.ResourceNotFoundException;
+import com.townstamp.mapper.VibeMapper;
 import com.townstamp.repository.VibeRepository;
 import com.townstamp.repository.VenueTypeRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -20,29 +23,48 @@ public class VibeService {
 
     private final VibeRepository vibeRepository;
     private final VenueTypeRepository venueTypeRepository;
+    private final CloudinaryService cloudinaryService;
+    private final VibeMapper vibeMapper; // ✅ Inject mapper
 
-    /** ✅ Create new Vibe */
+    /** ✅ Create new Vibe (with optional image upload) */
     @Transactional
-    public Vibe createVibe(VibeDTO vibeDTO) {
+    public Vibe createVibe(String name, MultipartFile imageFile) throws IOException {
+        String imageUrl = null;
+
+        if (imageFile != null && !imageFile.isEmpty()) {
+            imageUrl = cloudinaryService.uploadFile(imageFile, "vibes");
+        }
+
         Vibe vibe = Vibe.builder()
-                .name(vibeDTO.getName())
+                .name(name)
+                .imageUrl(imageUrl)
                 .build();
+
         return vibeRepository.save(vibe);
     }
 
-    /** ✅ Get all vibes */
+    /** ✅ Get all vibes as DTOs */
     @Transactional(readOnly = true)
-    public List<Vibe> getAllVibes() {
-        return vibeRepository.findAll();
+    public List<VibeDTO> getAllVibes() {
+        return vibeRepository.findAll()
+                .stream()
+                .map(vibeMapper::toDTO)
+                .collect(Collectors.toList());
     }
 
-    /** ✅ Update existing vibe */
+    /** ✅ Update existing vibe (and replace image if provided) */
     @Transactional
-    public Vibe updateVibe(long vibeId, VibeDTO vibeDTO) {
+    public Vibe updateVibe(long vibeId, String name, MultipartFile imageFile) throws IOException {
         Vibe vibe = vibeRepository.findById(vibeId)
                 .orElseThrow(() -> new ResourceNotFoundException("Vibe not found with ID: " + vibeId));
 
-        vibe.setName(vibeDTO.getName());
+        vibe.setName(name);
+
+        if (imageFile != null && !imageFile.isEmpty()) {
+            String imageUrl = cloudinaryService.uploadFile(imageFile, "vibes");
+            vibe.setImageUrl(imageUrl);
+        }
+
         return vibeRepository.save(vibe);
     }
 
@@ -69,13 +91,17 @@ public class VibeService {
         return venueTypeRepository.save(venueType);
     }
 
-    /** ✅ Get all venue types by vibe */
+    /** ✅ Get all venue types by vibe as DTOs */
     @Transactional(readOnly = true)
-    public List<VenueType> getVenueTypesByVibe(long vibeId) {
+    public List<VenueTypeDTO> getVenueTypesByVibe(long vibeId) {
         if (!vibeRepository.existsById(vibeId)) {
             throw new ResourceNotFoundException("Vibe not found with ID: " + vibeId);
         }
-        return venueTypeRepository.findByVibeId(vibeId);
+
+        return venueTypeRepository.findByVibeId(vibeId)
+                .stream()
+                .map(vibeMapper::toVenueTypeDTO)
+                .collect(Collectors.toList());
     }
 
     /** ✅ Update a venue type */

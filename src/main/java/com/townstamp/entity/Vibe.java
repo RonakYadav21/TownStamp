@@ -20,7 +20,9 @@ public class Vibe {
 
     @Column(nullable = false, unique = true)
     private String name;
-
+    
+    @Column(name = "image_url")
+    private String imageUrl; // ✅ store Cloudinary image URL
     // One vibe can have many venue types
     @OneToMany(mappedBy = "vibe", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<VenueType> venueTypes;

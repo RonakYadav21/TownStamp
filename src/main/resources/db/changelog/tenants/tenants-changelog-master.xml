@@ -39,10 +39,3 @@
     <include file="db/changelog/tenants/modules/2025-10-29_10-52-19_create_table_refund_request.sql"/>
 
 </databaseChangeLog>
-
-
-
-   
-
-
-

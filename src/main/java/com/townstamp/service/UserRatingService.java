@@ -26,30 +26,44 @@ public class UserRatingService {
         this.loggedInUserUtil = loggedInUserUtil;
     }
 
+    public signupRepository getSignupRepository() {
+        return signupRepository;
+    }
+
     // ✅ Create or update user rating
     public UserRating createRating(UserRating rating) {
         Long raterId = loggedInUserUtil.getCurrentUser().getId();
         Signup rater = signupRepository.findById(raterId)
                 .orElseThrow(() -> new RuntimeException("Rater user not found with id: " + raterId));
 
+        // ✅ Fetch the rated user from DB using ratedUser.id
+        Signup ratedUser = signupRepository.findById(rating.getRatedUser().getId())
+                .orElseThrow(() -> new RuntimeException("Rated user not found with id: " + rating.getRatedUser().getId()));
+
         rating.setRater(rater);
+        rating.setRatedUser(ratedUser);
         rating.setCreatedAt(LocalDateTime.now());
 
-        // Check if this rater already rated the same user
+        // ✅ Check if this rater already rated the same user
         Optional<UserRating> existing = userRatingRepository
-                .findByRaterIdAndRatedUserId(raterId, rating.getRatedUser().getId());
+                .findByRaterIdAndRatedUserId(raterId, ratedUser.getId());
 
         if (existing.isPresent()) {
             // Update existing rating
             UserRating oldRating = existing.get();
             oldRating.setRating(rating.getRating());
             oldRating.setCreatedAt(LocalDateTime.now());
+
+            System.out.println("✅ Updated Rating for Rated User ID: " + ratedUser.getId());
             return userRatingRepository.save(oldRating);
         } else {
             // Create new rating
-            return userRatingRepository.save(rating);
+            UserRating saved = userRatingRepository.save(rating);
+            System.out.println("✅ New Rating Created for Rated User ID: " + saved.getRatedUser().getId());
+            return saved;
         }
     }
+
 
     // ✅ Get all ratings
     public List<UserRating> getAllRatings() {
@@ -73,19 +87,25 @@ public class UserRatingService {
     public AverageRatingResponseDTO getAverageRatingForUser(Long ratedUserId) {
         List<UserRating> ratings = userRatingRepository.findByRatedUserId(ratedUserId);
 
-        if (ratings.isEmpty()) {
-            throw new RuntimeException("No ratings found for user with id: " + ratedUserId);
-        }
+        double baseRating = 5.0;
+        int totalRatings = ratings.size();
 
-        double average = ratings.stream()
+
+//        if (ratings.isEmpty()) {
+//            throw new RuntimeException("No ratings found for user with id: " + ratedUserId);
+//        }
+
+        double sumOfRatings = ratings.stream()
                 .mapToInt(UserRating::getRating)
-                .average()
-                .orElse(5.0);
+                .sum();
+
+        double average = (baseRating + sumOfRatings) / (totalRatings + 1);
+
 
         AverageRatingResponseDTO response = new AverageRatingResponseDTO();
         response.setRatedUserId(ratedUserId);
         response.setAverageRating((float) average);
-        response.setTotalRatings(ratings.size());
+        response.setTotalRatings(totalRatings);
 
         return response;
     }

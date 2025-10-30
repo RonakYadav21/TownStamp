@@ -1,6 +1,7 @@
 package com.townstamp.delegate;
 
 import com.townstamp.APIs.UserRating.UserRatingsApiDelegate;
+import com.townstamp.entity.Signup;
 import com.townstamp.entity.UserRating;
 import com.townstamp.entityDTO.*;
 import com.townstamp.mapper.UserRatingMapper;
@@ -29,6 +30,13 @@ public class UserRatingsApiDelegateImpl implements UserRatingsApiDelegate {
         if (dto.getRating() == null) dto.setRating(5);
 
         UserRating entity = mapper.toEntity(dto);
+        Signup ratedUser = userRatingService.getSignupRepository()
+                .findById(dto.getRatedUserId())
+                .orElseThrow(() -> new RuntimeException("Rated user not found with id: " + dto.getRatedUserId()));
+
+        // 🟢 Step 3: Set the rated user into entity
+        entity.setRatedUser(ratedUser);
+
         UserRating saved = userRatingService.createRating(entity);
 
         UnifiedApiResponse response = new UnifiedApiResponse();

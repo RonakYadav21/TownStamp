@@ -1,0 +1,139 @@
+openapi: 3.0.3
+info:
+  title: User Subscription Usage API
+  description: API for managing user subscription usage and calculating allowed/remaining swipes and table creations based on active plans.
+  version: 1.0.0
+
+servers:
+  - url: https://api.townstamp.com/v1
+
+paths:
+  /totalswipes/allowed/{userId}:
+    get:
+      summary: Get total allowed swipes and table creations for a user
+      description: Returns the total allowed right swipes, left swipes, and table creations for all active plans of a user.
+      operationId: getTotalAllowedUsage
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+          description: ID of the user whose subscription usage will be fetched
+      responses:
+        '200':
+          description: Successfully fetched total allowed usage counts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponseUserUsage'
+        '400':
+          description: Invalid request or missing parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponseError'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponseError'
+
+  /totalswipes/remaining/{userId}:
+    get:
+      summary: Get remaining swipes and table creations for a user
+      description: Returns how many right/left swipes and table creations the user can still use based on active subscriptions and usage history.
+      operationId: getRemainingUsage
+      parameters:
+        - $ref: '#/components/parameters/X-Tenant-ID'
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+          description: ID of the user whose remaining usage will be fetched
+      responses:
+        '200':
+          description: Successfully fetched remaining usage counts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponseUserUsage'
+        '400':
+          description: Invalid request or missing parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponseError'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiedApiResponseError'
+
+components:
+  parameters:
+    X-Tenant-ID:
+      in: header
+      name: X-Tenant-ID
+      required: true
+      schema:
+        type: string
+      description: Tenant ID for multi-tenancy
+
+  schemas:
+
+    # ✅ Unified Success Wrapper
+    UnifiedApiResponseUserUsage:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+        data:
+          $ref: '#/components/schemas/swipesUsageResponseDTO'
+
+    # ✅ Unified Error Wrapper
+    UnifiedApiResponseError:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/ErrorResponse'
+        data:
+          type: "null"
+
+    # ✅ Error metadata
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: null
+        responseCode:
+          type: integer
+          example: 200
+        httpResponse:
+          type: string
+          example: "OK"
+
+    # ✅ DTO returned in `data`
+    swipesUsageResponseDTO:
+      type: object
+      description: Contains allowed or remaining swipes and table counts for a user.
+      properties:
+        rightSwipes:
+          type: integer
+          example: 200
+          description: Total or remaining right swipes available for the user
+        leftSwipes:
+          type: integer
+          example: 150
+          description: Total or remaining left swipes available for the user
+        tableCreations:
+          type: integer
+          example: 5
+          description: Total or remaining table creations available for the user

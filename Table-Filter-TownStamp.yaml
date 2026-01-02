@@ -1,0 +1,130 @@
+openapi: 3.0.1
+info:
+  title: Table Filter API
+  version: 1.0.0
+  description: >
+    API to filter tables based on whether they are created by the logged-in user or by others within a tenant.
+    This specification reuses DTOs and unified response schemas from the **Table Management API**.
+
+servers:
+  - url: http://localhost:8080/api
+
+paths:
+  /tablesfilter:
+    get:
+      summary: Filter tables by creator
+      operationId: filterTablesByCreator
+      tags:
+        - Table
+      description: >
+        Returns tables based on whether they were created by the current user.
+        - **showMine = true** → Tables created by the logged-in user  
+        - **showMine = false** → Tables created by other users within the same tenant
+      parameters:
+        - name: showMine
+          in: query
+          required: true
+          description: >
+            Whether to include only tables created by the logged-in user (`true`) or exclude them (`false`).
+          schema:
+            type: boolean
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 0
+        - name: size
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 10
+        - $ref: './table-management-api.yaml#/components/parameters/X-Tenant-ID'
+      security:
+        - BearerAuth: [ ]
+      responses:
+        '200':
+          description: Filtered tables fetched successfully
+          content:
+            application/json:
+              schema:
+                $ref: './table-management-api.yaml#/components/schemas/UnifiedApiResponse'
+              example:
+                meta:
+                  error: SUCCESS
+                  responseCode: 200
+                  httpResponse: OK
+                data:
+                  content:
+                    - id: 1
+                      description: null
+                      maxMembers: 6
+                      isActive: true
+                      theme: Romantic Evening
+                      aboutEvent: Step into an evening of romance and fun...
+                      venueName: The Olive Garden Café
+                      venueType: Cafe & Restaurant
+                      venueAddress: Roof Top, Hotel Alba Premier Opp C21 Mall, AB Rd, Indore, MP 452010
+                      city: Indore
+                      state: Madhya Pradesh
+                      latitude: 22.7196
+                      longitude: 75.8577
+                      eventDate: "2025-02-12"
+                      eventTime: "20:00:00"
+                      genderPreference: Female
+                      splitExpense: null
+                      tableImageUrl: "https://example.com/image.jpg"
+                      isPremium: true
+                      createdAt: "2025-10-30T15:32:27.020174"
+                      updatedAt: null
+                      createdById: 1
+                      memberIds: []
+                      HostProfile: null
+                  pageable:
+                    pageNumber: 0
+                    pageSize: 10
+                    sort:
+                      empty: false
+                      sorted: true
+                      unsorted: false
+                    offset: 0
+                    paged: true
+                    unpaged: false
+                  totalElements: 1
+                  totalPages: 1
+                  last: true
+                  size: 10
+                  number: 0
+                  sort:
+                    empty: false
+                    sorted: true
+                    unsorted: false
+                  numberOfElements: 1
+                  first: true
+                  empty: false
+        '400':
+          description: Invalid request parameters
+          content:
+            application/json:
+              schema:
+                $ref: './table-management-api.yaml#/components/schemas/UnifiedApiResponse'
+        '403':
+          description: Access denied
+          content:
+            application/json:
+              schema:
+                $ref: './table-management-api.yaml#/components/schemas/UnifiedApiResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: './table-management-api.yaml#/components/schemas/UnifiedApiResponse'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

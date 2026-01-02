@@ -60,7 +60,6 @@
     <artifactId>hibernate-types-60</artifactId>
     <version>2.21.1</version>
 </dependency>
-
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
@@ -311,6 +310,67 @@
 
 
 
+                         <execution>
+                        <id>total-swipes-request--api</id>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <configOptions>
+                                <dateLibrary>java8</dateLibrary>
+                                <delegatePattern>true</delegatePattern>
+                                <useSpringBoot3>true</useSpringBoot3>
+                                <useJakartaEe>true</useJakartaEe>
+                            </configOptions>
+                            <inputSpec>${project.basedir}/swipes-count-TownStamp-OpenAPI.yaml</inputSpec>
+                            <generatorName>spring</generatorName>
+                            <output>${project.basedir}</output>
+                            <skipOverwrite>true</skipOverwrite>
+                            <ignoreFileOverride>${project.basedir}/.aim-generator-ignore</ignoreFileOverride>
+                            <modelPackage>com.townstamp.entityDTO</modelPackage>
+                            <apiPackage>com.townstamp.APIs.totalswipes</apiPackage>
+
+                            <typeMappings>
+                                <typeMapping>DateTime=LocalDateTime</typeMapping>
+                                <typeMapping>Date=Date</typeMapping>
+                            </typeMappings>
+                            <importMappings>
+                                <importMapping>LocalDateTime=java.time.LocalDateTime</importMapping>
+                                <importMapping>Date=java.util.Date</importMapping>
+                            </importMappings>
+                        </configuration>
+                    </execution>
+
+                         <execution>
+                        <id>table-filter-request-api</id>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <configOptions>
+                                <dateLibrary>java8</dateLibrary>
+                                <delegatePattern>true</delegatePattern>
+                                <useSpringBoot3>true</useSpringBoot3>
+                                <useJakartaEe>true</useJakartaEe>
+                            </configOptions>
+                            <inputSpec>${project.basedir}/Table-Filter-TownStamp.yaml</inputSpec>
+                            <generatorName>spring</generatorName>
+                            <output>${project.basedir}</output>
+                            <skipOverwrite>true</skipOverwrite>
+                            <ignoreFileOverride>${project.basedir}/.aim-generator-ignore</ignoreFileOverride>
+                            <modelPackage>com.townstamp.entityDTO</modelPackage>
+                            <apiPackage>com.townstamp.APIs.tablefilter</apiPackage>
+
+                            <typeMappings>
+                                <typeMapping>DateTime=LocalDateTime</typeMapping>
+                                <typeMapping>Date=Date</typeMapping>
+                            </typeMappings>
+                            <importMappings>
+                                <importMapping>LocalDateTime=java.time.LocalDateTime</importMapping>
+                                <importMapping>Date=java.util.Date</importMapping>
+                            </importMappings>
+                        </configuration>
+                    </execution>
 
   <execution>
                         <id>Follow-Users-request-api</id>
@@ -939,6 +999,13 @@
                             </includes>
                         </fileset>
 
+
+                               <fileset>
+                            <directory>${project.basedir}/src/main/java/com/townstamp/APIs/totalswipes</directory>
+                            <includes>
+                                <include>**/*</include>
+                            </includes>
+                        </fileset>
                         <fileset>
                             <directory>${project.basedir}/src/main/java/com/townstamp/APIs/UserIdentity</directory>
                             <includes>
@@ -948,6 +1015,14 @@
                       
                        <fileset>
                             <directory>${project.basedir}/src/main/java/com/townstamp/APIs/userApproval</directory>
+                            <includes>
+                                <include>**/*</include>
+                            </includes>
+                        </fileset>
+                        
+                          
+                       <fileset>
+                            <directory>${project.basedir}/src/main/java/com/townstamp/APIs/tablefilter</directory>
                             <includes>
                                 <include>**/*</include>
                             </includes>
@@ -1040,21 +1115,18 @@
                                 <include>**/*</include>
                             </includes>
                         </fileset>
-                        
                          <fileset>
                             <directory>${project.basedir}/src/main/java/com/townstamp/APIs/userPreference</directory>
                             <includes>
                                 <include>**/*</include>
                             </includes>
                         </fileset>
-
                         <fileset>
                             <directory>${project.basedir}/src/main/java/com/townstamp/APIs/SubscriptionPlan</directory>
                             <includes>
                                 <include>**/*</include>
                             </includes>
                         </fileset>
-
  <fileset>
                             <directory>${project.basedir}/src/main/java/com/townstamp/APIs/Admin-StatusPending</directory>
                             <includes>
@@ -1079,7 +1151,6 @@
                                 <include>**/*</include>
                             </includes>
                         </fileset>
-
                     </filesets>
                 </configuration>
             </plugin>
@@ -1102,19 +1173,18 @@
                         <goals>
                             <goal>run</goal>
                         </goals>
-
                         <configuration>
                             <target>
                                 <!-- Delete generated test files -->
                                 <delete dir="${project.basedir}/src/test/java/org"/>
-                                <!--								<delete dir="${project.basedir}/src/main/java/org" />-->
-                                <delete file="${project.basedir}/src/main/java/org/openapitools/OpenApiGeneratorApplication.java"/>
+                                <!--	
+							<delete dir="${project.basedir}/src/main/java/org" />-->           
+		                        <delete file="${project.basedir}/src/main/java/org/openapitools/OpenApiGeneratorApplication.java"/>  
                             </target>
                         </configuration>
                     </execution>
                 </executions>
             </plugin>
-
         </plugins>
     </build>
 </project>

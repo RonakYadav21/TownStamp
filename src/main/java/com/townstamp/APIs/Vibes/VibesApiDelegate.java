@@ -20,7 +20,7 @@ import jakarta.annotation.Generated;
  * A delegate to be called by the {@link VibesApiController}}.
  * Implement this interface with a {@link org.springframework.stereotype.Service} annotated class.
  */
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-11-01T14:05:33.835715+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-05-29T16:40:44.853349800+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public interface VibesApiDelegate {
 
     default Optional<NativeWebRequest> getRequest() {

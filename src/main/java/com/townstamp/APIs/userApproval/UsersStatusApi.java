@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.Map;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-11-01T14:05:34.472722800+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-05-29T16:40:45.400114900+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Validated
 @Tag(name = "Admin Approval", description = "the Admin Approval API")
 public interface UsersStatusApi {

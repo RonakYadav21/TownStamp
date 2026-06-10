@@ -26,7 +26,7 @@ import java.util.Map;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-11-01T14:05:34.879588700+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-05-29T16:40:45.701481600+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Controller
 @RequestMapping("${openapi.userSubscription.base-path:}")
 public class UserSubscriptionApiController implements UserSubscriptionApi {

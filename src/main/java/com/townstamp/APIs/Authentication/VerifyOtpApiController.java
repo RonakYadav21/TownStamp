@@ -26,7 +26,7 @@ import java.util.Map;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-11-01T14:00:42.124457100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-05-29T16:40:42.983516+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Controller
 @RequestMapping("${openapi.auth.base-path:}")
 public class VerifyOtpApiController implements VerifyOtpApi {

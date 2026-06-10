@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Map;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-11-01T14:00:42.124457100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-05-29T16:40:42.983516+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Validated
 @Tag(name = "signup", description = "the signup API")
 public interface SignupApi {
@@ -40,7 +40,7 @@ public interface SignupApi {
 
     /**
      * POST /signup : Send OTP for signup
-     * Generate OTP for user or admin signup. Users include X-Tenant-ID header; admins omit it.
+     * Generate OTP for user . Users include X-Tenant-ID header; .
      *
      * @param xTenantID Tenant identifier for multi-tenancy. (required)
      * @param authenticateRequest  (required)
@@ -50,7 +50,7 @@ public interface SignupApi {
     @Operation(
         operationId = "signup",
         summary = "Send OTP for signup",
-        description = "Generate OTP for user or admin signup. Users include X-Tenant-ID header; admins omit it.",
+        description = "Generate OTP for user . Users include X-Tenant-ID header; .",
         responses = {
             @ApiResponse(responseCode = "200", description = "OTP sent successfully", content = {
                 @Content(mediaType = "application/json", schema = @Schema(implementation = UnifiedApiResponse.class))

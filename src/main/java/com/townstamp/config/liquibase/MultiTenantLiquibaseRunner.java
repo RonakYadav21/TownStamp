@@ -17,6 +17,16 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
+
+
+//Fetch all existing tenant schemas
+//↓
+//Run Liquibase on each schema
+//↓
+//Apply pending migrations (update the already exists tenant city if changes are made in the tables)
+
+
+
 @Component
 public class MultiTenantLiquibaseRunner implements CommandLineRunner {
 

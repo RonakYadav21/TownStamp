@@ -19,7 +19,7 @@ import jakarta.annotation.Generated;
  * A delegate to be called by the {@link SignupApiController}}.
  * Implement this interface with a {@link org.springframework.stereotype.Service} annotated class.
  */
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-11-01T14:00:42.124457100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-05-29T16:40:42.983516+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public interface SignupApiDelegate {
 
     default Optional<NativeWebRequest> getRequest() {
@@ -28,7 +28,7 @@ public interface SignupApiDelegate {
 
     /**
      * POST /signup : Send OTP for signup
-     * Generate OTP for user or admin signup. Users include X-Tenant-ID header; admins omit it.
+     * Generate OTP for user . Users include X-Tenant-ID header; .
      *
      * @param xTenantID Tenant identifier for multi-tenancy. (required)
      * @param authenticateRequest  (required)

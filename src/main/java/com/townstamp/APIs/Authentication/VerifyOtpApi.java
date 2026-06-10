@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Map;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-11-01T14:00:42.124457100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-05-29T16:40:42.983516+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 @Validated
 @Tag(name = "verify-otp", description = "the verify-otp API")
 public interface VerifyOtpApi {
@@ -40,7 +40,7 @@ public interface VerifyOtpApi {
 
     /**
      * POST /verify-otp : Verify OTP and create user/admin
-     * Verify OTP sent to mobile number. If successful, create user/admin and return JWT.
+     * Verify OTP sent to mobile number. If successful, create user and return JWT.
      *
      * @param xTenantID Tenant identifier for multi-tenancy. (required)
      * @param verifyOtpRequest  (required)
@@ -50,7 +50,7 @@ public interface VerifyOtpApi {
     @Operation(
         operationId = "verifyOtp",
         summary = "Verify OTP and create user/admin",
-        description = "Verify OTP sent to mobile number. If successful, create user/admin and return JWT.",
+        description = "Verify OTP sent to mobile number. If successful, create user and return JWT.",
         responses = {
             @ApiResponse(responseCode = "200", description = "OTP verified successfully", content = {
                 @Content(mediaType = "application/json", schema = @Schema(implementation = UnifiedApiResponse.class))

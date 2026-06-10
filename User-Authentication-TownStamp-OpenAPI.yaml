@@ -2,7 +2,7 @@ openapi: 3.0.1
 info:
   title: Auth API
   version: 1.0.0
-  description: API for user and admin authentication with multi-tenancy support using UnifiedApiResponse.
+  description: API for user and authentication with multi-tenancy support using UnifiedApiResponse.
 
 
 components:
@@ -87,7 +87,7 @@ paths:
   /signup:
     post:
       summary: Send OTP for signup
-      description: Generate OTP for user or admin signup. Users include X-Tenant-ID header; admins omit it.
+      description: Generate OTP for user . Users include X-Tenant-ID header; .
       operationId: signup
       parameters:
         - $ref: '#/components/parameters/X-Tenant-ID'
@@ -127,7 +127,7 @@ paths:
   /verify-otp:
     post:
       summary: Verify OTP and create user/admin
-      description: Verify OTP sent to mobile number. If successful, create user/admin and return JWT.
+      description: Verify OTP sent to mobile number. If successful, create user and return JWT.
       operationId: verifyOtp
       parameters:
         - $ref: '#/components/parameters/X-Tenant-ID'

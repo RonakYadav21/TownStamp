@@ -17,6 +17,16 @@ import java.sql.Connection;
 import java.util.List;
 import java.util.Map;
 
+
+//New city created
+//↓
+//New schema created
+//↓
+//Liquibase runs immediately for that schema and all the table are allocated to new city automatically
+//
+
+
+
 @Service
 public class CityService {
 

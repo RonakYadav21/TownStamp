@@ -9,7 +9,7 @@ paths:
     post:
       summary: Create new city schema
       description: Creates a new schema for the given city name.
-      operationId: createCitySchema
+      operationId: createCitySchema .
       requestBody:
         required: true
         content:

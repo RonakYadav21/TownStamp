@@ -19,7 +19,7 @@ import jakarta.annotation.Generated;
  * A delegate to be called by the {@link TrustedPeopleApiController}}.
  * Implement this interface with a {@link org.springframework.stereotype.Service} annotated class.
  */
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-11-01T14:05:36.434755100+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-05-29T16:40:46.627694200+05:30[Asia/Calcutta]", comments = "Generator version: 7.11.0")
 public interface TrustedPeopleApiDelegate {
 
     default Optional<NativeWebRequest> getRequest() {
